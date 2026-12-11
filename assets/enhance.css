@@ -739,3 +739,17 @@ body footer .wrap{padding-bottom:78px}
   body footer .wrap{padding-bottom:88px}
 }
 .ct-field>label{z-index:6}
+
+/* Blog detail: content width equals picture width, bigger reading text */
+body.blog-post .hero-img,body.blog-post .prose{width:100%;max-width:none}
+body.blog-post .prose{font-size:20px;line-height:1.82}
+body.blog-post .prose p,body.blog-post .prose li{font-size:20px;line-height:1.82}
+body.blog-post .prose h2{font-size:39px;line-height:1.2}
+body.blog-post .prose h3{font-size:29px;line-height:1.3}
+body.blog-post .prose strong{font-weight:600;color:#0A2145}
+body.blog-post .page-hero h1{max-width:none}
+@media(max-width:720px){
+  body.blog-post .prose,body.blog-post .prose p,body.blog-post .prose li{font-size:18px;line-height:1.78}
+  body.blog-post .prose h2{font-size:31px}
+  body.blog-post .prose h3{font-size:24px}
+}
