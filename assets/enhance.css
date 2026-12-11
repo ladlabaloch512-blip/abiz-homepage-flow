@@ -614,26 +614,6 @@ body footer .giant{animation:enh-dottravel 9s linear infinite paused}
 body footer .giant.enh-inview{animation-play-state:running}
 @keyframes enh-dottravel{from{background-position:0 0}to{background-position:260px 0}}
 
-/* ---- I2 sticky mobile action bar ---- */
-.enh-actionbar{display:none}
-@media(max-width:720px){
-  body{padding-bottom:86px}
-  .enh-actionbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:110;
-    display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:10px;
-    background:#101112;border-radius:22px;box-shadow:0 20px 44px rgba(10,20,40,.34);
-    transform:translateY(140%);transition:transform .45s var(--enh-ease)}
-  .enh-actionbar.show{transform:none}
-  .enh-actionbar a{min-height:52px;border-radius:14px;display:flex;align-items:center;
-    justify-content:center;font-weight:600;font-size:16px;padding:10px 12px;text-align:center}
-  .enh-actionbar .ab-primary{background:#1FB6E8;color:#06222F}
-  .enh-actionbar .ab-wa{background:#22C55E;color:#fff}
-  body.enh-chat-open .enh-actionbar,body.enh-drawer-open .enh-actionbar{transform:translateY(140%)}
-  /* corner utilities sit above the bar, never under it */
-  #abiz-chat-btn{bottom:104px;right:16px}
-  .enh-top{bottom:104px;left:16px}
-  #abiz-chat{bottom:10px}
-}
-
 /* ---- M4 real tablet breakpoint ---- */
 @media(min-width:641px) and (max-width:1020px){
   body .wrap{padding:0 34px}

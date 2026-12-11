@@ -437,33 +437,7 @@ module(function(){
   targets.forEach(function(t){io.observe(t)});
 });
 
-/* I2 sticky mobile action bar: Grow My Business + WhatsApp.
-   Appears after the hero, hides at the footer, while the drawer
-   or chatbot is open (CSS), and body padding keeps content clear.
-   Chat launcher and back-to-top sit above it (enhance.css). */
-module(function(){
-  var script=document.querySelector('script[src*="assets/enhance.js"]');
-  var prefix=script?script.getAttribute("src").split("assets/enhance.js")[0]:"";
-  var bar=document.createElement("div");
-  bar.className="enh-actionbar";
-  bar.innerHTML='<a class="ab-primary" href="'+prefix+'contact/">Grow My Business</a>'+
-    '<a class="ab-wa" href="https://wa.me/923185802098" target="_blank" rel="noopener">WhatsApp</a>';
-  document.body.appendChild(bar);
-  var footerVisible=false;
-  var footer=$("footer");
-  if(footer&&"IntersectionObserver" in window){
-    new IntersectionObserver(function(entries){
-      footerVisible=entries[0].isIntersecting;update();
-    },{threshold:0.04}).observe(footer);
-  }
-  function update(){
-    var pastHero=(window.scrollY||0)>520;
-    bar.classList.toggle("show",pastHero&&!footerVisible);
-  }
-  window.addEventListener("scroll",update,{passive:true});
-  window.addEventListener("resize",update);
-  update();
-});
+
 });
 })();
 
