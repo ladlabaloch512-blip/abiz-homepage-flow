@@ -688,7 +688,7 @@ module(function(){
   };
   var STOP = ' the a an and or of to in for on is are do does you your we i me my can will what how much many tell about please mujhe mera meri hai hain kya ka ki ke ko se mein par aur bhi ho hoga chahiye batao batayein ';
   function tokens(s){
-    return s.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\s-]/g, ' ').split(/\s+/).filter(function(w){
+    return normalizeChat(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\s-]/g, ' ').split(/\s+/).filter(function(w){
       return w.length > 2 && STOP.indexOf(' ' + w + ' ') === -1;
     });
   }
@@ -940,7 +940,7 @@ module(function(){
      'Ji haan, WhatsApp par call ka time fix kar sakte hain. Hum zyada tar chat par kaam karte hain taake sab kuch writing mein rahe, aur live hone se pehle aap design aur progress dekhte hain.',
      'جی ہاں، واٹس ایپ پر کال کا وقت طے کر سکتے ہیں۔ زیادہ تر کام چیٹ پر ہوتا ہے تاکہ سب تحریری رہے۔',
      /(میٹنگ|کال)/],
-    [/\b(job|jobs|internship|intern|career|vacancy|cv|naukri)\b/,
+    [/\b(job|jobs|hiring|internship|intern|career|vacancy|cv|naukri)\b/,
      'Openings change with workload. Send your CV and portfolio on WhatsApp or email (contact@abizglobalservices.com) and we will keep it on file for the next opening.',
      'Openings workload ke hisaab se hoti hain. Apna CV aur portfolio WhatsApp ya email (contact@abizglobalservices.com) par bhejein, hum next opening ke liye file mein rakh lenge.',
      'ملازمت کے مواقع کام کے بوجھ کے مطابق ہوتے ہیں۔ اپنا CV واٹس ایپ یا ای میل پر بھیجیں۔',
@@ -962,9 +962,9 @@ module(function(){
      /(پرائیویسی)/]
   ];
   function intentMatch(q){
-    var t = ' ' + q.toLowerCase().replace(/[!.?,;:'"]/g,' ').replace(/\s+/g,' ').trim() + ' ';
+    var t = normalizeChat(q);
     var urdu = /[\u0600-\u06FF]/.test(q);
-    var roman = /\b(kya|hai|hain|kaise|kitna|kitne|chahiye|banani|bana|kahan|aap|mera|meri|mujhe|karna|karein|batao|dikhao|shuru|pehle|baad|khud|wala|wali|sasta|jaldi|kaam|log|do|bhejo)\b/.test(t);
+    var roman = isRoman(t);
     for (var i = 0; i < INTENTS.length; i++) {
       var it = INTENTS[i];
       if (it[0].test(t) || (it[4] && it[4].test(q))) {
@@ -975,56 +975,309 @@ module(function(){
     return null;
   }
 
-  /* ----- Small intents: greetings, thanks, bye, identity, location.
-     Checked before dataset matching so "hi" never hits fallback.
-     Reply mirrors the visitor's language and script. ----- */
+  /* ----- Spelling normalizer: Roman Urdu and common typos are
+     folded to one spelling before any matching, so "kesy ho",
+     "kaisay ho" and "kaise ho" all land on the same intent. ----- */
+  var SPELL = {
+    kesy:'kaise', kese:'kaise', kaisay:'kaise', kaisa:'kaise', kesa:'kaise', kaisy:'kaise',
+    hal:'haal', haal:'haal', theek:'theek', thik:'theek', tek:'theek', thek:'theek',
+    sunao:'sunao', sunaao:'sunao', sunaoo:'sunao', batao:'batao', btao:'batao', bataoo:'batao',
+    chahiye:'chahiye', chahye:'chahiye', chaiye:'chahiye', chahie:'chahiye', chaye:'chahiye',
+    kitna:'kitna', kitne:'kitna', kitni:'kitna', kitny:'kitna', kitnay:'kitna',
+    paisay:'paisay', paise:'paisay', pese:'paisay', paisa:'paisay', rupay:'paisay', rupees:'paisay',
+    bana:'bana', bna:'bana', banana:'bana', banani:'bana', banwana:'bana', banwa:'bana', bnana:'bana', banaya:'bana', banayi:'bana', banaye:'bana',
+    kahan:'kahan', kaha:'kahan', kidhar:'kahan', kahn:'kahan',
+    mujhe:'mujhe', mujhy:'mujhe', mjy:'mujhe', muje:'mujhe',
+    karna:'karna', krna:'karna', karni:'karna', karwana:'karna',
+    karein:'karein', karen:'karein', kren:'karein', karo:'karein', kero:'karein',
+    dikhao:'dikhao', dikhaoo:'dikhao', dekhao:'dikhao',
+    shuru:'shuru', shuro:'shuru', shuroo:'shuru',
+    jaldi:'jaldi', jaldee:'jaldi', jldi:'jaldi',
+    aap:'aap', ap:'aap', aapka:'aap ka', apka:'aap ka', aapki:'aap ki', apki:'aap ki',
+    kaun:'kaun', kon:'kaun', kaoun:'kaun',
+    shukriya:'shukriya', shukria:'shukriya', shukrya:'shukriya',
+    salaam:'salam', asalam:'assalam', asslam:'assalam', aslam:'assalam',
+    assalamualaikum:'assalam o alaikum', assalamu:'assalam o', alaikum:'alaikum', alikum:'alaikum',
+    websit:'website', webste:'website', websiet:'website', webstie:'website', site:'website',
+    prce:'price', pric:'price', pricng:'pricing', prising:'pricing', charg:'charges',
+    servce:'service', servces:'services', srvice:'service',
+    porfolio:'portfolio', portflio:'portfolio', protfolio:'portfolio',
+    whats:'whatsapp', watsapp:'whatsapp', whatsap:'whatsapp', whtsapp:'whatsapp',
+    onlin:'online', stor:'store', shoping:'shopping', ecomerce:'ecommerce', ecommerece:'ecommerce',
+    aplication:'application', aplicaton:'application', andriod:'android',
+    logoo:'logo', brandng:'branding', desing:'design', desgin:'design',
+    thnx:'thanks', thnks:'thanks', ty:'thanks', pls:'please', plz:'please',
+    hloo:'hello', helo:'hello', helloo:'hello', hy:'hi', hii:'hi', heyy:'hey',
+    okk:'ok', okey:'ok', han:'haan', haan:'haan', jee:'ji', nahin:'nahi', nai:'nahi',
+    acha:'acha', achha:'acha', accha:'acha', zabardast:'zabardast', zbrdst:'zabardast',
+    boht:'bohat', bht:'bohat', bohat:'bohat',
+    abhi:'abhi', abi:'abhi', phir:'phir', fir:'phir',
+    kyun:'kyun', kyu:'kyun', q:'kyun',
+    kya:'kya', kia:'kya', kiya:'kya',
+    hai:'hai', hyy:'hai', he:'hai',
+    mein:'mein', men:'mein', mai:'mein',
+    wala:'wala', wali:'wali', walay:'wala',
+    sasta:'sasta', sasti:'sasta', mehnga:'mehnga', mehenga:'mehnga',
+    qist:'installment', qistein:'installments', kist:'installment',
+    advance:'advance', advnce:'advance',
+    rabta:'rabta', contactt:'contact', numbr:'number', nmbr:'number',
+    waqt:'time', samay:'time', din:'day', aj:'aaj', aaj:'aaj',
+    mausam:'weather', mosam:'weather',
+    mazak:'joke', joke:'joke', jokes:'joke',
+    umar:'age', umr:'age',
+    insan:'human', insaan:'human', aadmi:'human',
+    madad:'help', help:'help', madadd:'help',
+    samajh:'samajh', smjh:'samajh', samjh:'samajh',
+    dobara:'dobara', phirse:'dobara',
+    mubarak:'mubarak', mubarik:'mubarak',
+    khana:'food', chai:'chai', chaye:'chai',
+    dost:'friend', bhai:'bhai',
+    thek:'theek', thk:'theek',
+    wapis:'wapas', wapsi:'wapas',
+    chahte:'chahte', chahta:'chahte', chahti:'chahte',
+    milega:'milega', milegi:'milega', milayga:'milega',
+    hoga:'hoga', hogi:'hoga', hojayega:'ho jayega',
+    lagta:'lagta', lagti:'lagta',
+    sakta:'sakta', sakti:'sakta', sakte:'sakta',
+    raha:'raha', rahi:'raha', rahe:'raha',
+    gaya:'gaya', gayi:'gaya',
+    lena:'lena', leni:'lena', lenaa:'lena',
+    dena:'dena', deni:'dena',
+    bhejo:'bhejo', bhejna:'bhejo', bhej:'bhejo',
+    dekho:'dekho', dekhna:'dekho', dekh:'dekho',
+    suno:'suno', sunna:'suno',
+    bolo:'bolo', bolna:'bolo',
+    likho:'likho', likhna:'likho',
+    parho:'parho', parhna:'parho'
+  };
+  function normalizeChat(q){
+    var t = ' ' + String(q).toLowerCase()
+      .replace(/[!.?,;:'"()\[\]]/g,' ')
+      .replace(/([a-z])\1{2,}/g,'$1$1')
+      .replace(/\s+/g,' ').trim() + ' ';
+    t = t.replace(/kesy ?ho|kese ?ho|kaisay ?ho|kaise ?ho/g,'kaise ho')
+         .replace(/kya ?haal|kya ?hal/g,'kya haal')
+         .replace(/whats ?app/g,'whatsapp')
+         .replace(/e ?commerce/g,'ecommerce')
+         .replace(/assalam ?o ?alaikum|assalamu ?alaikum/g,'assalam o alaikum');
+    return t.split(' ').map(function(w){ return SPELL[w] || w; }).join(' ');
+  }
+  function isRoman(t){
+    return /\b(kya|hai|hain|kaise|haal|kitna|chahiye|bana|kahan|aap|mera|meri|mujhe|karna|karein|batao|sunao|dikhao|shuru|theek|shukriya|salam|assalam|acha|haan|nahi|bohat|kyun|kab|kaun|wala|wali|sasta|jaldi|kaam|bhejo|samajh|dobara|mubarak|abhi|phir|lena|milega|sakta|raha|bhai|dost)\b/.test(t);
+  }
+
+  /* ----- General conversation dataset: ordinary chat like any
+     assistant handles, plus greetings and fragments. Identity
+     stays honest: an automated ABIZ assistant, not a human.
+     Checked before business intents so small talk never falls
+     back, and every reply gently steers to helping. ----- */
   function smallIntent(q){
-    var t = ' ' + q.toLowerCase().replace(/[!.?,;:'"]/g,' ').replace(/\s+/g,' ').trim() + ' ';
+    var t = normalizeChat(q);
+    var bare = t.trim();
     var urdu = /[\u0600-\u06FF]/.test(q);
-    var roman = /\b(salam|salaam|assalam|aoa|shukriya|kahan|kaun|aap|hai|hain|kya)\b/.test(t);
+    var roman = isRoman(t);
     var invite = ' Ask me about our services, pricing or process, or tap <b>Quick questions</b> below.';
     var inviteRoman = ' Aap services, pricing ya process ke baare mein pooch sakte hain, ya neeche <b>Quick questions</b> tap karein.';
     var inviteUrdu = ' آپ ہماری سروسز، قیمت یا پراسیس کے بارے میں پوچھ سکتے ہیں، یا نیچے <b>Quick questions</b> دبائیں۔';
-    if (/(السلام|سلام)/.test(q))
-      return 'وعلیکم السلام! <b>ABIZ Global Services</b> میں خوش آمدید۔' + inviteUrdu;
-    if (/\b(assalam|salam|salaam|aoa)\b/.test(t))
-      return 'Wa alaikum assalam! Welcome to <b>ABIZ Global Services</b>.' + (roman ? inviteRoman : invite);
-    if (/(کیا حال|آپ کیسے|کیسے ہیں|کیسے ہو)/.test(q))
-      return 'الحمدللہ، میں بالکل ٹھیک ہوں، شکریہ! آپ سنائیں، آج ہم آپ کے کاروبار کے لیے کیا بنا سکتے ہیں؟' + inviteUrdu;
-    if (/\b(how are you|how r u|kya haal|kya hal|kaise hain|kaise ho|kaisay hain|how is it going|hows it going)\b/.test(t))
-      return roman ? 'Alhamdulillah, main bilkul theek hoon, shukriya! Aap sunayein, aaj hum aap ke business ke liye kya bana sakte hain?' + inviteRoman
-                   : 'I am doing great, thank you for asking. How about you? Tell me what we can build for your business today.' + invite;
-    if (/^\s*(good|great|fine|ok|okay|theek|theek hai|acha|achha|alhamdulillah|mast|zabardast)\s*$/.test(t))
-      return roman ? 'Bohat khoob. To phir batayein, website, online store ya app, kis cheez se shuru karein?' + inviteRoman
-                   : 'Glad to hear it. So tell me, shall we start with a website, an online store or an app?' + invite;
-    if (/^\s*(yes|yeah|yep|ji|jee|han|haan|bilkul|sure)\s*$/.test(t))
-      return roman ? 'Perfect. Aap bas batayein kya banana hai, website, store ya app, main aap ko price aur process bata deta hoon.'
-                   : 'Perfect. Just tell me what you want to build, a website, store or app, and I will share pricing and process.';
-    if (/^\s*(no|nahi|nahin|nope|not now|abhi nahi)\s*$/.test(t))
-      return roman ? 'Koi baat nahi. Jab bhi zaroorat ho, hum yahin hain. Koi aur sawal ho to pooch lein.'
-                   : 'No problem at all. We are here whenever you need us. Ask me anything else in the meantime.';
-    if (/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/.test(t) && t.trim().split(' ').length <= 5)
-      return 'Hello, welcome to <b>ABIZ Global Services</b>.' + invite;
-    if (/(شکریہ|جزاک)/.test(q))
-      return 'بہت شکریہ! اگر مزید کوئی سوال ہو تو ضرور پوچھیں، یا <b>Talk to a human</b> دبا کر ہماری ٹیم سے بات کریں۔';
-    if (/\b(thanks|thank you|thankyou|shukriya|jazakallah|jazak allah)\b/.test(t))
-      return roman ? 'Bohat shukriya! Agar koi aur sawal ho to zaroor poochein, ya <b>Talk to a human</b> tap karke hamari team se baat karein.'
-                   : 'You are welcome. If you have another question, just ask, or tap <b>Talk to a human</b> to speak with our team.';
-    if (/(خدا حافظ|اللہ حافظ)/.test(q))
-      return 'اللہ حافظ! جب بھی ویب سائٹ، اسٹور یا ایپ کی ضرورت ہو، ہم حاضر ہیں۔';
-    if (/\b(bye|goodbye|allah hafiz|khuda hafiz|see you)\b/.test(t))
-      return roman ? 'Allah hafiz! Jab bhi website, store ya app ki zaroorat ho, hum hazir hain.'
-                   : 'Goodbye for now. Whenever you need a website, store or app, we are here.';
-    if (/(آپ کون|تم کون|آپ کا نام)/.test(q))
-      return 'میں <b>ABIZ Global Services</b> کا چیٹ اسسٹنٹ ہوں۔ ہم ویب سائٹس، آن لائن اسٹورز، موبائل ایپس اور SEO بناتے ہیں۔' + inviteUrdu;
-    if (/\b(who are you|your name|what is your name|aap kaun|tum kaun|aap ka naam)\b/.test(t))
-      return roman ? 'Main <b>ABIZ Global Services</b> ka chat assistant hoon. Hum websites, online stores, mobile apps aur SEO banate hain.' + inviteRoman
-                   : 'I am the chat assistant for <b>ABIZ Global Services</b>. We build websites, online stores, mobile apps and SEO.' + invite;
-    if (/(کہاں|لوکیشن|پتہ)/.test(q))
-      return 'ہم سرگودھا، پنجاب، پاکستان میں ہیں اور پاکستان سمیت دنیا بھر کے کلائنٹس کے ساتھ آن لائن کام کرتے ہیں۔';
-    if (/\b(where are you|your location|where located|kahan hain|kahan ho|office kahan)\b/.test(t))
-      return roman ? 'Hum Sargodha, Punjab, Pakistan mein hain aur Pakistan samait duniya bhar ke clients ke saath online kaam karte hain.'
-                   : 'We are based in Sargodha, Punjab, Pakistan, and work online with clients in Pakistan and abroad.';
+    function pick(en, ro, ur){ if (urdu && ur) return ur; return roman ? ro : en; }
+    var now = new Date();
+
+    /* talk to a human first, it contains other trigger words */
+    if (/(انسان|اصل بندہ|ٹیم سے بات)/.test(q) || /\b(talk to a human|human se|insan se|real person|agent se|banda|team se baat|kisi se baat|call me|mujhe call)\b/.test(t))
+      return pick('Of course. Tap <b>Talk to a human</b> below for WhatsApp +92 318 5802098, or email contact@abizglobalservices.com. A real person from the ABIZ team will reply.',
+                  'Bilkul. Neeche <b>Talk to a human</b> tap karein, WhatsApp +92 318 5802098, ya email contact@abizglobalservices.com. ABIZ team ka asal banda reply karega.',
+                  'ضرور۔ نیچے <b>Talk to a human</b> دبائیں، واٹس ایپ +92 318 5802098، یا ای میل contact@abizglobalservices.com۔');
+    /* identity: human, AI, robot, age, name, creator */
+    if (/(انسان ہو|روبوٹ|مشین ہو)/.test(q) || /\b(are you human|are you a human|are you real|are you ai|are you an ai|are you a robot|are you bot|chatbot ho|robot ho|human ho|insan ho|machine ho|real ho)\b/.test(t))
+      return pick('Honest answer: I am an automated chat assistant for ABIZ, not a human. I answer common questions instantly, and the real ABIZ team is one tap away on <b>Talk to a human</b>.',
+                  'Sach ye hai ke main ABIZ ka automated chat assistant hoon, insan nahi. Aam sawalon ke jawab foran deta hoon, aur asal ABIZ team <b>Talk to a human</b> par ek tap door hai.',
+                  'سچ یہ ہے کہ میں ABIZ کا خودکار چیٹ اسسٹنٹ ہوں، انسان نہیں۔ اصل ٹیم <b>Talk to a human</b> پر موجود ہے۔');
+    if (/(عمر|کتنے سال)/.test(q) || /\b(your age|how old|umar kya|age kya|kitne saal)\b/.test(t))
+      return pick('I do not have an age, I am a chat assistant. The ABIZ team behind me designs and builds websites, stores and apps every day.' + invite,
+                  'Meri koi umar nahi, main ek chat assistant hoon. Mere peeche ABIZ team roz websites, stores aur apps banati hai.' + inviteRoman,
+                  'میری کوئی عمر نہیں، میں چیٹ اسسٹنٹ ہوں۔' + inviteUrdu);
+    if (/(کس نے بنایا|تمہیں کس)/.test(q) || /\b(who made you|who created you|kis ne bana|tumhein kis|your creator|your owner|malik kaun)\b/.test(t))
+      return pick('The ABIZ Global Services team set me up to answer visitor questions. The agency is led by Wafa Abbas, CEO, and Ibrar Ul Hassan, CTO.',
+                  'Mujhe ABIZ Global Services ki team ne visitors ke sawalon ke liye banaya hai. Agency ko Wafa Abbas, CEO, aur Ibrar Ul Hassan, CTO, lead karte hain.',
+                  'مجھے ABIZ Global Services کی ٹیم نے بنایا ہے۔ ایجنسی کی قیادت وقفہ عباس، CEO، اور ابرار الحسن، CTO، کرتے ہیں۔');
+    if (/(آپ کون|تم کون|آپ کا نام|تمہارا نام)/.test(q) || /\b(who are you|your name|what is your name|aap kaun|tum kaun|aap ka naam|tumhara naam|naam kya|name kya)\b/.test(t))
+      return pick('I am the chat assistant for <b>ABIZ Global Services</b>. We build websites, online stores, mobile apps and SEO.' + invite,
+                  'Main <b>ABIZ Global Services</b> ka chat assistant hoon. Hum websites, online stores, mobile apps aur SEO banate hain.' + inviteRoman,
+                  'میں <b>ABIZ Global Services</b> کا چیٹ اسسٹنٹ ہوں۔ ہم ویب سائٹس، آن لائن اسٹورز، موبائل ایپس اور SEO بناتے ہیں۔' + inviteUrdu);
+    if (/(کہاں رہتے|گھر کہاں)/.test(q) || /\b(where do you live|your home|kahan rehte|ghar kahan|rehta kahan)\b/.test(t))
+      return pick('I live right here on the ABIZ website. The team works from Sargodha, Punjab, Pakistan, fully online with clients in Pakistan and abroad.',
+                  'Main to isi ABIZ website par rehta hoon. Team Sargodha, Punjab, Pakistan se online kaam karti hai, Pakistan aur bahar ke clients ke saath.',
+                  'میں اسی ABIZ ویب سائٹ پر ہوں۔ ٹیم سرگودھا، پنجاب، پاکستان سے آن لائن کام کرتی ہے۔');
+    if (/(کہاں|لوکیشن|پتہ)/.test(q) || /\b(where are you|your location|where located|kahan hain|kahan ho|office kahan|address kya|pata kya)\b/.test(t))
+      return pick('We are based in Sargodha, Punjab, Pakistan, and work online with clients in Pakistan and abroad.',
+                  'Hum Sargodha, Punjab, Pakistan mein hain aur Pakistan samait duniya bhar ke clients ke saath online kaam karte hain.',
+                  'ہم سرگودھا، پنجاب، پاکستان میں ہیں اور پاکستان سمیت دنیا بھر کے کلائنٹس کے ساتھ آن لائن کام کرتے ہیں۔');
+    /* greetings and how are you, all spellings */
+    if (/(السلام|سلام)/.test(q) || /\b(assalam|salam|aoa)\b/.test(t))
+      return pick('Wa alaikum assalam! Welcome to <b>ABIZ Global Services</b>.' + invite,
+                  'Wa alaikum assalam! <b>ABIZ Global Services</b> mein khush aamdeed.' + inviteRoman,
+                  'وعلیکم السلام! <b>ABIZ Global Services</b> میں خوش آمدید۔' + inviteUrdu);
+    if (/(کیا حال|آپ کیسے|کیسے ہیں|کیسے ہو|سناؤ|اور بتاؤ)/.test(q) ||
+        /\b(how are you|how r u|how are u|hows it going|how is it going|how do you feel|kya haal|kaise ho|kaise hain|theek ho|sunao|aur batao|kya scene|kya chal raha|haal batao|tabiyat)\b/.test(t))
+      return pick('I am doing great, thank you for asking. How about you? Tell me what we can build for your business today.' + invite,
+                  'Alhamdulillah, main bilkul theek hoon, shukriya! Aap sunayein, aaj hum aap ke business ke liye kya bana sakte hain?' + inviteRoman,
+                  'الحمدللہ، میں بالکل ٹھیک ہوں، شکریہ! آپ سنائیں، آج ہم آپ کے کاروبار کے لیے کیا بنا سکتے ہیں؟' + inviteUrdu);
+    if (/(صبح بخیر|شام بخیر|شب بخیر)/.test(q) || /\b(good morning|good afternoon|good evening|good night|subah bakhair|shab bakhair)\b/.test(t)) {
+      var gn = /\b(good night|shab bakhair)\b/.test(t) || /شب بخیر/.test(q);
+      return gn ? pick('Good night, sleep well. Whenever you are ready to build something, we are here.',
+                       'Shab bakhair, achi neend aaye. Jab bhi kuch banana ho, hum hazir hain.',
+                       'شب بخیر۔ جب بھی کچھ بنانا ہو، ہم حاضر ہیں۔')
+                : pick('Good day to you too, and welcome to <b>ABIZ Global Services</b>.' + invite,
+                       'Aap ko bhi khush aamdeed <b>ABIZ Global Services</b> mein.' + inviteRoman,
+                       'آپ کو بھی خوش آمدید <b>ABIZ Global Services</b> میں۔' + inviteUrdu);
+    }
+    if (/(عید مبارک|مبارک ہو|سالگرہ)/.test(q) || /\b(eid mubarak|mubarak|happy birthday|congratulations|congrats|happy new year|ramadan mubarak|jummah mubarak)\b/.test(t))
+      return pick('Thank you so much, same to you and your family. May your business grow this year. If a new website or store is on your list, I can share pricing.',
+                  'Bohat shukriya, aap ko aur aap ke ghar walon ko bhi mubarak. Allah aap ke business mein barkat de. Agar nayi website ya store ka plan hai to main pricing bata deta hoon.',
+                  'بہت شکریہ، آپ کو اور آپ کے اہل خانہ کو بھی مبارک۔ اگر نئی ویب سائٹ یا اسٹور کا ارادہ ہو تو میں قیمت بتا دیتا ہوں۔');
+    if (/^(hi|hello|hey|hiya|yo|salam|aoa)$/.test(bare) ||
+        (/\b(hi|hello|hey|hiya)\b/.test(t) && bare.split(' ').length <= 4))
+      return pick('Hello, welcome to <b>ABIZ Global Services</b>.' + invite,
+                  'Hello, <b>ABIZ Global Services</b> mein khush aamdeed.' + inviteRoman,
+                  'السلام علیکم، <b>ABIZ Global Services</b> میں خوش آمدید۔' + inviteUrdu);
+    if (/\b(anyone there|are you there|koi hai|hello anyone|testing|test)\b/.test(t) && bare.split(' ').length <= 4)
+      return pick('Yes, I am here and listening. Ask me anything about our services or pricing.',
+                  'Ji haan, main yahin hoon aur sun raha hoon. Services ya pricing ke baare mein kuch bhi poochein.',
+                  'جی ہاں، میں یہیں ہوں۔ سروسز یا قیمت کے بارے میں کچھ بھی پوچھیں۔');
+    /* thanks, sorry, bye, acknowledgements */
+    if (/(شکریہ|جزاک)/.test(q) || /\b(thanks|thank you|thankyou|shukriya|jazakallah|jazak allah|meherbani|nawazish)\b/.test(t))
+      return pick('You are welcome. If you have another question, just ask, or tap <b>Talk to a human</b> to speak with our team.',
+                  'Bohat shukriya! Agar koi aur sawal ho to zaroor poochein, ya <b>Talk to a human</b> tap karke hamari team se baat karein.',
+                  'بہت شکریہ! اگر مزید کوئی سوال ہو تو ضرور پوچھیں، یا <b>Talk to a human</b> دبا کر ہماری ٹیم سے بات کریں۔');
+    if (/(معذرت|سوری)/.test(q) || /\b(sorry|maazrat|maafi|excuse me|pardon)\b/.test(t))
+      return pick('No need to apologise at all. Tell me how I can help.' + invite,
+                  'Maazrat ki bilkul zaroorat nahi. Batayein main kis tarah madad kar sakta hoon.' + inviteRoman,
+                  'معذرت کی بالکل ضرورت نہیں۔ بتائیں میں کس طرح مدد کر سکتا ہوں۔' + inviteUrdu);
+    if (/(خدا حافظ|اللہ حافظ)/.test(q) || /\b(bye|goodbye|allah hafiz|khuda hafiz|see you|talk later|baad mein baat|phir milte)\b/.test(t))
+      return pick('Goodbye for now. Whenever you need a website, store or app, we are here.',
+                  'Allah hafiz! Jab bhi website, store ya app ki zaroorat ho, hum hazir hain.',
+                  'اللہ حافظ! جب بھی ویب سائٹ، اسٹور یا ایپ کی ضرورت ہو، ہم حاضر ہیں۔');
+    if (/^(good|great|fine|ok|okay|theek|theek hai|acha|alhamdulillah|mast|zabardast|perfect|nice|cool|wow|awesome|super|best)$/.test(bare))
+      return pick('Glad to hear it. So tell me, shall we start with a website, an online store or an app?' + invite,
+                  'Bohat khoob. To phir batayein, website, online store ya app, kis cheez se shuru karein?' + inviteRoman,
+                  'بہت خوب۔ تو بتائیں، ویب سائٹ، آن لائن اسٹور یا ایپ، کس سے شروع کریں؟' + inviteUrdu);
+    if (/^(yes|yeah|yep|ji|ji haan|haan|bilkul|sure|zaroor|of course)$/.test(bare))
+      return pick('Perfect. Just tell me what you want to build, a website, store or app, and I will share pricing and process.',
+                  'Perfect. Aap bas batayein kya banana hai, website, store ya app, main aap ko price aur process bata deta hoon.',
+                  'بہترین۔ بس بتائیں کیا بنانا ہے، ویب سائٹ، اسٹور یا ایپ، میں قیمت اور پراسیس بتا دیتا ہوں۔');
+    if (/^(no|nahi|nope|not now|abhi nahi|no thanks|nahi chahiye)$/.test(bare))
+      return pick('No problem at all. We are here whenever you need us. Ask me anything else in the meantime.',
+                  'Koi baat nahi. Jab bhi zaroorat ho, hum yahin hain. Koi aur sawal ho to pooch lein.',
+                  'کوئی بات نہیں۔ جب بھی ضرورت ہو، ہم یہیں ہیں۔');
+    if (/^(hmm|hmmm|oh|ah|acha ji|samajh gaya|samajh gayi|got it|understood|i see)$/.test(bare))
+      return pick('Great. What would you like to know next, pricing, process, or our previous work?',
+                  'Bohat acha. Ab kya janna chahenge, pricing, process, ya hamara pehle ka kaam?',
+                  'بہت اچھا۔ اب کیا جاننا چاہیں گے، قیمت، پراسیس، یا ہمارا پچھلا کام؟');
+    if (/^(wait|one minute|ek minute|rukain|ruko|hold on|just a second)$/.test(bare))
+      return pick('Take your time, I am right here whenever you are ready.',
+                  'Aaram se, main yahin hoon, jab ready hon bata dein.',
+                  'آرام سے، میں یہیں ہوں، جب تیار ہوں بتا دیں۔');
+    if (/^(please|please batao|batao|bata dein|batayein|tell me|bolo|sunao)$/.test(bare))
+      return pick('Sure, happy to. What shall I tell you about: services, pricing, process, or previous work?',
+                  'Zaroor, khushi se. Kis baare mein bataon: services, pricing, process, ya pehle ka kaam?',
+                  'ضرور، خوشی سے۔ کس بارے میں بتاؤں: سروسز، قیمت، پراسیس، یا پچھلا کام؟');
+    /* help, abilities, language */
+    if (/(مدد|کیا کر سکتے|کیا کیا)/.test(q) || /\b(help|madad|what can you do|kya kar sakta|options|menu|kya kya hai|guide karo)\b/.test(t))
+      return pick('I can answer questions about our services, published pricing, process, timeline, portfolio, team and policies. Try asking "website price" or tap <b>Quick questions</b> below.',
+                  'Main services, published pricing, process, timeline, portfolio, team aur policies ke sawalon ke jawab de sakta hoon. "Website price" likh kar dekhein ya neeche <b>Quick questions</b> tap karein.',
+                  'میں سروسز، قیمت، پراسیس، پورٹ فولیو اور ٹیم کے سوالات کے جواب دے سکتا ہوں۔ نیچے <b>Quick questions</b> دبائیں۔');
+    if (/(زبان|اردو آتی|انگریزی)/.test(q) || /\b(language|urdu aati|english aati|zabaan|which language|bol sakte)\b/.test(t))
+      return pick('I understand English, Roman Urdu and Urdu script, so write in whichever is easy for you. Our team also works in English and Urdu.',
+                  'Main English, Roman Urdu aur Urdu script samajhta hoon, jis mein aasani ho usi mein likhein. Team bhi English aur Urdu mein kaam karti hai.',
+                  'میں انگریزی، رومن اردو اور اردو رسم الخط سمجھتا ہوں، جس میں آسانی ہو اسی میں لکھیں۔');
+    if (/(سمجھ نہیں|دوبارہ|پھر سے)/.test(q) || /\b(i do not understand|dont understand|samajh nahi|samajh nai|repeat|dobara|again please|phir batao|clear nahi)\b/.test(t)) {
+      var last = null;
+      for (var i = history.length - 1; i >= 0; i--) { if (history[i].role === 'model') { last = history[i].text; break; } }
+      if (/\b(repeat|dobara|again|phir batao)\b/.test(t) || /دوبارہ/.test(q)) {
+        if (last) return pick('Sure, here it is again: ' + esc(last), 'Zaroor, dobara sun lein: ' + esc(last), 'ضرور، دوبارہ سن لیں: ' + esc(last));
+      }
+      return pick('No problem, let me make it simple. We build websites, online stores and apps. Ask me one thing at a time, like "website price", or tap <b>Quick questions</b> below.',
+                  'Koi baat nahi, asaan alfaaz mein: hum websites, online stores aur apps banate hain. Ek ek karke poochein, jaise "website price", ya neeche <b>Quick questions</b> tap karein.',
+                  'کوئی بات نہیں، آسان الفاظ میں: ہم ویب سائٹس، آن لائن اسٹورز اور ایپس بناتے ہیں۔ ایک ایک کر کے پوچھیں۔');
+    }
+    /* weather, time, date, day */
+    if (/(موسم|بارش)/.test(q) || /\b(weather|mausam|barish|rain|garmi|sardi|temperature)\b/.test(t))
+      return pick('I do not have live weather, so I will not guess. Your phone weather app will be exact. Anything about your project I can answer right away though.',
+                  'Mere paas live mausam ki maloomat nahi, is liye andaza nahi lagaon ga. Phone ki weather app exact bata degi. Project ke baare mein kuch bhi poochein, foran jawab dunga.',
+                  'میرے پاس لائیو موسم کی معلومات نہیں، اس لیے اندازہ نہیں لگاؤں گا۔');
+    if (/(وقت|ٹائم|تاریخ|دن کون)/.test(q) || /\b(what time|time kya|waqt kya|date kya|what date|aaj ki date|which day|din kaun|aaj kaun sa din|day today)\b/.test(t)) {
+      var when = now.toLocaleString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit'});
+      return pick('Right now it is ' + when + ' on your device. Our team replies on WhatsApp during working hours.',
+                  'Aap ke device ke mutabiq abhi ' + when + ' hai. Team working hours mein WhatsApp par reply karti hai.',
+                  'آپ کے ڈیوائس کے مطابق ابھی ' + when + ' ہے۔');
+    }
+    /* joke, bored, feelings, compliments, complaints */
+    if (/(لطیفہ|مذاق)/.test(q) || /\b(joke|mazak|funny|hasao|hansao)\b/.test(t))
+      return pick('Here is one: why did the website go to the doctor? It had too many bugs and no one to fix them. Luckily, fixing and building websites is exactly what ABIZ does.',
+                  'Ek mazak sun lein: website doctor ke paas kyun gayi? Us mein bugs bohat thay aur theek karne wala koi nahi tha. Khushqismati se ABIZ yahi kaam karta hai.',
+                  'ایک لطیفہ سن لیں: ویب سائٹ ڈاکٹر کے پاس کیوں گئی؟ اس میں بگز بہت تھے۔ خوش قسمتی سے ABIZ یہی کام کرتا ہے۔');
+    if (/(بور|اداس|خوش ہوں|پریشان)/.test(q) || /\b(bored|bor ho|udas|sad|pareshan|tension|khush hoon|happy today|i am happy|bohat khush)\b/.test(t))
+      return pick('I hope your day gets better. Sometimes starting one small thing helps, like planning the website your business deserves. Want me to share pricing?',
+                  'Umeed hai aap ka din behtar ho jayega. Kabhi kabhi ek chhota sa qadam madad karta hai, jaise apne business ki website plan karna. Pricing bataon?',
+                  'امید ہے آپ کا دن بہتر ہو جائے گا۔ چاہیں تو میں قیمت بتا دوں؟');
+    if (/\b(you are good|you are great|bohat ache|bohat acha kaam|good job|well done|smart ho|clever|intelligent|best ho|love you|pasand aaye)\b/.test(t))
+      return pick('That is kind of you, thank you. The real credit goes to the ABIZ team. Shall we look at what they can build for you?',
+                  'Bohat meherbani, shukriya. Asal credit ABIZ team ko jata hai. Dekhein woh aap ke liye kya bana sakte hain?',
+                  'بہت مہربانی، شکریہ۔ اصل کریڈٹ ABIZ ٹیم کو جاتا ہے۔');
+    if (/\b(bad service|bakwas|ghatiya|slow reply|jawab nahi|naraz|complaint|shikayat|bura experience|not happy|disappointed)\b/.test(t))
+      return pick('I am sorry to hear that, and I will not argue. Please tap <b>Talk to a human</b> and tell the team directly on WhatsApp +92 318 5802098 so they can fix it properly.',
+                  'Ye sun kar afsos hua, main behes nahi karoon ga. Neeche <b>Talk to a human</b> tap karke team ko WhatsApp +92 318 5802098 par seedha batayein taake woh theek kar sakein.',
+                  'یہ سن کر افسوس ہوا۔ نیچے <b>Talk to a human</b> دبا کر ٹیم کو واٹس ایپ پر بتائیں۔');
+    if (/\b(chai|coffee|khana khaya|bhook|food)\b/.test(t) && bare.split(' ').length <= 5)
+      return pick('I run on electricity, not chai, sadly. But the team in Sargodha surely has theirs. What can we build for you today?',
+                  'Main bijli par chalta hoon, chai par nahi, afsos. Team Sargodha mein apni chai zaroor peeti hogi. Aaj aap ke liye kya banayein?',
+                  'میں بجلی پر چلتا ہوں، چائے پر نہیں۔ آج آپ کے لیے کیا بنائیں؟');
+    if (/\b(marry me|shaadi|shadi karo|girlfriend|boyfriend|date par)\b/.test(t))
+      return pick('That is sweet, but I am just a chat assistant. Let me instead help you fall in love with a great website for your business.',
+                  'Ye to bohat pyari baat hai, lekin main sirf ek chat assistant hoon. Is ke bajaye aap ke business ke liye ek behtareen website bana dete hain.',
+                  'یہ تو بہت پیاری بات ہے، لیکن میں صرف چیٹ اسسٹنٹ ہوں۔');
+    if (/\b(good luck|best of luck|get well|allah aap ko|dua karo|pray for)\b/.test(t))
+      return pick('Thank you, and the same good wishes for you and your business.',
+                  'Shukriya, aap ke liye aur aap ke business ke liye bhi bohat si duayein.',
+                  'شکریہ، آپ کے لیے اور آپ کے کاروبار کے لیے بھی بہت سی دعائیں۔');
+    /* Urdu script business fragments without a price word */
+    if (urdu && !/قیمت|کتنے|کتنا/.test(q)) {
+      if (/اسٹور|دکان/.test(q)) return 'ہم آن لائن اسٹور بناتے ہیں، پروڈکٹس، ادائیگی اور ایڈمن پینل کے ساتھ۔ شائع شدہ اسٹور پیکیج $1,199 ہے۔' + inviteUrdu;
+      if (/ویب سائٹ/.test(q)) return 'ہم کاروباری ویب سائٹس بناتے ہیں، $499 سے شروع۔ اپنے کاروبار کے بارے میں بتائیں تو درست قیمت بتا دوں گا۔' + inviteUrdu;
+      if (/ایپ/.test(q)) return 'ہم اینڈرائیڈ اور آئی او ایس ایپس بناتے ہیں، ایڈمن پینل کے ساتھ۔ قیمت فیچرز پر منحصر ہے اور تحریری کوٹیشن میں تصدیق ہوتی ہے۔' + inviteUrdu;
+      if (/لوگو|برانڈ/.test(q)) return 'ہم لوگو اور مکمل برانڈ شناخت بناتے ہیں، رنگ اور فونٹس سمیت۔ قیمت تحریری کوٹیشن میں تصدیق ہوتی ہے۔' + inviteUrdu;
+    }
+    /* one-word and short fragments about the business */
+    var FRAG = {
+      'website':'We build business websites from $499 one-time for 5 pages, $1,199 for up to 10 pages. Ask me "website price" for detail, or tell me about your business.',
+      'store':'We build online stores with products, payments and an admin panel. Our published store package is $1,199 one-time.',
+      'app':'We build Android and iOS apps with the admin panel behind them. Price depends on features and is confirmed in a written quote.',
+      'logo':'We design logos and full brand identity, colours and fonts included. Price depends on scope and is confirmed in writing.',
+      'seo':'Every website includes basic SEO setup. For growth we offer SEO by scope, with a written quote after a quick review.',
+      'ads':'We run social media marketing and ad campaigns. Management is priced by scope, your ad budget stays under your control.',
+      'price':'Published packages: website from $499 one-time, store $1,199, Enterprise $2,499, monthly plans from $89/month. What do you want built?',
+      'pricing':'Published packages: website from $499 one-time, store $1,199, Enterprise $2,499, monthly plans from $89/month. What do you want built?',
+      'portfolio':'You can see our completed projects in the Portfolio section of this website, including DClinics, Pukhtoon Education and the MDCAT Prep Master App.',
+      'services':'We offer websites, online stores, mobile apps, logo and branding, SEO, social media marketing and AI automation. Which one do you need?',
+      'service':'We offer websites, online stores, mobile apps, logo and branding, SEO, social media marketing and AI automation. Which one do you need?',
+      'chatbot':'Yes, we build WhatsApp chatbots and AI automation, like the one you are talking to now.',
+      'domain':'We guide you to buy domain and hosting in your own name, then set up the website, SSL and email.',
+      'hosting':'We guide you to buy domain and hosting in your own name, then set up the website, SSL and email.',
+      'contact':'WhatsApp +92 318 5802098, email contact@abizglobalservices.com. Or tap <b>Talk to a human</b> below.',
+      'whatsapp':'Our WhatsApp is +92 318 5802098. Tap <b>Talk to a human</b> below to open it.',
+      'number':'Our WhatsApp number is +92 318 5802098, and email is contact@abizglobalservices.com.',
+      'quote':'Share your project details on WhatsApp or the contact form and we reply with scope, price and timeline in writing.',
+      'team':'ABIZ is led by Wafa Abbas, CEO, and Ibrar Ul Hassan, CTO, with an in-house team of 8.',
+      'reviews':'Real client reviews are on Trustpilot, rated 4.4 out of 5. You can read them from our homepage reviews section.',
+      'discount':'Published packages are fixed and clear: $499, $1,199 and $2,499, monthly from $89. For a custom scope the team confirms the best written price.',
+      'installment':'Business Scale and Enterprise packages are available on installments, and monthly plans spread cost over 6 to 12 months.',
+      'installments':'Business Scale and Enterprise packages are available on installments, and monthly plans spread cost over 6 to 12 months.'
+    };
+    if (FRAG[bare]) return FRAG[bare];
+    if (/^(kyun|why|what|kya|kab|when|kaun|who|kahan|where|kaise|how)$/.test(bare))
+      return pick('Good question, tell me a little more and I will answer properly. For example: "website price", "app banana hai", or "portfolio dikhao".',
+                  'Acha sawal hai, thoda aur batayein to sahi jawab dunga. Masalan: "website price", "app banana hai", ya "portfolio dikhao".',
+                  'اچھا سوال ہے، تھوڑا اور بتائیں تو صحیح جواب دوں گا۔');
     return null;
   }
   function datasetMatch(q){

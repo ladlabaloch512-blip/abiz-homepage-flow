@@ -1,112 +1,106 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="../favicon.ico?v=20261211r" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=20261211r">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=20261211r">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20261211r">
+<link rel="icon" href="../favicon.ico?v=20261211s" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=20261211s">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=20261211s">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20261211s">
 <title>Contact | ABIZ Global Services</title>
 <meta name="description" content="Contact ABIZ Global Services on WhatsApp or email for a free quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/pages.css?v=20261211r">
-<link rel="stylesheet" href="../assets/enhance.css?v=20261211r">
+<link rel="stylesheet" href="../assets/pages.css?v=20261211s">
+<link rel="stylesheet" href="../assets/enhance.css?v=20261211s">
 <style>
-/* Contact page premium layer (same navy/cyan system, Poppins) */
-.ct-hero{position:relative;overflow:hidden}
-.ct-hero::before,.ct-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.ct-hero::before{width:560px;height:560px;right:-160px;top:-260px;background:radial-gradient(circle,rgba(31,182,232,.28),rgba(31,182,232,0) 68%);animation:ct-drift 9s ease-in-out infinite alternate}
-.ct-hero::after{width:420px;height:420px;left:-180px;bottom:-260px;background:radial-gradient(circle,rgba(10,33,69,.16),rgba(10,33,69,0) 68%);animation:ct-drift 11s ease-in-out infinite alternate-reverse}
-@keyframes ct-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-36px,28px) scale(1.08)}}
-.ct-hero .wrap{position:relative;z-index:1}
-.ct-pill{display:inline-flex;align-items:center;gap:9px;background:#101112;color:#fff;border-radius:999px;padding:9px 18px 9px 13px;font-size:13.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;animation:ct-rise .8s cubic-bezier(.22,1,.36,1) both}
-.ct-pill i{width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:ct-pulse 2.2s ease-out infinite}
-@keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-@keyframes ct-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.ct-hero .sub{animation:ct-rise .9s cubic-bezier(.22,1,.36,1) .35s both}
-.ct-h1{animation:ct-head 1s cubic-bezier(.22,1,.36,1) .12s both}
-.ct-h1 .hl{animation:ct-hl .8s cubic-bezier(.22,1,.36,1) .55s both}
-@keyframes ct-head{from{opacity:0;transform:translateY(38px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes ct-hl{from{opacity:0;transform:rotate(-4deg) scale(.86) translateY(14px)}to{opacity:1;transform:rotate(-1.2deg) scale(1) translateY(0)}}
-.ct-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;animation:ct-rise .9s cubic-bezier(.22,1,.36,1) .5s both}
-.ct-quick a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:999px;background:#fff;border:1.6px solid #E1E3DC;color:#101112;font-weight:500;font-size:15.5px;text-decoration:none;box-shadow:0 10px 26px rgba(10,20,40,.07);transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .3s}
-.ct-quick a:hover{transform:translateY(-3px);border-color:rgba(31,182,232,.7);box-shadow:0 18px 36px rgba(14,155,211,.2)}
-.ct-quick svg{width:19px;height:19px;flex:none}
-.ct-quick .star{color:#0E9BD3;font-size:17px;line-height:1}
-/* form card with floating labels */
-.ct-form-card{background:#fff;border-radius:32px;padding:42px;box-shadow:0 30px 70px rgba(10,20,40,.12);border:1px solid #ECEEE8;position:relative;overflow:hidden}
-.ct-form-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#0A2145,#1FB6E8 60%,#7FE0FF)}
-.ct-form-card h2{font-size:clamp(28px,3vw,38px);line-height:1.18;margin-bottom:8px}
-.ct-form-card .ct-form-sub{color:#5C625E;font-size:16.5px;margin-bottom:28px}
-form.contact.ct-form{gap:16px}
-.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ct-field{position:relative;display:block}
-form.contact.ct-form .ct-field input,form.contact.ct-form .ct-field select,form.contact.ct-form .ct-field textarea{width:100%;font-family:inherit;font-size:16.5px;color:#101112;background:#FFFFFF;border:1.6px solid #E1E3DC;border-radius:16px;padding:31px 18px 9px;min-height:68px;line-height:1.35;transition:border-color .25s,box-shadow .25s,background .25s}
-form.contact.ct-form .ct-field textarea{min-height:132px;resize:vertical;line-height:1.55}
-form.contact.ct-form .ct-field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230E9BD3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;padding-right:44px}
-form.contact.ct-form .ct-field label{position:absolute;left:18px;top:23px;font-size:16px;font-weight:500;color:#8A8F88;pointer-events:none;transition:top .25s cubic-bezier(.22,1,.36,1),font-size .25s,color .25s,letter-spacing .25s}
-form.contact.ct-form .ct-field input:focus,form.contact.ct-form .ct-field select:focus,form.contact.ct-form .ct-field textarea:focus{outline:none;border-color:#1FB6E8;background:#fff;box-shadow:0 0 0 3px rgba(31,182,232,.2)}
-form.contact.ct-form .ct-field input:focus+label,form.contact.ct-form .ct-field input:not(:placeholder-shown)+label,
-form.contact.ct-form .ct-field textarea:focus+label,form.contact.ct-form .ct-field textarea:not(:placeholder-shown)+label,
-form.contact.ct-form .ct-field select+label{top:9px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#0E9BD3}
-.ct-submit{width:100%;justify-content:center;font-size:18px;min-height:60px;margin-top:4px}
-.ct-note{font-size:14px;color:#8A8F88;text-align:center;margin-top:12px;line-height:1.55}
-/* contact cards: whole card is the link, hover lift */
-.ct-cards{display:grid;gap:16px;margin-bottom:16px}
-.ct-card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #ECEEE8;border-radius:26px;padding:24px 26px;box-shadow:0 14px 40px rgba(10,20,40,.07);text-decoration:none;color:#101112;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .3s}
-a.ct-card:hover{transform:translateY(-6px);border-color:rgba(31,182,232,.65);box-shadow:0 28px 56px rgba(14,155,211,.18)}
-.ct-ic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(31,182,232,.13);transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
-.ct-ic svg{width:27px;height:27px}
-.ct-ic.wa{background:#22C55E}.ct-ic.wa svg{fill:#fff}
-.ct-ic.mail svg{fill:#0A2145}
-.ct-ic.pin svg{fill:#0E9BD3}
-a.ct-card:hover .ct-ic{transform:scale(1.1) rotate(-5deg)}
-.ct-card h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8A8F88;margin-bottom:3px}
-.ct-card .ct-val{font-size:19px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.ct-card .ct-sub{font-size:14.5px;color:#5C625E;margin-top:2px}
-.ct-card .ct-go{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1.6px solid #E1E3DC;display:grid;place-items:center;font-size:17px;color:#0E9BD3;transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
-a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#06222F;border-color:#1FB6E8}
-.ct-panel{padding:40px;border-radius:30px;position:relative;overflow:hidden}
-.ct-panel::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-170px;background:radial-gradient(circle,rgba(31,182,232,.4),rgba(31,182,232,0) 68%);animation:ct-drift 8s ease-in-out infinite alternate}
-.ct-panel>*{position:relative;z-index:1}
-.ct-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
-.ct-chips span{border:1.5px solid rgba(159,216,242,.5);color:#D9F2FC;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;transition:background .3s,transform .3s}
-.ct-chips span:hover{background:rgba(31,182,232,.22);transform:translateY(-2px)}
-/* process strip */
-.ct-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:8px}
-.ct-step{background:#fff;border:1px solid #ECEEE8;border-radius:24px;padding:28px 26px;box-shadow:0 12px 34px rgba(10,20,40,.06);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
-.ct-step:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(10,20,40,.12)}
-.ct-step .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#0A2145;color:#7FE0FF;font-weight:700;font-size:17px;margin-bottom:16px;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
-.ct-step:hover .n{transform:scale(1.12) rotate(-6deg);background:#0E9BD3;color:#fff}
-.ct-step h3{font-size:19px;margin-bottom:7px}
-.ct-step p{color:#5C625E;font-size:15.5px;line-height:1.6}
-.ct-sec-head{max-width:760px;margin-bottom:34px}
-.ct-sec-head h2{font-size:clamp(32px,4vw,50px);line-height:1.15}
-.ct-sec-head .hl{display:inline-block;background:#1FB6E8;color:#0A2145;border-radius:14px;padding:0 .18em .04em;transform:rotate(-1.2deg)}
-/* FAQ mini + trust strip */
-.ct-faq{display:grid;gap:12px;max-width:860px}
-.ct-faq details{background:#fff;border:1px solid #ECEEE8;border-radius:20px;padding:4px 26px;box-shadow:0 10px 30px rgba(10,20,40,.05);transition:border-color .3s}
-.ct-faq details[open]{border-color:rgba(31,182,232,.6)}
-.ct-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:58px;font-weight:600;font-size:17px;padding:10px 0}
+/* Contact page: plain, specific, in-system. No eyebrows, no pill chips,
+   no icon circles, no card soup, no glows, no border-plus-shadow stacks. */
+.ct-hero{padding-bottom:34px}
+.ct-hero h1{max-width:900px}
+.ct-quick{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:36px}
+.ct-quick a{font-size:17px;font-weight:600;color:#0A2145;text-decoration:underline;
+  text-decoration-color:#1FB6E8;text-decoration-thickness:2.5px;text-underline-offset:6px;
+  min-height:44px;display:inline-flex;align-items:center}
+.ct-quick a:hover{color:#0E9BD3}
+/* Form: one white surface on the page tint, nothing stacked on it */
+.ct-form-card{background:#fff;border-radius:20px;padding:40px}
+.ct-form-card h2{font-size:clamp(27px,3vw,36px);line-height:1.18;margin-bottom:10px}
+.ct-form-card .ct-form-sub{color:#5C6066;font-size:16.5px;line-height:1.65;margin-bottom:30px;max-width:56ch}
+.ct-form-card .ct-form-sub a{color:#0E9BD3;text-decoration:underline;text-underline-offset:3px}
+form.contact.ct-form{display:grid;gap:20px}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* Static labels above fields: label and value can never overlap,
+   in empty, focused or filled states, dropdowns included */
+.ct-field{display:flex;flex-direction:column;gap:8px;position:relative}
+form.contact.ct-form .ct-field>label{position:static;order:-1;font-size:15px;font-weight:600;
+  color:#0A2145;letter-spacing:0;text-transform:none;pointer-events:auto}
+form.contact.ct-form .ct-field input,
+form.contact.ct-form .ct-field textarea{width:100%;font-family:inherit;font-size:16.5px;color:#101112;
+  background:#fff;border:1.5px solid #D9DBD4;border-radius:12px;padding:14px 16px;min-height:56px;line-height:1.4;
+  transition:border-color .2s,box-shadow .2s}
+form.contact.ct-form .ct-field textarea{min-height:140px;resize:vertical;line-height:1.55}
+form.contact.ct-form .ct-field input:focus,
+form.contact.ct-form .ct-field textarea:focus{outline:none;border-color:#1FB6E8;box-shadow:0 0 0 3px rgba(31,182,232,.18)}
+form.contact.ct-form .ct-field .enh-dd-btn{border:1.5px solid #D9DBD4;border-radius:12px;background:#fff}
+.ct-field:focus-within{z-index:30}
+/* Reply channel choice */
+.ct-channel{display:flex;align-items:center;gap:11px;min-height:56px;padding:14px 18px;
+  border:1.5px solid #D9DBD4;border-radius:12px;background:#fff;font-weight:500;cursor:pointer}
+form.contact label.ct-channel{display:flex;flex-direction:row;align-items:center}
+form.contact .ct-channel input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:#0E9BD3}
+.ct-channel:has(input:checked){border-color:#0A2145;background:#EFF8FC}
+.ct-submit{width:100%;justify-content:center;font-size:18px;min-height:60px}
+.ct-note{font-size:14.5px;color:#5C6066;line-height:1.6}
+.ct-note a{color:#0E9BD3;text-decoration:underline;text-underline-offset:3px}
+/* Direct contact: plain rows separated by hairlines, whole row is the link */
+.ct-rows{border-top:1px solid #D9DBD4;margin-bottom:34px}
+.ct-row{display:block;padding:22px 2px;border-bottom:1px solid #D9DBD4;color:#101112}
+.ct-row h3{font-size:16px;font-weight:600;color:#0A2145;margin-bottom:4px}
+.ct-row .ct-val{display:block;font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ct-row .ct-sub{display:block;font-size:15.5px;color:#5C6066;margin-top:4px;line-height:1.55}
+a.ct-row:hover .ct-val{color:#0E9BD3}
+/* Quote panel: solid navy, plain list, no chips, no glow */
+.ct-panel{background:#0A2145;color:#fff;border-radius:20px;padding:38px}
+.ct-panel h2{font-size:clamp(27px,2.8vw,34px);line-height:1.2}
+.ct-panel p{color:#C7D6E8;font-size:16.5px;line-height:1.65;margin-top:14px}
+.ct-panel ul{list-style:none;margin-top:24px}
+.ct-panel li{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(255,255,255,.16);
+  font-size:16.5px;font-weight:500}
+.ct-panel li::before{content:"";flex:none;width:8px;height:8px;background:#1FB6E8;transform:translateY(-1px)}
+/* Section headings: no eyebrow, no rotated highlight block */
+.ct-sec-head{max-width:760px;margin-bottom:30px}
+.ct-sec-head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.15}
+/* Process: numbered rows (order is real), no identical cards */
+.ct-steps{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.ct-step{display:grid;grid-template-columns:44px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid #D9DBD4}
+.ct-step .n{grid-row:span 2;font-size:20px;font-weight:700;color:#0E9BD3;line-height:1.3}
+.ct-step h3{font-size:19px}
+.ct-step p{color:#5C6066;font-size:16px;line-height:1.6}
+/* Trust line: one plain row, no black panel */
+.ct-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;
+  border-top:1px solid #D9DBD4;border-bottom:1px solid #D9DBD4;padding:24px 2px;margin-top:14px}
+.ct-trust .stars{color:#0E9BD3;font-size:18px;letter-spacing:4px}
+.ct-trust p{font-size:17px;font-weight:500}
+.ct-trust a{margin-left:auto;font-weight:600;color:#0A2145;text-decoration:underline;
+  text-decoration-color:#1FB6E8;text-decoration-thickness:2.5px;text-underline-offset:6px;
+  min-height:44px;display:inline-flex;align-items:center}
+.ct-trust a:hover{color:#0E9BD3}
+/* FAQ: hairline rows, no cards */
+.ct-faq{max-width:860px;border-top:1px solid #D9DBD4}
+.ct-faq details{border-bottom:1px solid #D9DBD4}
+.ct-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;
+  min-height:64px;font-weight:600;font-size:17.5px;padding:14px 2px}
 .ct-faq summary::-webkit-details-marker{display:none}
-.ct-faq summary .plus{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;border:1.6px solid #E1E3DC;display:grid;place-items:center;color:#0E9BD3;font-size:19px;font-weight:400;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
-.ct-faq details[open] summary .plus{transform:rotate(135deg);background:#1FB6E8;color:#06222F;border-color:#1FB6E8}
-.ct-faq details p{color:#5C625E;font-size:16px;line-height:1.65;padding:0 0 22px;max-width:720px}
-.ct-trust{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#101112;color:#fff;border-radius:26px;padding:28px 34px;margin-top:34px;position:relative;overflow:hidden}
-.ct-trust::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;bottom:-200px;background:radial-gradient(circle,rgba(31,182,232,.45),rgba(31,182,232,0) 68%)}
-.ct-trust .stars{color:#1FB6E8;font-size:21px;letter-spacing:5px}
-.ct-trust p{font-size:17px;position:relative;z-index:1}
-.ct-trust a{position:relative;z-index:1;margin-left:auto;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;background:#1FB6E8;color:#06222F;font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .3s,background .3s}
-.ct-trust a:hover{transform:translateY(-3px);background:#7FE0FF}
+.ct-faq summary .plus{margin-left:auto;flex:none;color:#0E9BD3;font-size:24px;font-weight:400;line-height:1;
+  transition:transform .3s}
+.ct-faq details[open] summary .plus{transform:rotate(45deg)}
+.ct-faq details p{color:#5C6066;font-size:16.5px;line-height:1.65;padding:0 2px 24px;max-width:720px}
+@media(max-width:1020px){.ct-form-card{padding:32px 26px}}
 @media(max-width:720px){
-  .ct-form-card{padding:30px 22px;border-radius:26px}
   .ct-grid{grid-template-columns:1fr}
-  .ct-card{padding:20px}
-  .ct-ic{width:50px;height:50px}
-  .ct-card .ct-val{font-size:17.5px}
-  .ct-panel{padding:32px 26px}
-  .ct-trust{padding:26px 24px}
-  .ct-trust a{margin-left:0;width:100%;justify-content:center}
-  .ct-faq details{padding:4px 20px}
+  .ct-steps{grid-template-columns:1fr}
+  .ct-form-card{padding:28px 20px;border-radius:16px}
+  .ct-panel{padding:30px 24px;border-radius:16px}
+  .ct-trust a{margin-left:0}
+  .ct-quick{gap:6px 28px}
 }
 </style>
 </head><body>
@@ -119,28 +113,25 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 <div id="drawer"><a href="../" class="">Home</a><a href="../services/" class="">Services</a><a href="../about/" class="">About</a><a href="../portfolio/" class="">Portfolio</a><a href="../blog/" class="">Blog</a><a href="../contact/" class="active">Contact</a><a href="../faqs/" class="">FAQs</a><a class="cta2" href="../contact/">Grow My Business</a></div>
 <div class="page-hero ct-hero"><div class="wrap">
 
-<h1 class="ct-h1">Do you have a project <span class="hl">in your mind?</span></h1>
-<p class="sub">Fill the form and it opens WhatsApp with your message ready to send. Or reach us directly below. Everything stays in writing, from first message to final quote.</p>
+<h1>Tell us what you want built.</h1>
+<p class="sub">A website, an online store, an app, or a logo. Send the details below and we reply with scope, price and timeline in writing, before any work starts.</p>
 <div class="ct-quick">
-<a href="https://wa.me/923185802098"><svg viewBox="0 0 32 32" fill="#22C55E" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>WhatsApp +92 318 5802098</a>
-<a href="mailto:contact@abizglobalservices.com"><svg viewBox="0 0 24 24" fill="#0A2145" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>contact@abizglobalservices.com</a>
-<a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener"><span class="star" aria-hidden="true">&#9733;</span>Reviews on Trustpilot</a>
+<a href="https://wa.me/923185802098">WhatsApp +92 318 5802098</a>
+<a href="mailto:contact@abizglobalservices.com">contact@abizglobalservices.com</a>
+<a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener">Reviews on Trustpilot</a>
 </div>
 </div></div>
 <section class="block tight"><div class="wrap"><div class="split">
 <div class="ct-form-card" data-reveal>
 <h2>Tell us about your project</h2>
-<p class="ct-form-sub">What happens next: send this form and we reply with scope, price and timeline in writing. Choose WhatsApp or email below, whichever suits you. Your details are only used to reply to this enquiry. See our <a href="../privacy-policy/" style="color:#0E9BD3;text-decoration:underline">Privacy Policy</a>.</p>
+<p class="ct-form-sub">This form opens WhatsApp or your email app with the message already written. You press send there, nothing is sent from this page. Your details are used only to reply to this enquiry, as our <a href="../privacy-policy/">Privacy Policy</a> explains.</p>
 <form class="contact ct-form" id="contact-form">
 <fieldset style="border:0;display:grid;gap:10px"><legend style="font-size:15px;font-weight:500;margin-bottom:2px">How should we reply?</legend>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <label class="ct-channel"><input type="radio" name="channel" value="WhatsApp" checked> WhatsApp</label>
 <label class="ct-channel"><input type="radio" name="channel" value="Email"> Email</label>
 </div></fieldset>
-<style>.ct-channel{display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 18px;border:1.6px solid #E1E3DC;border-radius:16px;background:#fff;font-weight:500;cursor:pointer}
-form.contact label.ct-channel{display:flex;flex-direction:row;align-items:center}form.contact .ct-channel input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:#0E9BD3}
-.ct-hero::before,.ct-hero::after,.ct-panel::after,.ct-trust::after{display:none!important}
-.ct-go{display:none!important}@media(max-width:1020px){.ct-card{padding:20px;gap:12px}.ct-ic{width:46px;height:46px}.ct-card .ct-val{font-size:15.5px;word-break:break-all}.ct-form-card{padding:30px 24px}}</style>
+
 <div class="ct-grid">
 <span class="ct-field"><input name="name" required autocomplete="name" placeholder=" "><label>Full Name *</label></span>
 <span class="ct-field"><input name="email" type="email" required autocomplete="email" placeholder=" "><label>Email *</label></span>
@@ -156,33 +147,29 @@ form.contact label.ct-channel{display:flex;flex-direction:row;align-items:center
 </div>
 <span class="ct-field"><textarea name="details" rows="6" required placeholder=" "></textarea><label>Write Project Details *</label></span>
 <button class="btn ct-submit" type="submit">Send on WhatsApp</button>
-<p class="ct-note">Nothing is sent from this page. Your chosen app opens with the message ready, and you press send there. Read our <a href="../privacy-policy/" style="color:#0E9BD3;text-decoration:underline">Privacy Policy</a>.</p>
+<p class="ct-note">We reply on the channel you picked above. If your project needs files or a long brief, email is easier.</p>
 </form>
 </div>
 <div>
-<div class="ct-cards">
-<a class="ct-card" href="https://wa.me/923185802098" data-reveal>
-<span class="ct-ic wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></span>
-<span><h3>WhatsApp</h3><span class="ct-val">+92 318 5802098</span><span class="ct-sub" style="display:block">Chat with the team directly</span></span>
-</a>
-<a class="ct-card" href="mailto:contact@abizglobalservices.com" data-reveal data-delay="90">
-<span class="ct-ic mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-<span><h3>Email</h3><span class="ct-val">contact@abizglobalservices.com</span><span class="ct-sub" style="display:block">For briefs, files and detailed questions</span></span>
-</a>
-<div class="ct-card" data-reveal data-delay="180">
-<span class="ct-ic pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
-<span><h3>Location</h3><span class="ct-val">Sargodha, Punjab, Pakistan</span><span class="ct-sub" style="display:block">Working with clients in Pakistan and abroad, fully online</span></span>
+<div class="ct-rows">
+<a class="ct-row" href="https://wa.me/923185802098" data-reveal>
+<h3>WhatsApp</h3><span class="ct-val">+92 318 5802098</span>
+<span class="ct-sub">Fastest way to reach the team. Send text, voice notes or screenshots of what you like.</span></a>
+<a class="ct-row" href="mailto:contact@abizglobalservices.com" data-reveal data-delay="90">
+<h3>Email</h3><span class="ct-val">contact@abizglobalservices.com</span>
+<span class="ct-sub">Best for briefs, files and detailed questions.</span></a>
+<div class="ct-row" data-reveal data-delay="180">
+<h3>Where we work</h3><span class="ct-val">Sargodha, Punjab, Pakistan</span>
+<span class="ct-sub">Fully online, with clients in Pakistan and abroad.</span></div>
 </div>
-</div>
-<div class="panel navy ct-panel" data-reveal data-delay="120"><p class="label" style="color:#9FD8F2">Free quote</p>
-<h2 style="font-size:36px">Clear written quote before work starts.</h2>
-<p>No hidden charges, ever. Share your requirements and we reply with scope, price and timeline.</p>
-<div class="ct-chips"><span>Scope in writing</span><span>Price in writing</span><span>Timeline in writing</span><span>Design approved first</span></div>
+<div class="ct-panel" data-reveal data-delay="120">
+<h2>You get the quote in writing before work starts.</h2>
+<p>Send your requirements and the reply covers all four of these, so there is nothing to guess later.</p>
+<ul><li>The exact scope of the work</li><li>The total price</li><li>The delivery timeline</li><li>Design samples to approve before we build</li></ul>
 </div>
 </div></div></div></section>
 <section class="block tight"><div class="wrap">
-<div class="ct-sec-head" data-reveal><p class="label">What happens next</p>
-<h2>From first message to <span class="hl">launch</span></h2></div>
+<div class="ct-sec-head" data-reveal><h2>What happens after you send it</h2></div>
 <div class="ct-steps">
 <div class="ct-step" data-reveal><span class="n">1</span><h3>Send your details</h3><p>Use the form above or message us on WhatsApp with what you need built.</p></div>
 <div class="ct-step" data-reveal data-delay="90"><span class="n">2</span><h3>Get a written quote</h3><p>We reply with the scope, price and timeline in writing. No hidden charges.</p></div>
@@ -191,13 +178,12 @@ form.contact label.ct-channel{display:flex;flex-direction:row;align-items:center
 </div>
 <div class="ct-trust" data-reveal>
 <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-<p>Rated 4.4 on Trustpilot. Real client reviews, published there.</p>
+<p>Rated 4.4 out of 5 on Trustpilot, from client reviews published there.</p>
 <a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener">Read our reviews</a>
 </div>
 </div></section>
 <section class="block tight"><div class="wrap">
-<div class="ct-sec-head" data-reveal><p class="label">Before you ask</p>
-<h2>Quick <span class="hl">answers</span></h2></div>
+<div class="ct-sec-head" data-reveal><h2>Questions people ask first</h2></div>
 <div class="ct-faq">
 <details data-reveal><summary>How do I get a quote?<span class="plus" aria-hidden="true">+</span></summary>
 <p>Send your project details through the form or WhatsApp. We reply with a clear written quote covering scope, price and timeline, before any work starts.</p></details>
@@ -241,5 +227,5 @@ else{window.open('https://wa.me/923185802098?text='+encodeURIComponent(msg),'_bl
 <span class="foot-legal"><a href="../privacy-policy/">Privacy Policy</a> <a href="../terms-of-service/">Terms of Service</a> <a href="../terms-of-use/">Terms of Use</a> <a href="../refund-cancellation-policy/">Refund &amp; Cancellation</a></span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/923185802098" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
-<script src="../assets/enhance.js?v=20261211r" defer></script>
+<script src="../assets/enhance.js?v=20261211s" defer></script>
 </body></html>
