@@ -345,3 +345,177 @@ module(function(){
 });
 });
 })();
+
+/* ===== Premium smooth scroll (desktop, lerp) + ABIZ chatbot ===== */
+(function(){
+  'use strict';
+  var fine = window.matchMedia('(pointer:fine)').matches;
+  if (fine && window.innerWidth > 900) {
+    var target = window.scrollY, current = window.scrollY, raf = null, userHold = false;
+    var maxY = function(){ return document.documentElement.scrollHeight - window.innerHeight; };
+    var loop = function(){
+      current += (target - current) * 0.085;
+      if (Math.abs(target - current) < 0.4) { current = target; window.scrollTo(0, current); raf = null; return; }
+      window.scrollTo(0, current);
+      raf = requestAnimationFrame(loop);
+    };
+    var kick = function(){ if (!raf) raf = requestAnimationFrame(loop); };
+    window.addEventListener('wheel', function(e){
+      if (e.ctrlKey) return;
+      var chat = document.getElementById('abiz-chat');
+      if (chat && chat.contains(e.target)) return;
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+      target = Math.max(0, Math.min(maxY(), target + d));
+      kick();
+    }, {passive:false});
+    window.addEventListener('scroll', function(){
+      if (!raf) { target = window.scrollY; current = window.scrollY; }
+    }, {passive:true});
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      target = Math.max(0, Math.min(maxY(), el.getBoundingClientRect().top + window.scrollY - 100));
+      kick();
+    });
+    window.addEventListener('keydown', function(e){
+      var step = {ArrowDown:90, ArrowUp:-90, PageDown:innerHeight*0.85, PageUp:-innerHeight*0.85, ' ':innerHeight*0.85}[e.key];
+      if (step === undefined || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      e.preventDefault();
+      target = Math.max(0, Math.min(maxY(), target + step));
+      kick();
+    });
+  }
+
+  /* ---------- Chatbot ---------- */
+  var script = document.querySelector('script[src$="assets/enhance.js"]');
+  var P = script ? script.getAttribute('src').replace('assets/enhance.js','') : '';
+  var WA = 'https://wa.me/923185802098';
+  var DATA = [
+    ['Services', [
+      ['What services do you offer?', 'We build business websites, e-commerce stores, mobile apps and custom software. We also do brand identity and logo design, SEO, social media marketing, and AI automation including chatbots. See all services here: <a href="'+P+'services/">Our Services</a>.'],
+      ['Do you build e-commerce stores?', 'Yes. Online stores are one of our main services, with products, payments, delivery setup and an admin panel you can manage yourself. Details: <a href="'+P+'services/custom-web-development/">Custom Web Development</a>.'],
+      ['Do you make mobile apps?', 'Yes, Android and iOS apps plus the admin panel and backend behind them. See <a href="'+P+'services/software-app-development/">Software & App Development</a>.'],
+      ['Can you redesign my existing website?', 'Yes. We can redesign or fix your current website, keep your content and domain, and rebuild it faster and cleaner. Share your current site link on WhatsApp and we will review it.'],
+      ['Do you do logo and branding?', 'Yes, logo design and full brand identity: colours, fonts and the complete look for your business. See <a href="'+P+'services/brand-identity-design/">Brand Identity Design</a>.'],
+      ['Do you write website content?', 'Content writing is included in our website packages. We write clear pages for your services so visitors understand and contact you.'],
+      ['Do you offer AI chatbots and automation?', 'Yes. WhatsApp chatbots, AI automation for repetitive tasks, and our own All-in-One Marketing Tool. See <a href="'+P+'services/ai-automation/">AI Automation</a> and the <a href="'+P+'all-in-one-marketing-tool/">Marketing Tool</a>.'],
+      ['Do you help with domain and hosting?', 'Yes. We guide you on buying your domain and hosting in your own name, then set everything up: website, SSL, email and backups.']
+    ]],
+    ['Pricing', [
+      ['How much does a website cost?', 'It depends on pages and features. Our published packages start at $499 one-time for a 5-page business website, $1,199 for up to 10 pages or an e-commerce store, and $2,499 for Enterprise. Monthly plans start at $89/month. Full details: <a href="'+P+'services/">Pricing & Packages</a>. Your exact quote is confirmed in writing before work starts.'],
+      ['How does pricing work?', 'Share your requirements, we confirm scope, price and timeline in writing, then work starts. No hidden charges.'],
+      ['Are installments available?', 'Yes. Our Business Scale and Enterprise packages are available on installments, and monthly plans spread the cost over 6 to 12 months. Ask us on WhatsApp for the plan that fits you.'],
+      ['How can I pay?', 'We confirm payment options with your quote, including bank transfer and online payment methods for international clients. You always know the full amount before paying anything.'],
+      ['Is there a refund policy?', 'Yes, our refund and cancellation terms are published here: <a href="'+P+'refund-cancellation-policy/">Refund & Cancellation Policy</a>.'],
+      ['How do I get a quote?', 'Tap Talk to a human below and message us on WhatsApp with your project details, or use the <a href="'+P+'contact/">contact form</a>. We reply with a clear written quote.']
+    ]],
+    ['Process', [
+      ['How long does a project take?', 'A standard business website is usually ready in about 1 to 2 weeks once content is final. Stores and apps take longer depending on features. Your timeline is confirmed with the quote, before work starts.'],
+      ['What is your process?', 'Six steps: 01 Idea, 02 UX, 03 UI, 04 Development, 05 SEO & Security, 06 Launch. You see designs first and approve before we build.'],
+      ['How do we get started?', 'Message us on WhatsApp with what you need. We discuss, send a written quote, you approve the design direction, then we build and launch with you.'],
+      ['How many revisions do I get?', 'We work in approval stages, design first, so changes are easy early. Reasonable revisions within the agreed scope are part of the process.'],
+      ['Will I see the design before building?', 'Yes. Design samples come first, you pick and approve, then we code exactly that design.'],
+      ['Can I book a call?', 'Yes. Tap Book a free call at the top of the page, or message us on WhatsApp and we will fix a time. We mostly work over chat so everything stays in writing.']
+    ]],
+    ['Work & Team', [
+      ['Can I see your previous work?', 'Yes, all completed projects are here: <a href="'+P+'portfolio/">Our Portfolio</a>. Featured work includes DClinics, Pukhtoon Education and the MDCAT Prep Master app.'],
+      ['Who is on the team?', 'ABIZ is led by Wafa Abbas, CEO & Co-Founder, and Ibrar Ul Hassan, CTO & Co-Founder, with an in-house team of 8 designers, developers and marketers. Meet everyone: <a href="'+P+'team/">Our Team</a>.'],
+      ['Where are you located?', 'We are based in Sargodha, Punjab, Pakistan, and work with clients in Pakistan and abroad, fully online.'],
+      ['Do you work with international clients?', 'Yes. We work with clients outside Pakistan over WhatsApp and email, with written quotes and staged approvals, so distance is not a problem.'],
+      ['What languages do you work in?', 'We communicate in English and Urdu, and build websites in English, Urdu and other languages your customers need.'],
+      ['Do you have reviews?', 'Yes, real client reviews are on Trustpilot. You can read them from the reviews section on our homepage.']
+    ]],
+    ['SEO & Marketing', [
+      ['Will my website rank on Google?', 'Every site includes basic SEO setup and Google indexing. For growth, our SEO service works on keywords, content and technical fixes. See <a href="'+P+'services/seo-growth/">SEO & Growth</a>. Nobody honest can guarantee a number one rank, and we will not promise that.'],
+      ['Do you run ads and social media?', 'Yes, social media marketing and ad campaigns are part of our services: <a href="'+P+'services/social-media-marketing/">Social Media Marketing</a>.'],
+      ['Is my website fast and secure?', 'Speed and security setup is included in our packages: optimisation, SSL and security hardening. Higher packages include deeper speed and security work.'],
+      ['Will my site work on mobile?', 'Yes, every website is mobile responsive and tested on phone, tablet and desktop before delivery.']
+    ]],
+    ['Support', [
+      ['Do you provide support after launch?', 'Yes. Packages include free support from 1 to 6 months depending on the plan, and care plans continue after that. We do not disappear after launch.'],
+      ['Can I update the website myself?', 'Yes. You get an admin panel and we show you how to update text, pictures and products yourself.'],
+      ['What if I am not satisfied?', 'We work in approval stages so you see and approve the design before building. If something is not right, tell us and we fix it within the agreed scope. Refund terms: <a href="'+P+'refund-cancellation-policy/">Refund Policy</a>.'],
+      ['How is my privacy handled?', 'Our privacy policy is published here: <a href="'+P+'privacy-policy/">Privacy Policy</a>. We only use your details to reply and deliver your project.'],
+      ['Are you hiring or offering internships?', 'Openings change with workload. Send your CV and portfolio on WhatsApp or email and we will keep it on file for the next opening.'],
+      ['How do I contact a human?', 'Tap Talk to a human below: WhatsApp +92 318 5802098 or email contact@abizglobalservices.com. A real person from the ABIZ team replies.']
+    ]]
+  ];
+
+  var btn = document.createElement('button');
+  btn.id = 'abiz-chat-btn';
+  btn.setAttribute('aria-label', 'Open chat');
+  btn.innerHTML = '<span class="dot"></span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.8 1.4 5.3 3.7 6.9L5 22l4.4-2.2c.8.2 1.7.3 2.6.3 5.5 0 10-4 10-9S17.5 2 12 2zm-4.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>';
+  var panel = document.createElement('div');
+  panel.id = 'abiz-chat';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'ABIZ chat');
+  panel.innerHTML =
+    '<div class="ch-head"><img src="' + P + 'assets/abiz-logo-white.png" alt="ABIZ">' +
+    '<div><div class="t">Chat with ABIZ</div><div class="s">Quick answers, real team behind it</div></div>' +
+    '<button class="ch-close" aria-label="Close chat">✕</button></div>' +
+    '<div class="ch-body" id="ch-body"></div>' +
+    '<div class="ch-cats" id="ch-cats"></div>' +
+    '<div class="ch-qs" id="ch-qs"></div>' +
+    '<div class="ch-foot"><a class="ch-wa" href="' + WA + '" target="_blank" rel="noopener">Talk to a human</a>' +
+    '<a class="ch-mail" href="mailto:contact@abizglobalservices.com">Email us</a></div>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+  var body = panel.querySelector('#ch-body');
+  var catsEl = panel.querySelector('#ch-cats');
+  var qsEl = panel.querySelector('#ch-qs');
+  var greeted = false;
+  function addMsg(html, who){
+    var d = document.createElement('div');
+    d.className = 'ch-msg ' + who;
+    d.innerHTML = html;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  }
+  function answer(q, a){
+    addMsg(q, 'me');
+    var t = document.createElement('div');
+    t.className = 'ch-typing';
+    t.innerHTML = '<i></i><i></i><i></i>';
+    body.appendChild(t);
+    body.scrollTop = body.scrollHeight;
+    setTimeout(function(){
+      t.remove();
+      addMsg(a, 'bot');
+    }, 650 + Math.random() * 450);
+  }
+  function showCat(i){
+    catsEl.querySelectorAll('.ch-cat').forEach(function(c, j){ c.classList.toggle('on', i === j); });
+    qsEl.innerHTML = '';
+    DATA[i][1].forEach(function(pair){
+      var b = document.createElement('button');
+      b.className = 'ch-q';
+      b.textContent = pair[0];
+      b.addEventListener('click', function(){ answer(pair[0], pair[1]); });
+      qsEl.appendChild(b);
+    });
+  }
+  DATA.forEach(function(cat, i){
+    var b = document.createElement('button');
+    b.className = 'ch-cat';
+    b.textContent = cat[0];
+    b.addEventListener('click', function(){ showCat(i); });
+    catsEl.appendChild(b);
+  });
+  showCat(0);
+  function toggle(open){
+    panel.classList.toggle('open', open);
+    if (open && !greeted) {
+      greeted = true;
+      addMsg('Assalam o Alaikum, welcome to <b>ABIZ Global Services</b>. Pick a question below, or talk to a human on WhatsApp any time.', 'bot');
+    }
+  }
+  btn.addEventListener('click', function(){ toggle(!panel.classList.contains('open')); });
+  panel.querySelector('.ch-close').addEventListener('click', function(){ toggle(false); });
+})();
