@@ -120,7 +120,10 @@ module(function(){
 /* ---------- split-text heading reveals (skips typewriters) ---------- */
 var splitHeadings=[];
 module(function(){
-  var heads=$$("main h1, main h2, h1.split, h2.split, .split");
+  var heads=$$("main h2, h2.split, .split");
+  /* A9: one signature word-rise per page, not on every heading.
+     First eligible section heading wins; the rest reveal normally. */
+  heads=heads.slice(0,1);
   heads.forEach(function(h){
     if(h.hasAttribute("data-no-split"))return;
     if($(".cursor,[id$='-word'],.typewriter,[data-typewriter]",h))return; /* typewriter: hands off */
@@ -368,6 +371,99 @@ module(function(){
     setTimeout(function(){window.location.href=url.href},320);
   });
 });
+
+/* ---------- UI/UX round 2026-12-12 modules ---------- */
+/* M15 long titles step down */
+module(function(){
+  $$("h1").forEach(function(h){
+    if((h.textContent||"").trim().length>55)h.classList.add("enh-long-title");
+  });
+});
+
+/* M21 + M5 chip/tab state system (selected = navy/white) */
+module(function(){
+  [".pf-filter",".plan-tab"].forEach(function(sel){
+    var group=$$(sel);
+    if(!group.length)return;
+    function select(btn){
+      group.forEach(function(b){
+        var on=b===btn;
+        b.classList.toggle("on",on);
+        b.setAttribute("aria-pressed",on?"true":"false");
+        b.style.background="";b.style.color="";b.style.borderColor="";
+      });
+    }
+    group.forEach(function(b){b.addEventListener("click",function(){select(b)})});
+    /* reflect the state the page itself starts in */
+    var initial=group.filter(function(b){return b.classList.contains("on")})[0]||group[0];
+    select(initial);
+  });
+});
+
+/* A1 hero strip pauses on touch as well as hover */
+module(function(){
+  $$(".strip").forEach(function(strip){
+    var resume=null;
+    strip.addEventListener("touchstart",function(){
+      strip.classList.add("enh-paused");clearTimeout(resume);
+    },{passive:true});
+    strip.addEventListener("touchend",function(){
+      resume=setTimeout(function(){strip.classList.remove("enh-paused")},1600);
+    },{passive:true});
+  });
+});
+
+/* A4 process node dots fill as their step activates */
+module(function(){
+  var circles=$$(".process svg circle"),stops=$$(".process .stop");
+  if(!circles.length||!stops.length)return;
+  function sync(){
+    stops.forEach(function(stop,i){
+      if(circles[i])circles[i].classList.toggle("enh-filled",stop.classList.contains("on"));
+    });
+  }
+  var mo=new MutationObserver(sync);
+  stops.forEach(function(stop){mo.observe(stop,{attributes:true,attributeFilter:["class"]})});
+  sync();
+});
+
+/* A10 footer dotted travel runs only while the footer is in view */
+module(function(){
+  var targets=$$("footer .dotted, footer .giant");
+  if(!targets.length||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){en.target.classList.toggle("enh-inview",en.isIntersecting)});
+  },{threshold:0.08});
+  targets.forEach(function(t){io.observe(t)});
+});
+
+/* I2 sticky mobile action bar: Grow My Business + WhatsApp.
+   Appears after the hero, hides at the footer, while the drawer
+   or chatbot is open (CSS), and body padding keeps content clear.
+   Chat launcher and back-to-top sit above it (enhance.css). */
+module(function(){
+  var script=document.querySelector('script[src*="assets/enhance.js"]');
+  var prefix=script?script.getAttribute("src").split("assets/enhance.js")[0]:"";
+  var bar=document.createElement("div");
+  bar.className="enh-actionbar";
+  bar.innerHTML='<a class="ab-primary" href="'+prefix+'contact/">Grow My Business</a>'+
+    '<a class="ab-wa" href="https://wa.me/923185802098" target="_blank" rel="noopener">WhatsApp</a>';
+  document.body.appendChild(bar);
+  var footerVisible=false;
+  var footer=$("footer");
+  if(footer&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      footerVisible=entries[0].isIntersecting;update();
+    },{threshold:0.04}).observe(footer);
+  }
+  function update(){
+    var pastHero=(window.scrollY||0)>520;
+    bar.classList.toggle("show",pastHero&&!footerVisible);
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+});
 });
 })();
 
@@ -458,7 +554,7 @@ module(function(){
       ['How do we get started?', 'Message us on WhatsApp with what you need. We discuss, send a written quote, you approve the design direction, then we build and launch with you.'],
       ['How many revisions do I get?', 'We work in approval stages, design first, so changes are easy early. Reasonable revisions within the agreed scope are part of the process.'],
       ['Will I see the design before building?', 'Yes. Design samples come first, you pick and approve, then we code exactly that design.'],
-      ['Can I book a call?', 'Yes. Tap Book a free call at the top of the page, or message us on WhatsApp and we will fix a time. We mostly work over chat so everything stays in writing.']
+      ['Can I book a call?', 'Yes. Tap Grow My Business at the top of the page, or message us on WhatsApp and we will fix a time. We mostly work over chat so everything stays in writing.']
     ]],
     ['Work & Team', [
       ['Can I see your previous work?', 'Yes, all completed projects are here: <a href="'+P+'portfolio/">Our Portfolio</a>. Featured work includes DClinics, Pukhtoon Education and the MDCAT Prep Master app.'],
@@ -738,6 +834,7 @@ module(function(){
   showCat(0);
   function toggle(open){
     panel.classList.toggle('open', open);
+    document.body.classList.toggle('enh-chat-open', open);
     if (open && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       setTimeout(function(){ var t = panel.querySelector('#ch-text'); if (t) t.focus(); }, 420);
     }

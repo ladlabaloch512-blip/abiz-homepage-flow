@@ -157,3 +157,82 @@ footer.site-footer{background:#0B0C0D;color:#fff;margin-top:110px;padding:80px 0
   section.block{padding:46px 0}
   .svc-item h3{font-size:23px}
 }
+
+/* ===== UI/UX apply-all 2026-12-12: portfolio + services (M5/M13/M14/M21/I3/I5/I10/A3/A6) ===== */
+/* M5+M21: chips/tabs 44px, selected navy/white, unselected white/dark/border.
+   body-prefixed + !important so this wins over enhance.css on these pages. */
+body .chips .chip{min-height:44px!important;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;color:var(--ink);border:1.5px solid #C4C8C0;cursor:pointer;font-family:inherit}
+body .chips .chip[aria-pressed="true"]{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+body .chips .chip .chip-count{font-size:13px;font-weight:600;background:#EEF1F3;color:var(--grey);border-radius:999px;padding:1px 9px;line-height:1.5}
+body .chips .chip[aria-pressed="true"] .chip-count{background:rgba(255,255,255,.18);color:#fff}
+body a.chip{min-height:44px}
+/* I10 portfolio tools */
+.pf-tools{margin-bottom:36px}
+.pf-search{display:block;max-width:560px}
+.pf-search-label{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+.pf-search input{width:100%;min-height:56px;font-family:inherit;font-size:17px;padding:14px 20px;border:1.6px solid #C4C8C0;border-radius:16px;background:#fff;color:var(--ink)}
+.pf-search input:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+.pf-chips{margin-top:18px}
+.pf-count{margin-top:16px;color:var(--grey);font-size:15px}
+.pf-empty{background:#fff;border-radius:22px;padding:34px;color:var(--grey);font-size:17px;margin-top:10px}
+/* M13/I3 portfolio cards: larger image, compact body */
+body #pf-grid .thumb,body .pf-similar .thumb{aspect-ratio:4/3}
+body #pf-grid .body,body .pf-similar .body{padding:20px 22px 24px;gap:7px}
+body #pf-grid h3,body .pf-similar h3{font-size:21px}
+body #pf-grid .body p:not(.meta),body .pf-similar .body p:not(.meta){font-size:15px;line-height:1.5}
+.pf-domain{margin-top:14px;color:var(--grey);font-size:16px}
+/* M14 detail ending */
+.pf-service-used{font-size:19px;max-width:760px}
+.pf-service-used a{color:var(--cyan-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pf-similar-h{font-size:clamp(30px,3.6vw,44px);margin:44px 0 26px}
+.pf-cta{margin-top:44px}
+/* A3 services preview following the row */
+.svc-wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:start}
+body .svc-wrap .svc-item{grid-template-columns:44px 1fr 1.1fr}
+body .svc-wrap .svc-item h3{font-size:27px}
+.svc-preview{position:sticky;top:130px}
+.svc-preview-frame{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:var(--navy);box-shadow:0 24px 56px rgba(10,20,40,.14)}
+.svc-preview-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+.svc-preview-img.is-active{opacity:1}
+.svc-preview-cap{margin-top:14px;font-weight:600;font-size:17px}
+body .svc-item.is-active{background:#fff;padding-left:22px}
+body .svc-item.is-active .num{color:var(--cyan-d);font-weight:600}
+body .svc-item.is-active .arr{background:var(--cyan);color:#06222F;transform:rotate(-38deg)}
+/* I5 deliverables + starting price */
+.deliver-grid{align-items:stretch}
+.deliver-card{background:#fff;border-radius:26px;padding:38px 34px;box-shadow:0 14px 40px rgba(10,20,40,.07)}
+.deliver-card h2{font-size:32px;margin-bottom:20px}
+.deliver-list{list-style:none;display:grid;gap:14px;color:#2A2D30;font-size:17px}
+.deliver-list li{padding-left:34px;position:relative}
+.deliver-list li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+.deliver-price-amount{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.deliver-price-amount small{font-size:17px;color:var(--grey);font-weight:400}
+.deliver-price p{color:var(--grey)}
+.deliver-price .plain-link{color:var(--cyan-d);font-weight:600}
+@media(max-width:1020px){
+  .svc-wrap{grid-template-columns:1.25fr .75fr;gap:28px}
+  .svc-preview{top:116px}
+  body .svc-wrap .svc-item{grid-template-columns:36px 1fr;padding:26px 8px}
+  body .svc-wrap .svc-item p{display:block;grid-column:2;font-size:15px}
+  body .svc-item h3{font-size:24px}
+}
+@media(max-width:640px){
+  /* M13 mobile: 2-column compact portfolio grid */
+  body #pf-grid{grid-template-columns:1fr 1fr;gap:14px}
+  body #pf-grid .card{border-radius:18px}
+  body #pf-grid .body{padding:14px 14px 16px;gap:5px}
+  body #pf-grid h3{font-size:16px;line-height:1.3}
+  body #pf-grid .meta{font-size:11px}
+  body #pf-grid .body p:not(.meta){font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body #pf-grid .go{font-size:13px}
+  .pf-search input{font-size:16px}
+  /* A3 mobile: preview sticks under header, rows scroll past it */
+  .svc-wrap{grid-template-columns:1fr;gap:0}
+  .svc-preview{order:-1;top:104px;z-index:5;margin-bottom:18px;background:var(--bg);padding-bottom:10px}
+  .svc-preview-frame{aspect-ratio:auto;height:210px;border-radius:20px}
+  .svc-preview-img{object-fit:cover;object-position:center 30%}
+  .svc-preview-cap{margin-top:8px;font-size:15px}
+  body .svc-item{padding:22px 6px}
+  .deliver-card{padding:30px 24px}
+  .deliver-price-amount{font-size:34px}
+}

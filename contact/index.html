@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="../favicon.ico?v=20261211k" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=20261211k">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=20261211k">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20261211k">
+<link rel="icon" href="../favicon.ico?v=20261211l" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=20261211l">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=20261211l">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20261211l">
 <title>Contact | ABIZ Global Services</title>
 <meta name="description" content="Contact ABIZ Global Services on WhatsApp or email for a free quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/pages.css?v=20261211k">
-<link rel="stylesheet" href="../assets/enhance.css?v=20261211k">
+<link rel="stylesheet" href="../assets/pages.css?v=20261211l">
+<link rel="stylesheet" href="../assets/enhance.css?v=20261211l">
 <style>
 /* Contact page premium layer (same navy/cyan system, Poppins) */
 .ct-hero{position:relative;overflow:hidden}
@@ -116,7 +116,7 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 <a class="cta" href="../contact/">Grow My Business</a>
 <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-<div id="drawer"><a href="../" class="">Home</a><a href="../services/" class="">Services</a><a href="../about/" class="">About</a><a href="../portfolio/" class="">Portfolio</a><a href="../blog/" class="">Blog</a><a href="../contact/" class="active">Contact</a><a href="../faqs/" class="">FAQs</a><a class="cta2" href="../contact/">Book a free call</a></div>
+<div id="drawer"><a href="../" class="">Home</a><a href="../services/" class="">Services</a><a href="../about/" class="">About</a><a href="../portfolio/" class="">Portfolio</a><a href="../blog/" class="">Blog</a><a href="../contact/" class="active">Contact</a><a href="../faqs/" class="">FAQs</a><a class="cta2" href="../contact/">Grow My Business</a></div>
 <div class="page-hero ct-hero"><div class="wrap">
 
 <h1 class="ct-h1">Do you have a project <span class="hl">in your mind?</span></h1>
@@ -130,8 +130,17 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 <section class="block tight"><div class="wrap"><div class="split">
 <div class="ct-form-card" data-reveal>
 <h2>Tell us about your project</h2>
-<p class="ct-form-sub">Five quick fields. The form opens WhatsApp with your message written and ready.</p>
+<p class="ct-form-sub">What happens next: send this form and we reply with scope, price and timeline in writing. Choose WhatsApp or email below, whichever suits you. Your details are only used to reply to this enquiry. See our <a href="../privacy-policy/" style="color:#0E9BD3;text-decoration:underline">Privacy Policy</a>.</p>
 <form class="contact ct-form" id="contact-form">
+<fieldset style="border:0;display:grid;gap:10px"><legend style="font-size:15px;font-weight:500;margin-bottom:2px">How should we reply?</legend>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<label class="ct-channel"><input type="radio" name="channel" value="WhatsApp" checked> WhatsApp</label>
+<label class="ct-channel"><input type="radio" name="channel" value="Email"> Email</label>
+</div></fieldset>
+<style>.ct-channel{display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 18px;border:1.6px solid #E1E3DC;border-radius:16px;background:#fff;font-weight:500;cursor:pointer}
+form.contact label.ct-channel{display:flex;flex-direction:row;align-items:center}form.contact .ct-channel input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:#0E9BD3}
+.ct-hero::before,.ct-hero::after,.ct-panel::after,.ct-trust::after{display:none!important}
+.ct-go{display:none!important}@media(max-width:1020px){.ct-card{padding:20px;gap:12px}.ct-ic{width:46px;height:46px}.ct-card .ct-val{font-size:15.5px;word-break:break-all}.ct-form-card{padding:30px 24px}}</style>
 <div class="ct-grid">
 <span class="ct-field"><input name="name" required autocomplete="name" placeholder=" "><label>Full Name *</label></span>
 <span class="ct-field"><input name="email" type="email" required autocomplete="email" placeholder=" "><label>Email *</label></span>
@@ -141,9 +150,13 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 <option>AI Automation</option><option>Something else</option></select><label>Project Type *</label></span>
 <span class="ct-field"><input name="mobile" required autocomplete="tel" placeholder=" "><label>Mobile *</label></span>
 </div>
+<div class="ct-grid">
+<span class="ct-field"><select name="budget"><option value="">Select a range</option><option>Under PKR 50,000</option><option>PKR 50,000 to 100,000</option><option>PKR 100,000 to 300,000</option><option>PKR 300,000 or more</option><option>Not sure yet</option></select><label>Budget Range (optional)</label></span>
+<span class="ct-field"><select name="timeline"><option value="">Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1 to 3 months</option><option>Just researching</option></select><label>Timeline (optional)</label></span>
+</div>
 <span class="ct-field"><textarea name="details" rows="6" required placeholder=" "></textarea><label>Write Project Details *</label></span>
-<button class="btn ct-submit" type="submit">Send on WhatsApp <span class="arr">&#8599;</span></button>
-<p class="ct-note">Nothing is sent from this page. WhatsApp opens with your message ready, and you press send there.</p>
+<button class="btn ct-submit" type="submit">Send on WhatsApp</button>
+<p class="ct-note">Nothing is sent from this page. Your chosen app opens with the message ready, and you press send there. Read our <a href="../privacy-policy/" style="color:#0E9BD3;text-decoration:underline">Privacy Policy</a>.</p>
 </form>
 </div>
 <div>
@@ -151,11 +164,11 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 <a class="ct-card" href="https://wa.me/923185802098" data-reveal>
 <span class="ct-ic wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></span>
 <span><h3>WhatsApp</h3><span class="ct-val">+92 318 5802098</span><span class="ct-sub" style="display:block">Chat with the team directly</span></span>
-<span class="ct-go" aria-hidden="true">&#8599;</span></a>
+</a>
 <a class="ct-card" href="mailto:contact@abizglobalservices.com" data-reveal data-delay="90">
 <span class="ct-ic mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
 <span><h3>Email</h3><span class="ct-val">contact@abizglobalservices.com</span><span class="ct-sub" style="display:block">For briefs, files and detailed questions</span></span>
-<span class="ct-go" aria-hidden="true">&#8599;</span></a>
+</a>
 <div class="ct-card" data-reveal data-delay="180">
 <span class="ct-ic pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
 <span><h3>Location</h3><span class="ct-val">Sargodha, Punjab, Pakistan</span><span class="ct-sub" style="display:block">Working with clients in Pakistan and abroad, fully online</span></span>
@@ -178,8 +191,8 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 </div>
 <div class="ct-trust" data-reveal>
 <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-<p>Real client reviews, published on Trustpilot.</p>
-<a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener">Read our reviews <span aria-hidden="true">&#8594;</span></a>
+<p>Rated 4.4 on Trustpilot. Real client reviews, published there.</p>
+<a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener">Read our reviews</a>
 </div>
 </div></section>
 <section class="block tight"><div class="wrap">
@@ -195,10 +208,18 @@ a.ct-card:hover .ct-go{transform:translate(3px,-3px);background:#1FB6E8;color:#0
 </div>
 </div></section>
 <script>
-document.getElementById('contact-form').addEventListener('submit',function(e){e.preventDefault();
+(function(){var form=document.getElementById('contact-form'),btn=form.querySelector('.ct-submit');
+function channel(){var r=form.querySelector('input[name="channel"]:checked');return r?r.value:'WhatsApp';}
+form.querySelectorAll('input[name="channel"]').forEach(function(r){r.addEventListener('change',function(){
+btn.textContent=(channel()==='Email'?'Send by email':'Send on WhatsApp');});});
+form.addEventListener('submit',function(e){e.preventDefault();
 var f=new FormData(e.target);
-var msg='Assalam o Alaikum ABIZ, I want to discuss a project.\n\nName: '+f.get('name')+'\nEmail: '+f.get('email')+'\nProject Type: '+f.get('type')+'\nMobile: '+f.get('mobile')+'\nDetails: '+f.get('details');
-window.open('https://wa.me/923185802098?text='+encodeURIComponent(msg),'_blank');});
+var msg='Assalam o Alaikum ABIZ, I want to discuss a project.\n\nName: '+f.get('name')+'\nEmail: '+f.get('email')+'\nProject Type: '+f.get('type')+'\nMobile: '+f.get('mobile')
++(f.get('budget')?'\nBudget Range: '+f.get('budget'):'')
++(f.get('timeline')?'\nTimeline: '+f.get('timeline'):'')
++'\nReply by: '+channel()+'\nDetails: '+f.get('details');
+if(channel()==='Email'){window.location.href='mailto:contact@abizglobalservices.com?subject='+encodeURIComponent('Project enquiry: '+f.get('type'))+'&body='+encodeURIComponent(msg);}
+else{window.open('https://wa.me/923185802098?text='+encodeURIComponent(msg),'_blank');}});})();
 </script>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
@@ -207,9 +228,9 @@ window.open('https://wa.me/923185802098?text='+encodeURIComponent(msg),'_blank')
 <div><h4>Services</h4><ul><li><a href="../services/social-media-marketing/">Social Media Marketing</a></li><li><a href="../services/software-app-development/">Software &amp; App Development</a></li><li><a href="../services/seo-growth/">SEO &amp; Growth</a></li><li><a href="../services/ai-automation/">AI &amp; Automation</a></li><li><a href="../services/brand-identity-design/">Brand Identity Design</a></li><li><a href="../services/custom-web-development/">Custom Web Development</a></li></ul></div>
 <div><h4>Company</h4><ul>
 <li><a href="../about/">About Us</a></li><li><a href="../team/">Our Team</a></li>
-<li><a href="../portfolio/">Portfolio</a></li><li><a href="../case-studies/">Case Studies</a></li>
+<li><a href="../portfolio/">Portfolio</a></li>
 <li><a href="../blog/">Blog</a></li><li><a href="../faqs/">FAQs</a></li>
-<li><a href="../all-in-one-marketing-tool/">All-in-One Marketing Tool</a></li></ul></div>
+</ul></div>
 <div><h4>Contact</h4><div class="foot-contact">
 <a href="mailto:contact@abizglobalservices.com">contact@abizglobalservices.com</a>
 <a href="https://wa.me/923185802098">WhatsApp +92 318 5802098</a>
@@ -220,5 +241,5 @@ window.open('https://wa.me/923185802098?text='+encodeURIComponent(msg),'_blank')
 <span><a href="../privacy-policy/">Privacy Policy</a> <a href="../terms-of-service/">Terms of Service</a> <a href="../terms-of-use/">Terms of Use</a> <a href="../refund-cancellation-policy/">Refund &amp; Cancellation</a></span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/923185802098" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
-<script src="../assets/enhance.js?v=20261211k" defer></script>
+<script src="../assets/enhance.js?v=20261211l" defer></script>
 </body></html>

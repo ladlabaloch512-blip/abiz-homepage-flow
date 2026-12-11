@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico?v=20261211k" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211k">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211k">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211k">
+<link rel="icon" href="favicon.ico?v=20261211l" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211l">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211l">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211l">
 <title>Page Not Found | ABIZ Global Services</title>
 <meta name="description" content="The page you are looking for does not exist on ABIZ Global Services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/pages.css?v=20261211k">
-<link rel="stylesheet" href="assets/enhance.css?v=20261211k">
+<link rel="stylesheet" href="assets/pages.css?v=20261211l">
+<link rel="stylesheet" href="assets/enhance.css?v=20261211l">
 </head><body>
 <header class="site-header">
 <a class="logo" href=""><img src="assets/abiz-logo-white.png" alt="ABIZ Global Services"></a>
@@ -17,13 +17,47 @@
 <a class="cta" href="contact/">Grow My Business</a>
 <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-<div id="drawer"><a href="" class="">Home</a><a href="services/" class="">Services</a><a href="about/" class="">About</a><a href="portfolio/" class="">Portfolio</a><a href="blog/" class="">Blog</a><a href="contact/" class="">Contact</a><a href="faqs/" class="">FAQs</a><a class="cta2" href="contact/">Book a free call</a></div>
-<div class="page-hero" style="text-align:center;padding-bottom:40px"><div class="wrap">
+<div id="drawer"><a href="" class="">Home</a><a href="services/" class="">Services</a><a href="about/" class="">About</a><a href="portfolio/" class="">Portfolio</a><a href="blog/" class="">Blog</a><a href="contact/" class="">Contact</a><a href="faqs/" class="">FAQs</a><a class="cta2" href="contact/">Grow My Business</a></div>
+<style>
+footer.site-footer{margin-top:56px}.page-hero h1 .hl{padding:0 .1em .02em;border-radius:22px}
+.nf-search{max-width:620px;margin:36px auto 0;text-align:left}
+.nf-search label{font-weight:500;display:block;margin-bottom:10px}
+.nf-row{display:flex;gap:12px}
+.nf-row input{flex:1;min-width:0;font-family:inherit;font-size:17px;padding:16px 20px;border:1.6px solid #D9DBD4;border-radius:999px;background:#fff;color:#111214;min-height:56px}
+.nf-row input:focus{outline:2px solid #1FB6E8;border-color:#1FB6E8}
+.nf-results{list-style:none;margin-top:16px;display:grid;gap:8px}
+.nf-results a{display:flex;align-items:center;min-height:52px;padding:12px 20px;background:#fff;border-radius:16px;font-weight:500;box-shadow:0 10px 30px rgba(10,20,40,.06)}
+.nf-results a:hover{color:#0E9BD3}
+.nf-pop{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.nf-pop a{min-height:48px;display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;border:1.6px solid #D9DBD4;background:#fff;font-weight:500}
+.nf-pop a:hover{border-color:#1FB6E8;color:#0E9BD3}
+@media(max-width:560px){.nf-row{flex-direction:column}.nf-row .btn{justify-content:center}}
+</style>
+<div class="page-hero" style="text-align:center;padding:180px 0 10px"><div class="wrap">
 <p class="label">Error 404</p>
-<h1 style="font-size:clamp(90px,16vw,220px)">4<span class="hl">0</span>4</h1>
-<p class="sub" style="margin-left:auto;margin-right:auto">This page took a wrong turn. The good stuff is back on the homepage.</p>
-<p style="margin-top:36px"><a class="btn" href="./">Back to homepage</a></p>
+<h1 style="font-size:clamp(80px,13vw,170px)">4<span class="hl">0</span>4</h1>
+<p class="sub" style="margin-left:auto;margin-right:auto">This page took a wrong turn. Search the site, or jump to a popular page below.</p>
+<form class="nf-search" id="nf-form" role="search">
+<label for="nf-input">Search ABIZ pages</label>
+<div class="nf-row"><input id="nf-input" type="search" placeholder="Try pricing, portfolio, contact" autocomplete="off">
+<button class="btn" type="submit">Search</button></div>
+<ul class="nf-results" id="nf-results" aria-live="polite"></ul>
+</form>
+<div class="nf-pop">
+<a href="./">Home</a><a href="services/">Services</a><a href="portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a><a href="contact/">Contact</a>
+</div>
+<p style="margin-top:34px"><a class="btn" href="./">Back to homepage</a></p>
 </div></div>
+<script>
+(function(){var pages=[["Home", "./"], ["Services", "services/"], ["Custom Web Development", "services/custom-web-development/"], ["Software and App Development", "services/software-app-development/"], ["SEO and Growth", "services/seo-growth/"], ["AI and Automation", "services/ai-automation/"], ["Brand Identity Design", "services/brand-identity-design/"], ["Social Media Marketing", "services/social-media-marketing/"], ["Portfolio", "portfolio/"], ["About Us", "about/"], ["Our Team", "team/"], ["Blog", "blog/"], ["Website Cost in Pakistan", "blog/website-cost-pakistan/"], ["FAQs", "faqs/"], ["Contact", "contact/"], ["All-in-One Marketing Tool", "all-in-one-marketing-tool/"], ["Privacy Policy", "privacy-policy/"]],input=document.getElementById('nf-input'),list=document.getElementById('nf-results'),form=document.getElementById('nf-form');
+function render(){var q=input.value.trim().toLowerCase();list.innerHTML='';
+if(!q)return;
+var hits=pages.filter(function(p){return p[0].toLowerCase().indexOf(q)>-1;});
+if(!hits.length){list.innerHTML='<li style="color:#5C6066;padding:8px 4px">No page matches that. Try services, portfolio or contact.</li>';return;}
+hits.slice(0,6).forEach(function(p){var li=document.createElement('li');var a=document.createElement('a');a.href=p[1];a.textContent=p[0];li.appendChild(a);list.appendChild(li);});}
+input.addEventListener('input',render);
+form.addEventListener('submit',function(e){e.preventDefault();var first=list.querySelector('a');if(first)window.location.href=first.getAttribute('href');});})();
+</script>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><img class="logo" src="assets/abiz-logo-white.png" alt="ABIZ Global Services">
@@ -31,9 +65,9 @@
 <div><h4>Services</h4><ul><li><a href="services/social-media-marketing/">Social Media Marketing</a></li><li><a href="services/software-app-development/">Software &amp; App Development</a></li><li><a href="services/seo-growth/">SEO &amp; Growth</a></li><li><a href="services/ai-automation/">AI &amp; Automation</a></li><li><a href="services/brand-identity-design/">Brand Identity Design</a></li><li><a href="services/custom-web-development/">Custom Web Development</a></li></ul></div>
 <div><h4>Company</h4><ul>
 <li><a href="about/">About Us</a></li><li><a href="team/">Our Team</a></li>
-<li><a href="portfolio/">Portfolio</a></li><li><a href="case-studies/">Case Studies</a></li>
+<li><a href="portfolio/">Portfolio</a></li>
 <li><a href="blog/">Blog</a></li><li><a href="faqs/">FAQs</a></li>
-<li><a href="all-in-one-marketing-tool/">All-in-One Marketing Tool</a></li></ul></div>
+</ul></div>
 <div><h4>Contact</h4><div class="foot-contact">
 <a href="mailto:contact@abizglobalservices.com">contact@abizglobalservices.com</a>
 <a href="https://wa.me/923185802098">WhatsApp +92 318 5802098</a>
@@ -44,5 +78,5 @@
 <span><a href="privacy-policy/">Privacy Policy</a> <a href="terms-of-service/">Terms of Service</a> <a href="terms-of-use/">Terms of Use</a> <a href="refund-cancellation-policy/">Refund &amp; Cancellation</a></span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/923185802098" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 10.2 11.4 6.5 16 6.5s8.3 3.7 8.3 8.4-3.7 9.8-8.3 9.8zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.7-4.7-4.4-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.6 5.3 1.7 1.1 3.2 1.5 4.3 1.3.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
-<script src="assets/enhance.js?v=20261211k" defer></script>
+<script src="assets/enhance.js?v=20261211l" defer></script>
 </body></html>
