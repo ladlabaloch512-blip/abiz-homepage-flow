@@ -685,3 +685,8 @@ body footer .giant.enh-inview{animation-play-state:running}
   body footer .foot-grid a.fbtn{display:inline-flex;justify-content:center;text-align:center}
   body footer .foot-grid>div:last-child{grid-column:1/-1}
 }
+
+/* Mobile long reviews: Read full toggle */
+#review-more{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:-14px auto 30px;padding:10px 26px;border-radius:999px;border:1.5px solid rgba(159,216,242,.55);background:transparent;color:#9ADCF4;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+#review-more[hidden]{display:none}
+@media(min-width:721px){#review-more{display:none!important}}

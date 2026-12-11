@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico?v=20261211m" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211m">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211m">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211m">
+<link rel="icon" href="favicon.ico?v=20261211n" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211n">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211n">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211n">
 <title>ABIZ Global Services | Websites, Stores and Apps</title>
 <meta name="description" content="ABIZ Global Services designs and builds websites, online stores and mobile apps, from idea to launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/enhance.css?v=20261211m">
+<link rel="stylesheet" href="assets/enhance.css?v=20261211n">
 <style>
 :root{
   --bg:#F6F7F8; --ink:#111214; --grey:#5C6066; --line:#D9DBD4;
@@ -502,6 +502,7 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
       <span class="pill">Client reviews</span>
       <p class="review-score">Rated <b>4.4 out of 5</b> on Trustpilot<span class="tp-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
       <p id="review-quote"></p>
+      <button id="review-more" type="button" aria-expanded="false" hidden>Read full</button>
       <p id="review-who"></p>
       <div class="review-progress" aria-hidden="true"><i id="review-bar"></i></div>
       <div class="review-pills" id="review-pills"></div>
@@ -592,7 +593,7 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 
 /* ---------- data (real content only) ---------- */
-var stripImgs=["assets/kidoraa-1.jpg","assets/pukhtoon-1.jpg","assets/work-shots/verone-online-desktop.jpg","assets/kitchen-1.jpg","assets/work-shots/giggleandgadgets-com-desktop.jpg","assets/work-shots/karachi-jewellers-com-desktop.jpg","assets/mdcat-1.jpg","assets/work-shots/zynveros-com-desktop.jpg","assets/work-shots/dastakdo-com-desktop.jpg","assets/kidoraa-2.jpg","assets/work-shots/nutricalfoods-com-desktop.jpg","assets/pukhtoon-2.jpg"];
+var stripImgs=["assets/work-shots/dclinics-org-desktop.jpg","assets/pukhtoon-1.jpg","assets/work-gallery/verone-online-2.jpg","assets/work-shots/accountinglodge-com-desktop.jpg","assets/work-gallery/giggleandgadgets-com-2.jpg","assets/work-shots/saacofragrances-com-desktop.jpg","assets/mdcat-1.jpg","assets/work-shots/zynveros-com-desktop.jpg","assets/work-shots/dastakdo-com-desktop.jpg","assets/work-shots/singlersports-com-desktop.jpg","assets/work-shots/nutricalfoods-com-desktop.jpg","assets/pukhtoon-2.jpg"];
 var clients=["Kidoraa","Siddique Boot House","Pukhtoon Education","Signature Kitchens","DClinics","Verone","Karachi Jewellers","Giggle &amp; Gadgets"];
 var tools=["WordPress","Shopify","WooCommerce","Figma","Meta Ads","Google Analytics","WhatsApp Business","Hostinger"];
 var projects=[
@@ -683,16 +684,29 @@ $$(".faq-item").forEach(function(item){
 });
 
 /* reviews */
-var ri=0,rtimer=null;
+var ri=0,rtimer=null,reviewExpanded=false;
+function renderReview(){
+  var q=$("#review-quote"),btn=$("#review-more"),full=reviews[ri];
+  var mobile=window.innerWidth<=720;
+  if(mobile&&!reviewExpanded&&full.length>190){
+    var cut=full.slice(0,160);cut=cut.slice(0,cut.lastIndexOf(" "));
+    q.textContent=cut+"\u2026";
+    btn.hidden=false;btn.textContent="Read full";btn.setAttribute("aria-expanded","false");
+  }else{
+    q.textContent=full;
+    if(mobile&&full.length>190){btn.hidden=false;btn.textContent="Show less";btn.setAttribute("aria-expanded","true");}
+    else btn.hidden=true;
+  }
+}
 $("#review-pills").innerHTML=reviews.map(function(r,i){
   return '<button data-i="'+i+'" aria-label="Show review '+(i+1)+' of '+reviews.length+'"></button>';
 }).join("");
 function showReview(i){
-  ri=i;
+  ri=i;reviewExpanded=false;
   var q=$("#review-quote"),w=$("#review-who");
   q.style.opacity=0;w.style.opacity=0;
   setTimeout(function(){
-    q.textContent=reviews[i];
+    renderReview();
     w.textContent="Client review on Trustpilot";
     q.style.opacity=1;w.style.opacity=1;
   },260);
@@ -707,10 +721,16 @@ function reviewBar(){
 function autoReview(){clearInterval(rtimer);reviewBar();rtimer=setInterval(function(){showReview((ri+1)%reviews.length);reviewBar()},6000)}
 var reviewPanel=$("#review-panel");
 reviewPanel.addEventListener("mouseenter",function(){clearInterval(rtimer);var b=$("#review-bar");if(b){var w=getComputedStyle(b).width;b.style.transition="none";b.style.width=w}});
-reviewPanel.addEventListener("mouseleave",autoReview);
+reviewPanel.addEventListener("mouseleave",function(){if(!reviewExpanded)autoReview()});
 reviewPanel.addEventListener("touchstart",function(){clearInterval(rtimer)},{passive:true});
 $$("#review-pills button").forEach(function(b){b.addEventListener("click",function(){showReview(+b.dataset.i);autoReview()})});
-$("#review-quote").textContent=reviews[0];
+renderReview();
+$("#review-more").addEventListener("click",function(){
+  reviewExpanded=!reviewExpanded;renderReview();
+  if(reviewExpanded){clearInterval(rtimer);var b=$("#review-bar");if(b){var bw=getComputedStyle(b).width;b.style.transition="none";b.style.width=bw;}}
+  else autoReview();
+});
+window.addEventListener("resize",renderReview);
 $("#review-who").textContent="Client review on Trustpilot";
 $$("#review-pills button")[0].classList.add("on");
 autoReview();
@@ -823,6 +843,6 @@ window.addEventListener("scroll",onScroll,{passive:true});
 window.addEventListener("resize",onScroll);
 onScroll();
 </script>
-<script src="assets/enhance.js?v=20261211m" defer></script>
+<script src="assets/enhance.js?v=20261211n" defer></script>
 </body>
 </html>

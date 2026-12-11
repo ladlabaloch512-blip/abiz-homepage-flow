@@ -694,6 +694,45 @@ module(function(){
   }
   var FLAT = [];
   DATA.forEach(function(cat){ cat[1].forEach(function(pair){ FLAT.push(pair); }); });
+
+  /* ----- Small intents: greetings, thanks, bye, identity, location.
+     Checked before dataset matching so "hi" never hits fallback.
+     Reply mirrors the visitor's language and script. ----- */
+  function smallIntent(q){
+    var t = ' ' + q.toLowerCase().replace(/[!.?,;:'"]/g,' ').replace(/\s+/g,' ').trim() + ' ';
+    var urdu = /[\u0600-\u06FF]/.test(q);
+    var roman = /\b(salam|salaam|assalam|aoa|shukriya|kahan|kaun|aap|hai|hain|kya)\b/.test(t);
+    var invite = ' Ask me about our services, pricing or process, or tap <b>Quick questions</b> below.';
+    var inviteRoman = ' Aap services, pricing ya process ke baare mein pooch sakte hain, ya neeche <b>Quick questions</b> tap karein.';
+    var inviteUrdu = ' آپ ہماری سروسز، قیمت یا پراسیس کے بارے میں پوچھ سکتے ہیں، یا نیچے <b>Quick questions</b> دبائیں۔';
+    if (/(السلام|سلام)/.test(q))
+      return 'وعلیکم السلام! <b>ABIZ Global Services</b> میں خوش آمدید۔' + inviteUrdu;
+    if (/\b(assalam|salam|salaam|aoa)\b/.test(t))
+      return 'Wa alaikum assalam! Welcome to <b>ABIZ Global Services</b>.' + (roman ? inviteRoman : invite);
+    if (/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/.test(t) && t.trim().split(' ').length <= 5)
+      return 'Hello, welcome to <b>ABIZ Global Services</b>.' + invite;
+    if (/(شکریہ|جزاک)/.test(q))
+      return 'بہت شکریہ! اگر مزید کوئی سوال ہو تو ضرور پوچھیں، یا <b>Talk to a human</b> دبا کر ہماری ٹیم سے بات کریں۔';
+    if (/\b(thanks|thank you|thankyou|shukriya|jazakallah|jazak allah)\b/.test(t))
+      return roman ? 'Bohat shukriya! Agar koi aur sawal ho to zaroor poochein, ya <b>Talk to a human</b> tap karke hamari team se baat karein.'
+                   : 'You are welcome. If you have another question, just ask, or tap <b>Talk to a human</b> to speak with our team.';
+    if (/(خدا حافظ|اللہ حافظ)/.test(q))
+      return 'اللہ حافظ! جب بھی ویب سائٹ، اسٹور یا ایپ کی ضرورت ہو، ہم حاضر ہیں۔';
+    if (/\b(bye|goodbye|allah hafiz|khuda hafiz|see you)\b/.test(t))
+      return roman ? 'Allah hafiz! Jab bhi website, store ya app ki zaroorat ho, hum hazir hain.'
+                   : 'Goodbye for now. Whenever you need a website, store or app, we are here.';
+    if (/(آپ کون|تم کون|آپ کا نام)/.test(q))
+      return 'میں <b>ABIZ Global Services</b> کا چیٹ اسسٹنٹ ہوں۔ ہم ویب سائٹس، آن لائن اسٹورز، موبائل ایپس اور SEO بناتے ہیں۔' + inviteUrdu;
+    if (/\b(who are you|your name|what is your name|aap kaun|tum kaun|aap ka naam)\b/.test(t))
+      return roman ? 'Main <b>ABIZ Global Services</b> ka chat assistant hoon. Hum websites, online stores, mobile apps aur SEO banate hain.' + inviteRoman
+                   : 'I am the chat assistant for <b>ABIZ Global Services</b>. We build websites, online stores, mobile apps and SEO.' + invite;
+    if (/(کہاں|لوکیشن|پتہ)/.test(q))
+      return 'ہم سرگودھا، پنجاب، پاکستان میں ہیں اور پاکستان سمیت دنیا بھر کے کلائنٹس کے ساتھ آن لائن کام کرتے ہیں۔';
+    if (/\b(where are you|your location|where located|kahan hain|kahan ho|office kahan)\b/.test(t))
+      return roman ? 'Hum Sargodha, Punjab, Pakistan mein hain aur Pakistan samait duniya bhar ke clients ke saath online kaam karte hain.'
+                   : 'We are based in Sargodha, Punjab, Pakistan, and work online with clients in Pakistan and abroad.';
+    return null;
+  }
   function datasetMatch(q){
     var qt = tokens(q);
     if (!qt.length) return null;
@@ -775,6 +814,11 @@ module(function(){
       botSay(html);
       sending = false;
     };
+    var small = smallIntent(q);
+    if (small) {
+      setTimeout(function(){ finish(small); setQuick(true); }, 500 + Math.random() * 350);
+      return;
+    }
     var hit = datasetMatch(q);
     if (hit) {
       setTimeout(function(){ finish(hit[1]); }, 650 + Math.random() * 450);
