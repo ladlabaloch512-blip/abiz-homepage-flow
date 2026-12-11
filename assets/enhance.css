@@ -309,13 +309,13 @@ html,body{overflow-x:clip}
 .wa-float{display:none!important}
 body .chat-bubble{display:none!important}
 #chat{display:none!important}
-#abiz-chat-btn{position:fixed;right:22px;bottom:22px;z-index:120;box-sizing:border-box;max-width:calc(100vw - 32px);height:64px;border-radius:999px;border:0;background:#101112;color:#fff;cursor:pointer;box-shadow:0 18px 42px rgba(10,20,40,.32);display:flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;font-family:'Poppins',sans-serif;transition:transform .3s,padding .45s cubic-bezier(.22,1,.36,1)}
+#abiz-chat-btn{position:fixed;right:22px;bottom:22px;z-index:120;box-sizing:border-box;max-width:calc(100vw - 32px);height:64px;border-radius:999px;border:0;background:#101112;color:#fff;cursor:pointer;box-shadow:0 18px 42px rgba(10,20,40,.32);display:flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;font-family:'Poppins',sans-serif;transition:transform .3s,padding .45s cubic-bezier(.22,1,.36,1),gap .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1)}
 #abiz-chat-btn:hover{transform:scale(1.04)}
 #abiz-chat-btn .ch-launch-ic{position:relative;width:44px;height:44px;border-radius:50%;background:#1FB6E8;display:grid;place-items:center;flex:none}
 #abiz-chat-btn svg{width:25px;height:25px;fill:#06222F}
 #abiz-chat-btn .dot{position:absolute;top:-1px;right:-1px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2.5px solid #101112}
 #abiz-chat-btn .ch-launch-label{font-size:16px;font-weight:500;white-space:nowrap;max-width:220px;overflow:hidden;transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s}
-#abiz-chat-btn.mini{padding:10px}
+#abiz-chat-btn.mini{padding:10px;gap:0;width:64px;justify-content:center}
 #abiz-chat-btn.mini .ch-launch-label{max-width:0;opacity:0}
 #abiz-chat,#abiz-chat *{box-sizing:border-box}
 #abiz-chat{position:fixed;right:24px;bottom:100px;z-index:121;width:min(392px,calc(100vw - 48px));max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 124px));background:#FBFBF8;border-radius:28px;box-shadow:0 34px 90px rgba(10,20,40,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);font-family:'Poppins',sans-serif}

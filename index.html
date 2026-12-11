@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico?v=20261211e" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211e">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211e">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211e">
+<link rel="icon" href="favicon.ico?v=20261211f" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211f">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211f">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211f">
 <title>ABIZ Global Services | Websites, Stores and Apps</title>
 <meta name="description" content="ABIZ Global Services designs and builds websites, online stores and mobile apps, from idea to launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/enhance.css?v=20261211e">
+<link rel="stylesheet" href="assets/enhance.css?v=20261211f">
 <style>
 :root{
   --bg:#F2F3EF; --ink:#111214; --grey:#5C6066; --line:#D9DBD4;
@@ -699,20 +699,42 @@ window.addEventListener("load",function(){setTimeout(function(){
 },850)});
 setTimeout(function(){var l=$("#loader");if(l){l.classList.add("done");setTimeout(function(){l.remove()},950)}},3200);
 
-/* typewriters A2 A11 A17 */
+/* typewriters A2 A11 A17
+   Never blank: deletion stops at one character, then the next word's
+   first character replaces it in the same step, so the highlight box
+   always holds a word. Steps run on absolute deadlines with catch-up,
+   so background-tab timer throttling or scrolling away and back can
+   never strand it empty: on return it jumps straight to where the
+   cycle should be. */
 function typewriter(el,words,typeMs,delMs,pauseMs){
-  var wi=0,ci=words[0].length,del=false;
-  function tick(){
+  if(!el)return;
+  var wi=0,ci=words[0].length,phase="hold"; /* hold -> del -> type */
+  var deadline=performance.now()+pauseMs,timer=null;
+  el.textContent=words[0];
+  function step(){
     var word=words[wi];
-    if(!del){
-      if(ci<word.length){ci++;el.textContent=word.slice(0,ci);setTimeout(tick,typeMs)}
-      else{del=true;setTimeout(tick,pauseMs)}
-    }else{
-      if(ci>0){ci--;el.textContent=word.slice(0,ci);setTimeout(tick,delMs)}
-      else{del=false;wi=(wi+1)%words.length;setTimeout(tick,320)}
+    if(phase==="hold"){phase="del";deadline+=delMs}
+    else if(phase==="del"){
+      if(ci>1){ci--;el.textContent=word.slice(0,ci);deadline+=delMs}
+      else{wi=(wi+1)%words.length;ci=1;el.textContent=words[wi].slice(0,1);phase="type";deadline+=typeMs}
+    }else{ /* type */
+      word=words[wi];
+      if(ci<word.length){ci++;el.textContent=word.slice(0,ci);deadline+=typeMs}
+      else{phase="hold";deadline+=pauseMs}
     }
   }
-  setTimeout(tick,pauseMs);
+  function tick(){
+    timer=null;
+    var now=performance.now(),guard=0;
+    while(now>=deadline&&guard++<500)step();
+    if(now>=deadline)deadline=now+typeMs; /* very long absence: resync */
+    timer=setTimeout(tick,Math.max(16,deadline-performance.now()));
+  }
+  function wake(){if(timer){clearTimeout(timer);timer=null}tick()}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
+  window.addEventListener("pageshow",wake);
+  window.addEventListener("focus",wake);
+  timer=setTimeout(tick,pauseMs);
 }
 typewriter($("#hero-word"),["Website","App","Store","Launch"],95,48,2100);
 typewriter($("#about-word"),["ABIZ","your launch"],95,42,2600);
@@ -768,6 +790,6 @@ window.addEventListener("scroll",onScroll,{passive:true});
 window.addEventListener("resize",onScroll);
 onScroll();
 </script>
-<script src="assets/enhance.js?v=20261211e" defer></script>
+<script src="assets/enhance.js?v=20261211f" defer></script>
 </body>
 </html>

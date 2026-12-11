@@ -393,8 +393,8 @@ module(function(){
   }
 
   /* ---------- Chatbot ---------- */
-  var script = document.querySelector('script[src$="assets/enhance.js"]');
-  var P = script ? script.getAttribute('src').replace('assets/enhance.js','') : '';
+  var script = document.querySelector('script[src*="assets/enhance.js"]');
+  var P = script ? script.getAttribute('src').split('assets/enhance.js')[0] : '';
   var WA = 'https://wa.me/923185802098';
   var DATA = [
     ['Services', [
@@ -451,7 +451,18 @@ module(function(){
   btn.id = 'abiz-chat-btn';
   btn.setAttribute('aria-label', 'Open chat');
   btn.innerHTML = '<span class="ch-launch-ic"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.8 1.4 5.3 3.7 6.9L5 22l4.4-2.2c.8.2 1.7.3 2.6.3 5.5 0 10-4 10-9S17.5 2 12 2zm-4.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
-  setTimeout(function(){ btn.classList.add('mini'); }, 6000);
+  /* Label shows once per visit, then hides to the single round icon
+     and stays hidden across pages in the same visit. */
+  var labelSeen = false;
+  try { labelSeen = sessionStorage.getItem('abiz-chat-label-seen') === '1'; } catch (e) {}
+  if (labelSeen) {
+    btn.classList.add('mini');
+  } else {
+    setTimeout(function(){
+      btn.classList.add('mini');
+      try { sessionStorage.setItem('abiz-chat-label-seen', '1'); } catch (e) {}
+    }, 4000);
+  }
   var panel = document.createElement('div');
   panel.id = 'abiz-chat';
   panel.setAttribute('role', 'dialog');
