@@ -7,9 +7,10 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
 h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.1}
 .label{font-size:14px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;margin-bottom:20px}
-.btn{display:inline-flex;align-items:center;gap:14px;background:var(--cyan);color:#06222F;font-weight:500;font-size:17px;padding:16px 30px;border-radius:999px;transition:background .25s,transform .25s;min-height:56px;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--cyan-d);transform:translateY(-2px)}
-.btn .arr{width:28px;height:28px;border:1.6px solid rgba(6,34,47,.55);border-radius:50%;display:grid;place-items:center;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#06222F;font-weight:500;font-size:17px;padding:16px 30px;border-radius:999px;transition:background .25s,color .25s;min-height:56px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0A2145;color:#fff}
+.btn>span{display:none}
+.btn::after{content:"\2192";font-size:1.05em;line-height:1;font-weight:500}
 .btn.dark{background:#101112;color:#fff}
 .plain-link{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;min-height:48px}
 .plain-link:hover{color:var(--cyan-d)}
@@ -107,8 +108,11 @@ form.contact input:focus,form.contact select:focus,form.contact textarea:focus{o
 .info-card h3{font-size:22px;margin-bottom:10px}
 .info-card p,.info-card a{color:var(--grey);font-size:18px}
 .info-card a:hover{color:var(--cyan-d)}
-/* pricing */
-.price-card{padding:38px 34px}
+/* pricing: equal height per row, buttons aligned at the bottom,
+   equal button size (flex column + margin-top:auto) */
+.grid:has(>.price-card){align-items:stretch}
+.price-card{padding:38px 34px;display:flex;flex-direction:column;height:100%}
+.price-card .btn{margin-top:auto;align-self:stretch;justify-content:center;min-height:58px;padding:16px 24px;font-size:17px;white-space:nowrap}
 .price-card .amount{font-size:52px;font-weight:600;letter-spacing:-.03em}
 .price-card .amount small{font-size:17px;color:var(--grey);font-weight:400}
 .price-card ul{list-style:none;margin:22px 0 28px;display:grid;gap:12px;color:var(--grey)}

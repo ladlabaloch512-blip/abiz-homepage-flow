@@ -49,7 +49,7 @@ module(function(){
   });
 });
 
-var ticking=false;
+var ticking=false,lastY=window.scrollY||0;
 function onScrollFrame(){
   ticking=false;
   var y=window.scrollY||window.pageYOffset||0;
@@ -57,6 +57,15 @@ function onScrollFrame(){
   var p=max>0?Math.min(1,Math.max(0,y/max)):0;
   progress.style.transform="scaleX("+p+")";
   if(header)header.classList.toggle("enh-scrolled",y>42);
+  /* smart header: hide scrolling down past hero/top area, reveal scrolling up */
+  if(header){
+    var drawerOpen=document.body.classList.contains("enh-drawer-open");
+    var dy=y-lastY;
+    if(drawerOpen||y<window.innerHeight*0.85){header.classList.remove("enh-hidden")}
+    else if(dy>6){header.classList.add("enh-hidden")}
+    else if(dy<-6){header.classList.remove("enh-hidden")}
+    if(Math.abs(dy)>6)lastY=y;
+  }
   topBtn.classList.toggle("show",y>720);
   topBtn.style.setProperty("--p",p.toFixed(3));
   var vh=window.innerHeight;
@@ -207,20 +216,8 @@ module(function(){
   window.addEventListener("scroll",safetyScroll,{passive:true});
 });
 
-/* ---------- magnetic buttons (desktop pointer only) ---------- */
-module(function(){
-  if(!finePointer)return;
-  $$(".btn,header .cta,.site-header .cta,.fbtn").forEach(function(btn){
-    btn.classList.add("enh-magnetic");
-    btn.addEventListener("mousemove",function(e){
-      var r=btn.getBoundingClientRect();
-      var dx=(e.clientX-r.left-r.width/2)/r.width;
-      var dy=(e.clientY-r.top-r.height/2)/r.height;
-      btn.style.transform="translate("+(dx*10).toFixed(1)+"px,"+(dy*8-3).toFixed(1)+"px)";
-    });
-    btn.addEventListener("mouseleave",function(){btn.style.transform=""});
-  });
-});
+/* Buttons: no magnetic/lift hover (Snow) - colour change only,
+   handled in enhance.css. */
 
 /* ---------- card tilt (desktop pointer only) ---------- */
 module(function(){
@@ -272,14 +269,42 @@ module(function(){
   new MutationObserver(syncOut).observe(quote,{attributes:true,attributeFilter:["style"]});
 });
 
-/* ---------- FAQ: keep open panel height correct on resize ---------- */
+/* ---------- FAQ accordion (inner pages) + resize sync ----------
+   Inner pages (faqs/) use .faq-item > button + .ans and ship no
+   accordion script of their own, so clicks did nothing there.
+   Homepage items use .faq-q + .faq-a and already have their own
+   click handler in the page, so those are left to it (attaching
+   a second handler would toggle twice and cancel out). */
 module(function(){
   var items=$$(".faq-item");
   if(!items.length)return;
+  function ansOf(item){return $(".faq-a",item)||$(".ans",item)}
+  function btnOf(item){return $(".faq-q",item)||$("button",item)}
+  function close(item){
+    item.classList.remove("open");
+    var a=ansOf(item),b=btnOf(item);
+    if(a)a.style.maxHeight="0px";
+    if(b)b.setAttribute("aria-expanded","false");
+  }
+  items.forEach(function(item){
+    var btn=btnOf(item),ans=ansOf(item);
+    if(!btn||!ans)return;
+    if(item.classList.contains("open"))ans.style.maxHeight=ans.scrollHeight+"px";
+    if(btn.classList.contains("faq-q"))return; /* homepage owns its clicks */
+    btn.addEventListener("click",function(){
+      var wasOpen=item.classList.contains("open");
+      items.forEach(close); /* one open at a time */
+      if(!wasOpen){
+        item.classList.add("open");
+        ans.style.maxHeight=ans.scrollHeight+"px";
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
   window.addEventListener("resize",function(){
     items.forEach(function(item){
       if(item.classList.contains("open")){
-        var a=$(".faq-a",item);
+        var a=ansOf(item);
         if(a)a.style.maxHeight=a.scrollHeight+"px";
       }
     });
@@ -403,7 +428,7 @@ module(function(){
      ============================================================ */
   window.ABIZ_CHAT_CONFIG = window.ABIZ_CHAT_CONFIG || {
     geminiKey: "",
-    geminiModel: "gemini-2.5-flash"
+    geminiModel: "gemini-3.5-flash-lite"
   };
   var script = document.querySelector('script[src*="assets/enhance.js"]');
   var P = script ? script.getAttribute('src').split('assets/enhance.js')[0] : '';
@@ -484,8 +509,15 @@ module(function(){
     '<div><div class="t">Chat with ABIZ</div><div class="s">Quick answers, real team behind it</div></div>' +
     '<button class="ch-close" aria-label="Close chat">✕</button></div>' +
     '<div class="ch-body" id="ch-body"></div>' +
+    '<div class="ch-quick" id="ch-quick">' +
+    '<button class="ch-quick-toggle" id="ch-quick-toggle" type="button" aria-expanded="false" aria-controls="ch-quick-body">' +
+    '<span class="ch-quick-label">Quick questions</span>' +
+    '<span class="ch-quick-hint">Pricing, process, services</span>' +
+    '<span class="ch-quick-chev" aria-hidden="true"></span></button>' +
+    '<div class="ch-quick-body" id="ch-quick-body">' +
     '<div class="ch-cats" id="ch-cats"></div>' +
     '<div class="ch-qs" id="ch-qs"></div>' +
+    '</div></div>' +
     '<div class="ch-input"><input id="ch-text" type="text" placeholder="Type your question..." aria-label="Type your question" autocomplete="off" enterkeyhint="send">' +
     '<button id="ch-send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button></div>' +
     '<div class="ch-foot"><a class="ch-wa" href="' + WA + '" target="_blank" rel="noopener">Talk to a human</a>' +
@@ -495,6 +527,17 @@ module(function(){
   var body = panel.querySelector('#ch-body');
   var catsEl = panel.querySelector('#ch-cats');
   var qsEl = panel.querySelector('#ch-qs');
+  var quickEl = panel.querySelector('#ch-quick');
+  var quickToggle = panel.querySelector('#ch-quick-toggle');
+  /* Quick questions stay collapsed by default so the messages area
+     is the main space and the typing box is always in view. */
+  function setQuick(open){
+    quickEl.classList.toggle('open', open);
+    quickToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  quickToggle.addEventListener('click', function(){
+    setQuick(!quickEl.classList.contains('open'));
+  });
   var greeted = false;
   var history = []; /* {role:'user'|'model', text} for AI context */
   function esc(s){
@@ -526,6 +569,7 @@ module(function(){
     if (history.length > 16) history = history.slice(-16);
   }
   function answer(q, a){
+    setQuick(false); /* collapse chips so the answer gets the space */
     addMsg(esc(q), 'me');
     history.push({role:'user', text: q});
     var t = typing();
@@ -611,7 +655,7 @@ module(function(){
       'Services: business websites, e-commerce stores, mobile apps (Android and iOS) with admin panels, custom software and SaaS, brand identity and logo design, SEO and growth, social media marketing and ads, AI automation and WhatsApp chatbots, data analytics, and an All-in-One Marketing Tool. ' +
       'Published pricing: business website from $499 one-time (5 pages), up to 10 pages or e-commerce store $1,199, Enterprise $2,499; monthly plans from $89/month; Business Scale and Enterprise available on installments. Exact quotes are always confirmed in writing before work starts. ' +
       'Process: 01 Idea, 02 UX, 03 UI, 04 Development, 05 SEO & Security, 06 Launch. Design samples are approved before building. A standard website is usually ready in about 1 to 2 weeks once content is final. ' +
-      'Featured work: DClinics, Pukhtoon Education, MDCAT Prep Master App, Velzo Sports, plus 29 completed projects in the portfolio. Real client reviews are on Trustpilot. ' +
+      'Featured work: DClinics, Pukhtoon Education and the MDCAT Prep Master App, plus 29 completed projects in the portfolio. Real client reviews are on Trustpilot. ' +
       'Contact: WhatsApp +92 318 5802098, email contact@abizglobalservices.com. We work in English and Urdu, with clients in Pakistan and abroad, mostly over chat so everything stays in writing. ' +
       'Policies: refund and cancellation, privacy and terms pages are published on this website. Support after launch is included in packages from 1 to 6 months depending on plan.\n\n' +
       'Knowledge base (use these exact facts):\n' + qa + '\n\n' +
@@ -624,13 +668,13 @@ module(function(){
       .replace(/\n/g, '<br>');
     return html;
   }
-  var FALLBACK = 'Good question. I do not want to give you a wrong answer, so please tap <b>Talk to a human</b> below and message us on WhatsApp (+92 318 5802098), or email contact@abizglobalservices.com. A real person from the ABIZ team will reply. You can also pick one of the questions above.';
+  var FALLBACK = 'Good question. I do not want to give you a wrong answer, so please tap <b>Talk to a human</b> below and message us on WhatsApp (+92 318 5802098), or email contact@abizglobalservices.com. A real person from the ABIZ team will reply. You can also tap <b>Quick questions</b> below the chat.';
   function askGemini(q, done){
     var cfg = window.ABIZ_CHAT_CONFIG || {};
     var contents = history.slice(-8).map(function(h){
       return {role: h.role, parts: [{text: h.text}]};
     });
-    fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (cfg.geminiModel || 'gemini-2.5-flash') + ':generateContent?key=' + encodeURIComponent(cfg.geminiKey), {
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (cfg.geminiModel || 'gemini-3.5-flash-lite') + ':generateContent?key=' + encodeURIComponent(cfg.geminiKey), {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
@@ -652,6 +696,7 @@ module(function(){
     q = q.trim();
     if (!q || sending) return;
     sending = true;
+    setQuick(false);
     addMsg(esc(q), 'me');
     history.push({role:'user', text: q});
     var t = typing();
@@ -693,9 +738,12 @@ module(function(){
   showCat(0);
   function toggle(open){
     panel.classList.toggle('open', open);
+    if (open && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      setTimeout(function(){ var t = panel.querySelector('#ch-text'); if (t) t.focus(); }, 420);
+    }
     if (open && !greeted) {
       greeted = true;
-      addMsg('Assalam o Alaikum, welcome to <b>ABIZ Global Services</b>. Type your question below or pick one, and talk to a human on WhatsApp any time.', 'bot');
+      addMsg('Assalam o Alaikum, welcome to <b>ABIZ Global Services</b>. Type your question in the box below, tap <b>Quick questions</b> for ready answers, or talk to a human on WhatsApp any time.', 'bot');
     }
   }
   btn.addEventListener('click', function(){ toggle(!panel.classList.contains('open')); });

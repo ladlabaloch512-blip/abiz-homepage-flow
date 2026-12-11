@@ -20,10 +20,10 @@ body ::selection{background:var(--enh-cyan);color:#06222F}
 body :focus-visible{outline:3px solid var(--enh-cyan);outline-offset:3px;border-radius:6px}
 
 /* ---- custom scrollbar (cyan / navy) ---- */
-html{scrollbar-color:#0E9BD3 #0A2145;scrollbar-width:thin}
-::-webkit-scrollbar{width:11px;height:11px}
+html{scrollbar-color:#0E9BD3 #0A2145;scrollbar-width:auto}
+::-webkit-scrollbar{width:16px;height:16px}
 ::-webkit-scrollbar-track{background:#0A2145}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1FB6E8,#0E6E9E);border-radius:8px;border:2px solid #0A2145}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1FB6E8,#0E6E9E);border-radius:10px;border:3px solid #0A2145}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#4CCBF2,#1FB6E8)}
 
 /* ---- scroll progress bar (JS-created) ---- */
@@ -58,7 +58,8 @@ html{scrollbar-color:#0E9BD3 #0A2145;scrollbar-width:thin}
           mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
 
 /* ---- header shrink / shadow on scroll ---- */
-body header,body .site-header{transition:padding .4s var(--enh-ease),box-shadow .4s,background .4s,width .4s var(--enh-ease)}
+body header,body .site-header{transition:padding .4s var(--enh-ease),box-shadow .4s,background .4s,width .4s var(--enh-ease),transform .45s var(--enh-ease)}
+body header.enh-hidden,body .site-header.enh-hidden{transform:translate(-50%,-160%)}
 body header .logo img,body .site-header .logo img{transition:height .4s var(--enh-ease)}
 body header.enh-scrolled,body .site-header.enh-scrolled{
   padding-top:6px;padding-bottom:6px;background:rgba(16,17,18,.92);
@@ -70,6 +71,16 @@ body header nav a:not(.active)::after,body .site-header nav a:not(.active)::afte
   content:"";position:absolute;left:18px;right:18px;bottom:6px;height:2px;border-radius:2px;
   background:var(--enh-cyan);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--enh-ease)}
 body header nav a:not(.active):hover::after,body .site-header nav a:not(.active):hover::after{transform:scaleX(1)}
+/* Homepage header = inner-page header. Homepage CSS made it narrower
+   (1080px, wider nav padding, extra EN) so flex shrank the CTA and
+   clipped the last letter of "Grow My Business" at the hero; the
+   scrolled padding shrink then freed space and it "grew back".
+   One width/spacing everywhere + CTA flex:none = never clipped. */
+body header,body .site-header{width:min(1180px,94vw);gap:20px}
+body header .logo,body .site-header .logo,body header .en,body .site-header .en{flex:none}
+body header nav,body .site-header nav{gap:2px;min-width:0}
+body header nav a,body .site-header nav a{padding:10px 15px;font-size:16px;white-space:nowrap}
+body header .cta,body .site-header .cta{flex:0 0 auto;white-space:nowrap;padding:14px 24px;font-size:16px}
 /* 7-item menu breathing room between burger and full desktop */
 @media(min-width:1021px) and (max-width:1280px){
   body header,body .site-header{width:min(1180px,97vw);gap:16px;padding-left:26px}
@@ -119,28 +130,25 @@ body footer{background-image:
   radial-gradient(1100px 520px at 50% 118%,rgba(31,182,232,.20),transparent 62%),
   radial-gradient(700px 380px at 4% 0%,rgba(18,50,95,.55),transparent 60%)}
 
-/* ---- buttons: hover lift, arrow slide, shine sweep ---- */
+/* ---- buttons: minimal premium (Snow) ----
+   No shine sweep, no thin outline arrow-circle, no hover lift or
+   magnetic float. Hover is a clean colour change only. The circled
+   arrow span in the markup is hidden and replaced by one clean
+   arrow glyph on .btn; header CTA / footer / drawer stay text-only. */
 body .btn,body header .cta,body .site-header .cta,body .fbtn,body #drawer a.cta2,body .drawer a.cta2{
-  position:relative;overflow:hidden;
-  transition:background .25s,transform .3s var(--enh-ease),box-shadow .35s}
+  border:0;transition:background .25s,color .25s}
+body .btn{gap:10px}
+body .btn>span,body .btn .arr,body header .cta .arr,body .site-header .cta .arr{display:none!important}
+body .btn::after{content:"\2192";font-size:1.05em;line-height:1;font-weight:500}
 body .btn:hover,body header .cta:hover,body .site-header .cta:hover,body .fbtn:hover{
-  background:#0A2145;color:#fff;
-  transform:translateY(-3px);box-shadow:0 16px 34px rgba(14,155,211,.34)}
-body .btn.dark:hover{background:#1FB6E8;color:#06222F}
-body .foot-grid a.fbtn:hover,body footer a.fbtn:hover{color:#fff}
-body .btn:hover .arr,body header .cta:hover .arr,body .site-header .cta:hover .arr{border-color:rgba(255,255,255,.65)}
-body .btn.dark:hover .arr{border-color:rgba(6,34,47,.55)}
-body .btn::after,body header .cta::after,body .site-header .cta::after,body .fbtn::after{
-  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
-  transform:skewX(-18deg);transition:left .65s ease}
-body .btn:hover::after,body header .cta:hover::after,body .site-header .cta:hover::after,body .fbtn:hover::after{left:125%}
-body .btn .arr,body header .cta .arr,body .site-header .cta .arr{transition:transform .35s var(--enh-ease),background .25s,color .25s}
-body .btn:hover .arr,body header .cta:hover .arr,body .site-header .cta:hover .arr{transform:translateX(4px) scale(1.08)}
+  background:#0A2145;color:#fff;transform:none;box-shadow:none}
+body .btn.dark:hover{background:#1FB6E8;color:#06222F;transform:none;box-shadow:none}
+body .foot-grid a.fbtn:hover,body footer a.fbtn:hover{color:#fff;transform:none;box-shadow:none}
+/* pricing cards anywhere: equal height, bottom-aligned equal buttons */
+body .price-card{display:flex;flex-direction:column;height:100%}
+body .price-card .btn{margin-top:auto;align-self:stretch;justify-content:center;min-height:58px;white-space:nowrap}
 body .plain-link span,body .viewall span{transition:transform .35s var(--enh-ease);display:inline-block}
 body .plain-link:hover span,body .viewall:hover span{transform:translateX(5px)}
-body .enh-magnetic{transition:transform .18s ease-out,background .25s,box-shadow .35s}
-body .enh-magnetic:hover{transform:none}/* JS drives the transform while magnetic */
 
 /* ---- reveal system: visible by default, JS hides then reveals ---- */
 body .reveal,body [data-reveal]{opacity:1;transform:none}
@@ -230,11 +238,13 @@ body .review-panel .stars{animation:enh-stars 3.2s ease-in-out infinite}
 @keyframes enh-stars{0%,100%{letter-spacing:8px;opacity:.85}50%{letter-spacing:11px;opacity:1}}
 
 /* ---- FAQ smooth height + icon ---- */
-body .faq-a{transition:max-height .6s var(--enh-ease)}
-body .faq-item{transition:background .4s,box-shadow .4s,border-radius .4s}
-body .faq-q .plus{transition:transform .45s var(--enh-ease),background .3s,border-color .3s,color .3s}
-body .faq-q:hover .plus{border-color:var(--enh-cyan-d);color:var(--enh-cyan-d);transform:rotate(90deg)}
-body .faq-item.open .faq-q:hover .plus{color:inherit;transform:rotate(135deg)}
+body .faq-a,body .faq-item .ans{transition:max-height .6s var(--enh-ease)}
+body .faq-item{transition:background .4s,box-shadow .4s,border-radius .4s,box-shadow .4s}
+body .faq-item>button{min-height:64px;cursor:pointer}
+body .faq-q .plus,body .faq-item>button .plus{transition:transform .45s var(--enh-ease),background .3s,border-color .3s,color .3s}
+body .faq-q:hover .plus,body .faq-item>button:hover .plus{border-color:var(--enh-cyan-d);color:var(--enh-cyan-d);transform:rotate(90deg)}
+body .faq-item.open .faq-q:hover .plus,body .faq-item.open>button:hover .plus{color:inherit;transform:rotate(135deg)}
+body .faq-item.open{box-shadow:0 24px 52px rgba(15,25,45,.12)}
 
 /* ---- footer dotted letters wave (letter spans created by JS) ---- */
 body .dotted .enh-letter{display:inline-block;
@@ -323,18 +333,24 @@ body .chat-bubble{display:none!important}
 #abiz-chat-btn.mini{padding:10px;gap:0;width:64px;justify-content:center}
 #abiz-chat-btn.mini .ch-launch-label{max-width:0;opacity:0}
 #abiz-chat,#abiz-chat *{box-sizing:border-box}
-#abiz-chat{position:fixed;right:24px;bottom:100px;z-index:121;width:min(392px,calc(100vw - 48px));max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 124px));background:#FBFBF8;border-radius:28px;box-shadow:0 34px 90px rgba(10,20,40,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);font-family:'Poppins',sans-serif}
+/* Compact panel: messages are the main space (flex-grow + scroll),
+   quick questions collapse behind one toggle row, and the typing
+   box + human/email buttons are fixed flex-none rows at the bottom,
+   always visible without scrolling the panel. */
+#abiz-chat{position:fixed;right:24px;bottom:100px;z-index:121;width:min(392px,calc(100vw - 48px));max-width:calc(100vw - 32px);height:min(620px,calc(100dvh - 124px));background:#FBFBF8;border-radius:26px;box-shadow:0 34px 90px rgba(10,20,40,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);font-family:'Poppins',sans-serif}
 #abiz-chat.open{opacity:1;transform:none;pointer-events:auto}
-#abiz-chat .ch-head{background:#101112;color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;flex:none}
-#abiz-chat .ch-head img{height:28px}
-#abiz-chat .ch-head .t{font-weight:600;font-size:17px;line-height:1.25}
-#abiz-chat .ch-head .s{font-size:13px;color:#9FD8F2}
-#abiz-chat .ch-close{margin-left:auto;background:#1D1F20;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
-#abiz-chat .ch-body{flex:1 1 auto;min-height:90px;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(500px 300px at 90% 0%,rgba(31,182,232,.12),transparent 60%),#F2F3EF;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
+#abiz-chat .ch-head{background:#101112;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex:none}
+#abiz-chat .ch-head img{height:24px}
+#abiz-chat .ch-head .t{font-weight:600;font-size:16px;line-height:1.25}
+#abiz-chat .ch-head>div{min-width:0}
+#abiz-chat .ch-head .t,#abiz-chat .ch-head .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#abiz-chat .ch-head .s{font-size:12.5px;color:#9FD8F2;line-height:1.35}
+#abiz-chat .ch-close{margin-left:auto;background:#1D1F20;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+#abiz-chat .ch-body{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(500px 300px at 90% 0%,rgba(31,182,232,.12),transparent 60%),#F2F3EF;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
 #abiz-chat .ch-body::-webkit-scrollbar{width:5px}
 #abiz-chat .ch-body::-webkit-scrollbar-track{background:transparent}
 #abiz-chat .ch-body::-webkit-scrollbar-thumb{background:rgba(14,155,211,.55);border-radius:99px;border:0}
-.ch-msg{max-width:86%;padding:13px 17px;border-radius:20px;font-size:15.5px;line-height:1.55;animation:chIn .35s ease both;overflow-wrap:break-word}
+.ch-msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.52;animation:chIn .35s ease both;overflow-wrap:break-word}
 .ch-msg.bot{background:#fff;border-bottom-left-radius:6px;box-shadow:0 6px 20px rgba(10,20,40,.07);align-self:flex-start}
 .ch-msg.me{background:#0A2145;color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .ch-msg a{color:#0E9BD3;text-decoration:underline;font-weight:500}
@@ -344,27 +360,51 @@ body .chat-bubble{display:none!important}
 .ch-typing i{width:8px;height:8px;border-radius:50%;background:#1FB6E8;animation:chDot 1s infinite}
 .ch-typing i:nth-child(2){animation-delay:.15s}.ch-typing i:nth-child(3){animation-delay:.3s}
 @keyframes chDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
-#abiz-chat .ch-cats{display:flex;flex-wrap:wrap;max-width:100%;gap:7px;padding:12px 16px 2px;background:#F2F3EF;flex:none}
-.ch-cat{max-width:100%;border:1.6px solid #D9DBD4;background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px;transition:.25s}
+/* Quick questions: one compact toggle row, collapsed by default.
+   Expanded, categories are ONE horizontally scrollable row and the
+   question chips live in a small capped scroll area, so they can
+   never crowd out the messages or push the typing box off-panel. */
+#abiz-chat .ch-quick{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:#fff;border-top:1px solid #E4E7E0}
+#abiz-chat .ch-quick-toggle{flex:none;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:8px 16px;border:0;background:#fff;font-family:inherit;cursor:pointer;text-align:left}
+#abiz-chat .ch-quick-label{font-size:14px;font-weight:600;color:#0A2145;white-space:nowrap}
+#abiz-chat .ch-quick-hint{font-size:12.5px;color:#8A8F88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#abiz-chat .ch-quick-chev{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:rgba(31,182,232,.14);position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),background .25s}
+#abiz-chat .ch-quick-chev::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-right:2px solid #0E9BD3;border-bottom:2px solid #0E9BD3;transform:translate(-50%,-68%) rotate(45deg)}
+#abiz-chat .ch-quick-toggle:hover .ch-quick-chev{background:rgba(31,182,232,.3)}
+#abiz-chat .ch-quick.open .ch-quick-chev{transform:rotate(180deg)}
+#abiz-chat .ch-quick-body{display:none;flex-direction:column;min-height:0;max-height:min(208px,34dvh);background:#F2F3EF;border-top:1px solid #E4E7E0}
+#abiz-chat .ch-quick.open .ch-quick-body{display:flex;animation:chIn .3s ease both}
+#abiz-chat .ch-cats{display:flex;flex-wrap:nowrap;max-width:100%;gap:6px;padding:9px 12px 3px;background:#F2F3EF;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#abiz-chat .ch-cats::-webkit-scrollbar{display:none}
+.ch-cat{flex:none;max-width:100%;border:1.5px solid #D9DBD4;background:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:12.5px;font-weight:500;cursor:pointer;min-height:34px;white-space:nowrap;transition:.25s}
 .ch-cat.on,.ch-cat:hover{background:#101112;color:#fff;border-color:#101112}
-#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:10px 16px 6px;background:#F2F3EF;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
-.ch-q{min-width:0;max-width:100%;border:1.6px solid rgba(31,182,232,.55);background:rgba(31,182,232,.09);color:#0A2145;border-radius:16px;padding:8px 12px;font-family:inherit;font-size:13px;line-height:1.35;cursor:pointer;min-height:44px;text-align:left;transition:.25s}
+#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:7px 12px 10px;background:#F2F3EF;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
+#abiz-chat .ch-qs::-webkit-scrollbar{width:5px}
+#abiz-chat .ch-qs::-webkit-scrollbar-track{background:transparent}
+#abiz-chat .ch-qs::-webkit-scrollbar-thumb{background:rgba(14,155,211,.55);border-radius:99px;border:0}
+.ch-q{min-width:0;max-width:100%;border:1.5px solid rgba(31,182,232,.55);background:rgba(31,182,232,.09);color:#0A2145;border-radius:14px;padding:7px 10px;font-family:inherit;font-size:12.5px;line-height:1.32;cursor:pointer;min-height:40px;text-align:left;transition:.25s}
 .ch-q:hover{background:#1FB6E8;color:#06222F}
-#abiz-chat .ch-input{display:flex;gap:9px;align-items:center;padding:10px 16px 12px;background:#F2F3EF;flex:none}
-#abiz-chat .ch-input input{flex:1 1 auto;min-width:0;height:50px;border:1.6px solid #D9DBD4;border-radius:999px;background:#fff;padding:0 18px;font-family:inherit;font-size:16px;color:#101112;outline:none;transition:border-color .25s,box-shadow .25s}
-#abiz-chat .ch-input input:focus{border-color:#1FB6E8;box-shadow:0 0 0 3px rgba(31,182,232,.22)}
+/* Typing box: fixed row directly above the human/email buttons,
+   on white with a clear border so it can never be missed. */
+#abiz-chat .ch-input{display:flex;gap:9px;align-items:center;padding:10px 14px;background:#fff;border-top:1px solid #E4E7E0;flex:none;box-shadow:0 -10px 24px rgba(10,20,40,.06)}
+#abiz-chat .ch-input input{flex:1 1 auto;min-width:0;height:52px;border:2px solid rgba(31,182,232,.55);border-radius:999px;background:#FBFBF8;padding:0 18px;font-family:inherit;font-size:16px;color:#101112;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+#abiz-chat .ch-input input:focus{border-color:#1FB6E8;background:#fff;box-shadow:0 0 0 3px rgba(31,182,232,.22)}
 #abiz-chat .ch-input input::placeholder{color:#8A8F88}
-#ch-send{flex:none;width:50px;height:50px;border:0;border-radius:50%;background:#1FB6E8;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
+#ch-send{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#1FB6E8;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
 #ch-send:hover{background:#0E9BD3;transform:scale(1.06)}
 #ch-send svg{width:22px;height:22px;fill:#06222F;margin-left:2px}
-#abiz-chat .ch-foot{padding:14px 16px;background:#fff;border-top:1px solid #E4E7E0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:none}
-#abiz-chat .ch-foot a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none}
+#abiz-chat .ch-foot{padding:0 14px 14px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;flex:none}
+#abiz-chat .ch-foot a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;font-weight:500;font-size:14.5px;text-decoration:none}
 .ch-wa{background:#22C55E;color:#fff}
 .ch-mail{background:#101112;color:#fff}
 @media(max-width:640px){
-  #abiz-chat{right:10px;left:10px;bottom:10px;width:auto;height:min(92dvh,760px);border-radius:28px}
+  #abiz-chat{right:10px;left:10px;bottom:10px;width:auto;max-width:calc(100vw - 20px);height:min(calc(100dvh - 20px),760px);border-radius:26px}
   #abiz-chat-btn{right:16px;bottom:16px}
-  #abiz-chat .ch-qs{grid-template-columns:1fr;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
-  #abiz-chat .ch-body{min-height:64px}
-  .ch-q{border-radius:999px;font-size:13.5px;min-height:40px}
+  #abiz-chat .ch-head{padding:11px 14px}
+  #abiz-chat .ch-quick-body{max-height:min(196px,32dvh)}
+  #abiz-chat .ch-qs{grid-template-columns:1fr}
+  #abiz-chat .ch-body{min-height:80px}
+  .ch-q{border-radius:999px;font-size:13px;min-height:40px;padding:8px 14px}
+  #abiz-chat .ch-input{padding:9px 12px}
+  #abiz-chat .ch-foot{padding:0 12px 12px}
 }
