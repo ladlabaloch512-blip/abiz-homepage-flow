@@ -347,9 +347,16 @@ body .chat-bubble{display:none!important}
 #abiz-chat .ch-cats{display:flex;flex-wrap:wrap;max-width:100%;gap:7px;padding:12px 16px 2px;background:#F2F3EF;flex:none}
 .ch-cat{max-width:100%;border:1.6px solid #D9DBD4;background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px;transition:.25s}
 .ch-cat.on,.ch-cat:hover{background:#101112;color:#fff;border-color:#101112}
-#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:10px 16px 14px;background:#F2F3EF;flex:none}
+#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:10px 16px 6px;background:#F2F3EF;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
 .ch-q{min-width:0;max-width:100%;border:1.6px solid rgba(31,182,232,.55);background:rgba(31,182,232,.09);color:#0A2145;border-radius:16px;padding:8px 12px;font-family:inherit;font-size:13px;line-height:1.35;cursor:pointer;min-height:44px;text-align:left;transition:.25s}
 .ch-q:hover{background:#1FB6E8;color:#06222F}
+#abiz-chat .ch-input{display:flex;gap:9px;align-items:center;padding:10px 16px 12px;background:#F2F3EF;flex:none}
+#abiz-chat .ch-input input{flex:1 1 auto;min-width:0;height:50px;border:1.6px solid #D9DBD4;border-radius:999px;background:#fff;padding:0 18px;font-family:inherit;font-size:16px;color:#101112;outline:none;transition:border-color .25s,box-shadow .25s}
+#abiz-chat .ch-input input:focus{border-color:#1FB6E8;box-shadow:0 0 0 3px rgba(31,182,232,.22)}
+#abiz-chat .ch-input input::placeholder{color:#8A8F88}
+#ch-send{flex:none;width:50px;height:50px;border:0;border-radius:50%;background:#1FB6E8;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
+#ch-send:hover{background:#0E9BD3;transform:scale(1.06)}
+#ch-send svg{width:22px;height:22px;fill:#06222F;margin-left:2px}
 #abiz-chat .ch-foot{padding:14px 16px;background:#fff;border-top:1px solid #E4E7E0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:none}
 #abiz-chat .ch-foot a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none}
 .ch-wa{background:#22C55E;color:#fff}
