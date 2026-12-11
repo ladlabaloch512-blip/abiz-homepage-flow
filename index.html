@@ -426,11 +426,6 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
 .copyrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 34px;color:#8E938E;font-size:15px;border-top:1px solid #1E2021;margin-top:10px}
 .copyrow a{padding-left:28px;min-height:44px;display:inline-flex;align-items:center}
 /* chat */
-#chat{position:fixed;right:26px;bottom:26px;z-index:110;background:#101112;color:#fff;border-radius:999px;display:flex;align-items:center;gap:12px;padding:12px 22px 12px 14px;box-shadow:0 20px 44px rgba(0,0,0,.28);transition:.5s;font-size:16px}
-#chat .cic{width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
-#chat .cic svg{width:24px;height:24px;fill:#fff}
-#chat.small{padding:8px}
-#chat.small .ctext{display:none}
 /* reveal */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
@@ -471,8 +466,7 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
   .team-grid{grid-template-columns:repeat(2,1fr)!important;gap:18px!important}
   .foot-grid{grid-template-columns:1fr}
   .dotted{background-size:8px 8px}
-  #chat{right:16px;bottom:16px}
-}
+  }
 </style>
 
 <!-- REVIEWS : Flow Screen 6 -->
@@ -572,10 +566,6 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
 </footer>
 </main>
 
-<a id="chat" href="https://wa.me/923185802098" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <span class="cic"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7.1L4 29l7.2-2.3c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.8 0-4.7 3.8-8.5 8.4-8.5s8.4 3.8 8.4 8.5-3.7 8.6-8.4 8.6zm4.6-6.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-2.9-1.4-4.7-5-4.9-5.2-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.2 3.9 1.1 2.3 2.6 4.1 4.7 5.4 1.8 1.1 2.5 1.2 3.4 1 1-.2 1.6-.9 1.8-1.4.2-.6.2-1 .1-1.1 0-.1-.2-.2-.5-.3z"/></svg></span>
-  <span class="ctext">Hi, ask me anything</span>
-</a>
 <script>
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -724,8 +714,6 @@ typewriter($("#hero-word"),["Website","App","Store","Launch"],95,48,2100);
 typewriter($("#about-word"),["ABIZ","your launch"],95,42,2600);
 typewriter($("#cta-word"),["BUILD","DESIGN","LAUNCH"],105,52,2100);
 
-/* chat shrink A5 */
-setTimeout(function(){$("#chat").classList.add("small")},5200);
 
 /* drawer */
 $("#burger").addEventListener("click",function(){$("#drawer").classList.toggle("open")});

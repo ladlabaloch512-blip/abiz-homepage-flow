@@ -450,7 +450,8 @@ module(function(){
   var btn = document.createElement('button');
   btn.id = 'abiz-chat-btn';
   btn.setAttribute('aria-label', 'Open chat');
-  btn.innerHTML = '<span class="dot"></span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.8 1.4 5.3 3.7 6.9L5 22l4.4-2.2c.8.2 1.7.3 2.6.3 5.5 0 10-4 10-9S17.5 2 12 2zm-4.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>';
+  btn.innerHTML = '<span class="ch-launch-ic"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.8 1.4 5.3 3.7 6.9L5 22l4.4-2.2c.8.2 1.7.3 2.6.3 5.5 0 10-4 10-9S17.5 2 12 2zm-4.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
+  setTimeout(function(){ btn.classList.add('mini'); }, 6000);
   var panel = document.createElement('div');
   panel.id = 'abiz-chat';
   panel.setAttribute('role', 'dialog');
