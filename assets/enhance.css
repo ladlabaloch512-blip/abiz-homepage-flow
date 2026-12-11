@@ -690,3 +690,52 @@ body footer .giant.enh-inview{animation-play-state:running}
 #review-more{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:-14px auto 30px;padding:10px 26px;border-radius:999px;border:1.5px solid rgba(159,216,242,.55);background:transparent;color:#9ADCF4;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
 #review-more[hidden]{display:none}
 @media(min-width:721px){#review-more{display:none!important}}
+
+/* Footer legal row: one clean set, proper spacing, never clipped */
+body footer .foot-legal{display:flex;flex-wrap:wrap;gap:2px 30px;align-items:center}
+body footer .foot-legal a{padding-left:0!important;margin-right:0!important;white-space:nowrap}
+body footer .foot-bottom,body footer .copyrow{align-items:center;row-gap:8px}
+body footer .wrap{padding-bottom:88px}
+@media(max-width:720px){
+  body footer .foot-legal{gap:2px 24px}
+  body footer .wrap{padding-bottom:96px}
+}
+
+/* Custom designed dropdowns */
+.enh-dd{position:relative;display:block}
+.enh-dd-native{position:absolute!important;inset:0;opacity:0;pointer-events:none;width:100%;height:100%}
+.enh-dd-btn{width:100%;font-family:inherit;font-size:16.5px;color:#101112;background:#fff;border:1.6px solid #E1E3DC;border-radius:16px;padding:31px 48px 9px 18px;min-height:68px;line-height:1.35;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .25s,box-shadow .25s}
+.enh-dd-btn:focus-visible,.enh-dd.open .enh-dd-btn{outline:none;border-color:#1FB6E8;box-shadow:0 0 0 3px rgba(31,182,232,.2)}
+.enh-dd-val.is-placeholder{color:#8A8F88}
+.enh-dd-chev{flex:none;width:11px;height:11px;border-right:2.6px solid #0E9BD3;border-bottom:2.6px solid #0E9BD3;transform:rotate(45deg) translateY(-2px);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.enh-dd.open .enh-dd-chev{transform:rotate(225deg) translateY(-2px)}
+.enh-dd-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:80;list-style:none;margin:0;padding:8px;background:#fff;border:1.6px solid #E1E3DC;border-radius:18px;box-shadow:0 28px 60px rgba(10,20,40,.18);opacity:0;transform:translateY(-8px) scale(.985);transform-origin:top center;pointer-events:none;transition:opacity .28s ease,transform .34s cubic-bezier(.22,1,.36,1);max-height:320px;overflow:auto}
+.enh-dd.open .enh-dd-list{opacity:1;transform:none;pointer-events:auto}
+.enh-dd-opt{padding:13px 16px;min-height:48px;display:flex;align-items:center;border-radius:12px;font-size:16px;color:#101112;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.enh-dd-opt:hover,.enh-dd-opt.is-active{background:#EAF7FD;color:#0A2145}
+.enh-dd-opt.is-selected{background:#0A2145;color:#fff;font-weight:600}
+.enh-dd-opt.is-selected:hover,.enh-dd-opt.is-selected.is-active{background:#12325F;color:#fff}
+.enh-dd-error .enh-dd-btn{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.18);animation:enh-dd-shake .4s ease}
+@keyframes enh-dd-shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ct-field .enh-dd{z-index:5}
+.ct-field:focus-within{z-index:30}
+
+/* Footer organised compact: balanced columns, no dead void */
+body footer{padding-top:56px}
+body footer .foot-grid,body footer:not(.site-footer) .foot-grid{
+  grid-template-columns:1.55fr 1.25fr .85fr 1.35fr;gap:28px 48px;padding-bottom:30px}
+body footer .foot-grid h4{margin-bottom:12px}
+body footer .foot-grid p{max-width:340px;line-height:1.6}
+body footer .giant,body footer .dotted{font-size:clamp(64px,11.5vw,168px);line-height:.9;padding:6px 0 2px}
+body footer .foot-bottom,body footer .copyrow{padding:16px 0 6px;margin-top:14px}
+body footer .wrap{padding-bottom:78px}
+@media(max-width:1020px){
+  body footer .foot-grid,body footer:not(.site-footer) .foot-grid{grid-template-columns:1fr 1fr;gap:26px 36px}
+}
+@media(max-width:720px){
+  body footer{padding-top:44px}
+  body footer .foot-grid,body footer:not(.site-footer) .foot-grid{gap:24px 22px;padding-bottom:22px}
+  body footer .giant,body footer .dotted{font-size:17vw;padding:2px 0 0}
+  body footer .wrap{padding-bottom:88px}
+}
+.ct-field>label{z-index:6}
