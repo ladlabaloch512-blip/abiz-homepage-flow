@@ -7,6 +7,7 @@
 <meta name="description" content="ABIZ Global Services designs and builds websites, online stores and mobile apps, from idea to launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/enhance.css">
 <style>
 :root{
   --bg:#F2F3EF; --ink:#111214; --grey:#5C6066; --line:#D9DBD4;
@@ -124,7 +125,7 @@ header .cta:hover{background:var(--cyan-d)}
 .path-wrap{position:relative;height:980px;margin-top:30px}
 .path-wrap svg{position:absolute;inset:0;width:100%;height:100%}
 #path-line{fill:none;stroke:var(--cyan);stroke-width:6;stroke-linecap:round}
-.stop{position:absolute;width:320px;opacity:.25;transition:opacity .6s,transform .6s;transform:translateY(14px)}
+.stop{position:absolute;width:26.5%;opacity:.25;transition:opacity .6s,transform .6s;transform:translateY(14px)}
 .stop.on{opacity:1;transform:none}
 .stop .ic{color:var(--cyan);display:inline-grid;place-items:center;width:30px;height:30px;vertical-align:-6px;margin-right:10px}
 .stop .ic svg{width:27px;height:27px;position:static}
@@ -132,8 +133,11 @@ header .cta:hover{background:var(--cyan-d)}
 .stop h3 b{color:var(--cyan);font-weight:600;margin-right:8px}
 .stop .rule{width:38px;height:2.4px;background:var(--cyan);margin:16px 0 14px 42px}
 .stop p{color:#C7D2E4;font-size:17.5px;margin-left:42px;max-width:280px}
-.stop.s1{left:0;top:40px}.stop.s2{left:56%;top:128px}.stop.s3{left:4%;top:392px}
-.stop.s4{left:68%;top:486px}.stop.s5{left:26%;top:768px}.stop.s6{left:74%;top:856px}
+/* stops flank the central path corridor (nodes at x=400/800 of 1200):
+   text blocks end at 29.5% / start at 70.5%, so the line and its
+   node dots sit beside the text and never cross it at any width */
+.stop.s1{left:3%;top:30px}.stop.s2{left:70.5%;top:158px}.stop.s3{left:3%;top:338px}
+.stop.s4{left:70.5%;top:478px}.stop.s5{left:3%;top:648px}.stop.s6{left:70.5%;top:798px}
 /* about */
 .about{padding:150px 0 40px;overflow:hidden}
 .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
@@ -181,18 +185,18 @@ header .cta:hover{background:var(--cyan-d)}
 <body>
 <div id="loader"><div class="half"></div><div class="half"></div><img src="assets/abiz-logo-white.png" alt="ABIZ"></div>
 
-<header>
-  <a class="logo" href="#top" aria-label="ABIZ home"><img src="assets/abiz-logo-white.png" alt="ABIZ"></a>
+<header class="site-header">
+  <a class="logo" href="./" aria-label="ABIZ home"><img src="assets/abiz-logo-white.png" alt="ABIZ"></a>
   <nav id="mainnav">
-    <a href="#top" class="active">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="./" class="active">Home</a><a href="services/">Services</a><a href="about/">About</a><a href="portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="contact/">Contact</a><a href="faqs/">FAQs</a>
   </nav>
   <span class="en">EN</span>
-  <a class="cta" href="https://wa.me/923185802098" target="_blank" rel="noopener">Book a free call <span class="arr">&#8594;</span></a>
-  <button id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <a class="cta" href="contact/">Book a free call <span class="arr">&#8594;</span></a>
+  <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-<div id="drawer">
-  <a href="#top">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
-  <a class="cta2" href="https://wa.me/923185802098" target="_blank" rel="noopener">Book a free call</a>
+<div id="drawer" class="drawer">
+  <a href="./">Home</a><a href="services/">Services</a><a href="about/">About</a><a href="portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="contact/">Contact</a><a href="faqs/">FAQs</a>
+  <a class="cta2" href="contact/">Book a free call</a>
 </div>
 
 <main id="top">
@@ -206,7 +210,7 @@ header .cta:hover{background:var(--cyan-d)}
     <p>We design and build websites, apps, and SaaS platforms. From concept to launch, we build digital products that connect with your customers.</p>
     <div class="hero-actions">
       <a class="btn" href="https://wa.me/923185802098" target="_blank" rel="noopener">Start a project <span class="arr">&#8594;</span></a>
-      <a class="plain-link" href="#work">View our work <span>&#8594;</span></a>
+      <a class="plain-link" href="portfolio/">View our work <span>&#8594;</span></a>
     </div>
   </div>
 </section>
@@ -221,7 +225,7 @@ header .cta:hover{background:var(--cyan-d)}
       <h2>Real products<br>for real clients.</h2>
       <div>
         <p>We design and build websites, apps, SaaS, and dashboards. From concept to launch, we deliver digital solutions that solve real problems.</p>
-        <a class="viewall" href="#work">View all projects <span>&#8594;</span></a>
+        <a class="viewall" href="portfolio/">View all projects <span>&#8594;</span></a>
       </div>
     </div>
     <div class="work-grid" id="work-grid"></div>
@@ -244,10 +248,10 @@ header .cta:hover{background:var(--cyan-d)}
     <h2 class="reveal">From idea to launch,<br>step by step<span class="dotc">.</span></h2>
     <div class="path-wrap" id="path-wrap">
       <svg viewBox="0 0 1200 980" preserveAspectRatio="none" aria-hidden="true">
-        <path id="path-line" d="M30,52 C330,18 640,34 700,128 C748,204 640,262 470,300 C330,331 210,366 228,440 C244,508 420,528 640,528 C830,528 960,540 972,620 C984,702 820,756 640,786 C520,806 430,830 470,884 C506,934 760,928 1010,896"/>
-        <g fill="#1FB6E8">
-          <circle cx="30" cy="52" r="13"/><circle cx="700" cy="128" r="13"/><circle cx="228" cy="440" r="13"/>
-          <circle cx="972" cy="620" r="13"/><circle cx="470" cy="884" r="13"/><circle cx="1010" cy="896" r="13"/>
+        <path id="path-line" d="M400,50 C630,50 570,178 800,178 C570,178 630,358 400,358 C630,358 570,498 800,498 C570,498 630,668 400,668 C630,668 570,818 800,818"/>
+        <g fill="#1FB6E8" stroke="#0A2145" stroke-width="3">
+          <circle cx="400" cy="50" r="12"/><circle cx="800" cy="178" r="12"/><circle cx="400" cy="358" r="12"/>
+          <circle cx="800" cy="498" r="12"/><circle cx="400" cy="668" r="12"/><circle cx="800" cy="818" r="12"/>
         </g>
       </svg>
       <div id="stops"></div>
@@ -268,7 +272,7 @@ header .cta:hover{background:var(--cyan-d)}
         <p class="bio">ABIZ Global Services is led by its two co-founders, with a full team of developers, designers and marketers behind them. We build websites, online stores and mobile apps for businesses in Pakistan and abroad, and we keep the process simple: clear design first, honest communication throughout, and support that does not disappear after launch.</p>
         <div class="about-actions">
           <a class="btn" href="https://wa.me/923185802098" target="_blank" rel="noopener">Work with Us <span>&#8594;</span></a>
-          <a class="plain-link" href="#work">Learn about ABIZ <span>&#8594;</span></a>
+          <a class="plain-link" href="about/">Learn about ABIZ <span>&#8594;</span></a>
         </div>
         <div class="socials">
           <a href="https://www.trustpilot.com/review/abizglobalservices.com" target="_blank" rel="noopener"><span class="sic">&#9733;</span>Trustpilot</a>
@@ -279,7 +283,7 @@ header .cta:hover{background:var(--cyan-d)}
       <div class="badge-zone">
         <div class="badge-swing b1" id="badge1">
           <div class="lanyard"><div class="strap l"></div><div class="strap r"></div><div class="clip"></div></div>
-          <div class="badge">
+          <a class="badge" href="team/ceo/" aria-label="Wafa Abbas, CEO and Co-Founder">
             <div class="badge-top"><img src="assets/abiz-logo-white.png" alt="ABIZ"></div>
             <div class="badge-photo"><img src="assets/wafa-abbas-ceo.jpg" alt="Wafa Abbas, CEO and Co-Founder of ABIZ"></div>
             <div class="badge-body">
@@ -287,11 +291,11 @@ header .cta:hover{background:var(--cyan-d)}
               <div class="brole">CEO &amp; Co-Founder<br>ABIZ Global Services</div>
               <div class="badge-foot"><div class="barcode"></div><div class="bid">ID: ABIZ-001<small>ACCESS ALL AREAS</small></div></div>
             </div>
-          </div>
+          </a>
         </div>
         <div class="badge-swing b2" id="badge2">
           <div class="lanyard"><div class="strap l"></div><div class="strap r"></div><div class="clip"></div></div>
-          <div class="badge">
+          <a class="badge" href="team/cto/" aria-label="Ibrar Ul Hassan, CTO and Co-Founder">
             <div class="badge-top"><img src="assets/abiz-logo-white.png" alt="ABIZ"></div>
             <div class="badge-photo"><img src="assets/ibrar-ul-hassan-cto.jpg" alt="Ibrar Ul Hassan, CTO and Co-Founder of ABIZ"></div>
             <div class="badge-body">
@@ -299,7 +303,7 @@ header .cta:hover{background:var(--cyan-d)}
               <div class="brole">CTO &amp; Co-Founder<br>ABIZ Global Services</div>
               <div class="badge-foot"><div class="barcode"></div><div class="bid">ID: ABIZ-002<small>ACCESS ALL AREAS</small></div></div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -314,12 +318,12 @@ header .cta:hover{background:var(--cyan-d)}
     <h2 class="reveal">Meet the team.</h2>
     <p class="sub reveal">Developers, designers and marketers who plan, build and grow your product with you.</p>
     <div class="team-grid">
-      <article class="member reveal"><img src="assets/muhammad-ali.jpg" alt="Muhammad Ali"><div class="mpad"><h3>Muhammad Ali</h3><p>Website Developer</p></div></article>
-      <article class="member reveal"><img src="assets/team-4.jpg" alt="Syed Ghyur Naqvi"><div class="mpad"><h3>Syed Ghyur Naqvi</h3><p>SEO Strategist</p></div></article>
-      <article class="member reveal"><img src="assets/team-5.jpg" alt="Haider Raza"><div class="mpad"><h3>Haider Raza</h3><p>Multimedia Specialist</p></div></article>
-      <article class="member reveal"><img src="assets/team-6.jpg" alt="Bahadur Abbas Khan"><div class="mpad"><h3>Bahadur Abbas Khan</h3><p>Voice Over Artist</p></div></article>
-      <article class="member reveal"><img src="assets/fabiha-baloch.jpg" alt="Fabiha Baloch"><div class="mpad"><h3>Fabiha Baloch</h3><p>Full Stack Developer</p></div></article>
-      <article class="member reveal"><img src="assets/team-8.jpg" alt="Haniya Khan"><div class="mpad"><h3>Haniya Khan</h3><p>Marketing Strategist</p></div></article>
+      <a class="member reveal" href="team/developer/"><img src="assets/muhammad-ali.jpg" alt="Muhammad Ali"><div class="mpad"><h3>Muhammad Ali</h3><p>Website Developer</p></div></a>
+      <a class="member reveal" href="team/seo-strategist/"><img src="assets/team-4.jpg" alt="Syed Ghyur Naqvi"><div class="mpad"><h3>Syed Ghyur Naqvi</h3><p>SEO Strategist</p></div></a>
+      <a class="member reveal" href="team/multimedia-specialist/"><img src="assets/team-5.jpg" alt="Haider Raza"><div class="mpad"><h3>Haider Raza</h3><p>Multimedia Specialist</p></div></a>
+      <a class="member reveal" href="team/voice-over-artist/"><img src="assets/team-6.jpg" alt="Bahadur Abbas Khan"><div class="mpad"><h3>Bahadur Abbas Khan</h3><p>Voice Over Artist</p></div></a>
+      <a class="member reveal" href="team/full-stack-developer/"><img src="assets/fabiha-baloch.jpg" alt="Fabiha Baloch"><div class="mpad"><h3>Fabiha Baloch</h3><p>Full Stack Developer</p></div></a>
+      <a class="member reveal" href="team/marketing-strategist/"><img src="assets/team-8.jpg" alt="Haniya Khan"><div class="mpad"><h3>Haniya Khan</h3><p>Marketing Strategist</p></div></a>
     </div>
   </div>
 </section>
@@ -537,7 +541,7 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
     <svg viewBox="0 0 60 110"><circle cx="32" cy="12" r="9" fill="#111"/><path d="M30 22 L28 58 L20 78" stroke="#111" stroke-width="9" fill="none" stroke-linecap="round"/><path class="leg a" d="M28 56 L18 104" stroke="#111" stroke-width="9" stroke-linecap="round"/><path class="leg b" d="M28 56 L40 104" stroke="#111" stroke-width="9" stroke-linecap="round"/><path d="M29 30 L14 52 M29 30 L44 48" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg>
   </div>
   <div class="foot-links">
-    <div><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+    <div><a href="privacy-policy/">Privacy</a><a href="terms-of-service/">Terms</a></div>
     <a href="#top">Back to top &#8593;</a>
   </div>
 </div>
@@ -549,20 +553,20 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
         <img src="assets/abiz-logo-white.png" alt="ABIZ">
         <p>ABIZ Global Services designs and builds websites, online stores and mobile apps, from idea to launch and beyond.</p>
       </div>
-      <div><h4>Services</h4><a href="#services">Website Development</a><a href="#services">E-commerce Stores</a><a href="#services">App Development</a><a href="#services">SEO and Marketing</a></div>
-      <div><h4>Work</h4><a href="#work">Kidoraa</a><a href="#work">MH Global Store</a><a href="#work">Pukhtoon Education</a><a href="#work">Astrologens</a></div>
-      <div><h4>Company</h4><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div><h4>Services</h4><a href="services/custom-web-development/">Custom Web Development</a><a href="services/brand-identity-design/">Brand Identity Design</a><a href="services/ai-automation/">AI Automation</a><a href="services/seo-growth/">SEO Growth</a><a href="services/social-media-marketing/">Social Media Marketing</a><a href="services/software-app-development/">Software and App Development</a></div>
+      <div><h4>Work</h4><a href="portfolio/dclinics-org/">DClinics</a><a href="portfolio/">Pukhtoon Education</a><a href="portfolio/">MDCAT Prep Master App</a><a href="portfolio/velzosports-com/">Velzo Sports</a></div>
+      <div><h4>Company</h4><a href="about/">About</a><a href="portfolio/">Portfolio</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a><a href="contact/">Contact</a></div>
       <div><h4>Contact</h4>
         <a href="mailto:contact@abizglobalservices.com">contact@abizglobalservices.com</a>
         <a href="https://wa.me/923185802098" target="_blank" rel="noopener">WhatsApp: +92 318 5802098</a>
         <p style="color:#9BA09A;padding-top:7px">Sargodha, Punjab, Pakistan</p>
-        <a class="fbtn" href="https://wa.me/923185802098" target="_blank" rel="noopener">Book a free call</a>
+        <a class="fbtn" href="contact/">Book a free call</a>
       </div>
     </div>
     <div class="dotted" aria-label="ABIZ">ABIZ</div>
     <div class="copyrow">
       <span>&copy; 2026 ABIZ Global Services. All rights reserved.</span>
-      <span><a href="#top">Terms of Use</a><a href="#top">Privacy Policy</a></span>
+      <span><a href="terms-of-service/">Terms of Use</a><a href="privacy-policy/">Privacy Policy</a><a href="refund-cancellation-policy/">Refund Policy</a></span>
     </div>
   </div>
 </footer>
@@ -581,10 +585,10 @@ var stripImgs=["assets/kidoraa-1.jpg","assets/astro-1.jpg","assets/pukhtoon-1.jp
 var clients=["Kidoraa","Siddique Boot House","Pukhtoon Education","Hussi Menz Wear","Signature Kitchens","Astrologens","MH Global Store"];
 var tools=["WordPress","Shopify","WooCommerce","Figma","Meta Ads","Google Analytics","WhatsApp Business","Hostinger"];
 var projects=[
- ["Kidoraa online store","A playful and intuitive e-commerce experience for children's apparel and toys.",["assets/kidoraa-2.jpg","assets/kidoraa-3.jpg","assets/kidoraa-1.jpg","assets/kidoraa-3.jpg","assets/kidoraa-2.jpg"]],
- ["MH Global Store","A premium online store with a cinematic opening, product catalogue and order flow.",["assets/mh-2.jpg","assets/mh-3.jpg","assets/mh-store.jpg","assets/mh-1.jpg","assets/mh-2.jpg"]],
- ["Pukhtoon Education IELTS platform","A comprehensive online learning and testing portal for language learners.",["assets/pukhtoon-2.jpg","assets/pukhtoon-3.jpg","assets/pukhtoon-1.jpg","assets/pukhtoon-3.jpg","assets/pukhtoon-2.jpg"]],
- ["Astrologens mobile app","Personalized astrology and celestial guidance mobile application.",["assets/astro-3.jpg","assets/astro-2.jpg","assets/astro-1.jpg","assets/astro-2.jpg","assets/astro-3.jpg"]]
+ ["DClinics","Telemedicine platform that turns clinics and pharmacies into digital OPD hubs with online consultations.",["assets/work/dclinics-org.jpg","assets/work/dclinics-org.jpg","assets/work/dclinics-org.jpg","assets/work/dclinics-org.jpg","assets/work/dclinics-org.jpg"],"portfolio/dclinics-org/"],
+ ["Pukhtoon Education","IELTS preparation platform with video courses, module practice and mock tests for language learners.",["assets/pukhtoon-2.jpg","assets/pukhtoon-3.jpg","assets/pukhtoon-1.jpg","assets/pukhtoon-3.jpg","assets/pukhtoon-2.jpg"],"portfolio/"],
+ ["MDCAT Prep Master App","MDCAT preparation app with subject chapters, MCQs, mock tests and quizzes for medical entry test students.",["assets/mdcat-2.jpg","assets/mdcat-3.jpg","assets/mdcat-1.jpg","assets/mdcat-3.jpg","assets/mdcat-2.jpg"],"portfolio/"],
+ ["Velzo Sports","Website for a sports products manufacturer and exporter, with a shop and custom manufacturing enquiries.",["assets/work/velzosports-com.jpg","assets/work/velzosports-com.jpg","assets/work/velzosports-com.jpg","assets/work/velzosports-com.jpg","assets/work/velzosports-com.jpg"],"portfolio/velzosports-com/"]
 ];
 var services=[
  ["Idea and Strategy","Defining product goals, user research, and strategic roadmaps.",["Research","Discovery","Strategy"],"assets/pukhtoon-1.jpg"],
@@ -634,13 +638,14 @@ fillMarquee($("#client-track"),clients);
 fillMarquee($("#tools-track"),tools);
 
 $("#work-grid").innerHTML=projects.map(function(p){
-  return '<article class="folder reveal"><div class="fan">'+p[2].map(function(s){return '<img src="'+s+'" alt="'+p[0]+'" loading="lazy">'}).join("")+
-  '</div><div class="folder-front"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><a class="go" href="https://wa.me/923185802098" target="_blank" rel="noopener" aria-label="Ask about '+p[0]+'">&#8594;</a></div></article>';
+  return '<a class="folder reveal" href="'+(p[3]||"portfolio/")+'" aria-label="'+p[0]+', see in portfolio"><div class="fan">'+p[2].map(function(s){return '<img src="'+s+'" alt="'+p[0]+'" loading="lazy">'}).join("")+
+  '</div><div class="folder-front"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="go" aria-hidden="true">&#8594;</span></div></a>';
 }).join("");
 
+var svcSlugs=["services/","services/brand-identity-design/","services/brand-identity-design/","services/custom-web-development/","services/custom-web-development/","services/software-app-development/","services/seo-growth/","services/"];
 $("#svc-list").innerHTML=services.map(function(s,i){
-  return '<div class="svc-row reveal" data-img="'+s[3]+'"><span class="num">0'+(i+1)+'</span><div><h3>'+s[0]+'</h3><span class="dot"></span></div>'+
-  '<div class="descwrap"><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(function(t){return "<span>"+t+"</span>"}).join("")+'</div></div><span class="arr">&#8594;</span></div>';
+  return '<a class="svc-row reveal" href="'+svcSlugs[i]+'" data-img="'+s[3]+'"><span class="num">0'+(i+1)+'</span><div><h3>'+s[0]+'</h3><span class="dot"></span></div>'+
+  '<div class="descwrap"><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(function(t){return "<span>"+t+"</span>"}).join("")+'</div></div><span class="arr">&#8594;</span></a>';
 }).join("");
 
 $("#stops").innerHTML=stops.map(function(s,i){
@@ -663,8 +668,7 @@ $$(".faq-item").forEach(function(item){
 /* reviews */
 var ri=0,rtimer=null;
 $("#review-pills").innerHTML=reviews.map(function(r,i){
-  var init=r.who.split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase();
-  return '<button data-i="'+i+'"><span class="ava">'+init+'</span>'+r.who+'</button>';
+  return '<button data-i="'+i+'">'+r.who+'</button>';
 }).join("");
 function showReview(i){
   ri=i;
@@ -732,7 +736,6 @@ var prev=$("#svc-preview"),prevImg=prev.querySelector("img");
 $$(".svc-row").forEach(function(row){
   row.addEventListener("mouseenter",function(){prevImg.src=row.dataset.img;prev.classList.add("show")});
   row.addEventListener("mouseleave",function(){prev.classList.remove("show")});
-  row.addEventListener("click",function(){window.open("https://wa.me/923185802098","_blank")});
 });
 document.addEventListener("mousemove",function(e){
   prev.style.left=Math.min(e.clientX+34,window.innerWidth-280)+"px";
@@ -773,5 +776,6 @@ window.addEventListener("scroll",onScroll,{passive:true});
 window.addEventListener("resize",onScroll);
 onScroll();
 </script>
+<script src="assets/enhance.js" defer></script>
 </body>
 </html>

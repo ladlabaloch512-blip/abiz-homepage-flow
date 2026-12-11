@@ -1,0 +1,300 @@
+/* ============================================================
+   ABIZ enhance layer (shared: homepage + inner pages)
+   Loaded AFTER page styles. Selectors are body-prefixed so they
+   win over page <style> blocks wherever they sit in the document.
+   Hooks: header/.site-header, #drawer/.drawer, #burger/.burger,
+   .reveal / [data-reveal], h1/h2/.split, .btn/.cta/.fbtn/.cta2,
+   .folder/.member/.after-card/.card/[data-tilt], .marquee/.strip/
+   .foot-strip, .faq-item, .dotted, #loader, .stop, .badge-zone.
+   Content is visible by default: hidden states only exist under
+   JS-added classes (.enh-pre, .enh-split), so no-JS = full page.
+   No reduced-motion gate (Snow's standing rule).
+   ============================================================ */
+
+:root{
+  --enh-cyan:#1FB6E8; --enh-cyan-d:#0E9BD3; --enh-navy:#0A2145;
+  --enh-ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body ::selection{background:var(--enh-cyan);color:#06222F}
+body :focus-visible{outline:3px solid var(--enh-cyan);outline-offset:3px;border-radius:6px}
+
+/* ---- custom scrollbar (cyan / navy) ---- */
+html{scrollbar-color:#0E9BD3 #0A2145;scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0A2145}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1FB6E8,#0E6E9E);border-radius:8px;border:2px solid #0A2145}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#4CCBF2,#1FB6E8)}
+
+/* ---- scroll progress bar (JS-created) ---- */
+.enh-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:400;pointer-events:none;
+  background:linear-gradient(90deg,#0E9BD3,#1FB6E8 55%,#7FE0FF);transform-origin:0 50%;
+  transform:scaleX(0);box-shadow:0 1px 10px rgba(31,182,232,.55)}
+
+/* ---- cursor glow (desktop pointer only, JS-created) ---- */
+.enh-glow{position:fixed;left:0;top:0;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:55;
+  background:radial-gradient(circle,rgba(31,182,232,.16) 0%,rgba(31,182,232,.06) 42%,transparent 68%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+.enh-glow.on{opacity:1}
+
+/* ---- page transition fade (JS-created overlay) ---- */
+.enh-pagefade{position:fixed;inset:0;z-index:390;background:#0B0C0D;opacity:0;pointer-events:none;
+  transition:opacity .3s ease;display:grid;place-items:center}
+.enh-pagefade img{height:46px;opacity:0;transform:scale(.94);transition:.3s var(--enh-ease)}
+.enh-pagefade.on{opacity:1;pointer-events:auto}
+.enh-pagefade.on img{opacity:1;transform:scale(1)}
+
+/* ---- back to top (JS-created) ---- */
+.enh-top{position:fixed;left:22px;bottom:22px;z-index:115;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(150deg,#12325F,#0A2145);color:#fff;font-size:21px;line-height:1;
+  box-shadow:0 16px 36px rgba(10,33,69,.38),inset 0 0 0 1.5px rgba(31,182,232,.5);
+  opacity:0;transform:translateY(18px) scale(.85);pointer-events:none;
+  transition:opacity .4s,transform .45s var(--enh-ease),background .3s}
+.enh-top.show{opacity:1;transform:none;pointer-events:auto}
+.enh-top:hover{background:linear-gradient(150deg,#1FB6E8,#0E9BD3);transform:translateY(-4px)}
+.enh-top .enh-ring{position:absolute;inset:-1px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(#1FB6E8 calc(var(--p,0)*1turn),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+
+/* ---- header shrink / shadow on scroll ---- */
+body header,body .site-header{transition:padding .4s var(--enh-ease),box-shadow .4s,background .4s,width .4s var(--enh-ease)}
+body header .logo img,body .site-header .logo img{transition:height .4s var(--enh-ease)}
+body header.enh-scrolled,body .site-header.enh-scrolled{
+  padding-top:6px;padding-bottom:6px;background:rgba(16,17,18,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 22px 50px rgba(10,20,40,.34),0 0 0 1px rgba(31,182,232,.18)}
+body header.enh-scrolled .logo img,body .site-header.enh-scrolled .logo img{height:27px}
+body header nav a,body .site-header nav a{position:relative;transition:color .25s,background .25s}
+body header nav a:not(.active)::after,body .site-header nav a:not(.active)::after{
+  content:"";position:absolute;left:18px;right:18px;bottom:6px;height:2px;border-radius:2px;
+  background:var(--enh-cyan);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--enh-ease)}
+body header nav a:not(.active):hover::after,body .site-header nav a:not(.active):hover::after{transform:scaleX(1)}
+/* 7-item menu breathing room between burger and full desktop */
+@media(min-width:1021px) and (max-width:1280px){
+  body header,body .site-header{width:min(1180px,97vw);gap:16px;padding-left:26px}
+  body header nav a,body .site-header nav a{padding:10px 13px;font-size:15.5px}
+  body header .cta,body .site-header .cta{padding:13px 20px;font-size:15.5px}
+}
+
+/* ---- burger to X ---- */
+body #burger span,body .burger span{transition:transform .4s var(--enh-ease),opacity .3s}
+body.enh-drawer-open #burger span:nth-child(1),body.enh-drawer-open .burger span:nth-child(1){transform:translateY(8.4px) rotate(45deg)}
+body.enh-drawer-open #burger span:nth-child(2),body.enh-drawer-open .burger span:nth-child(2){opacity:0;transform:scaleX(.3)}
+body.enh-drawer-open #burger span:nth-child(3),body.enh-drawer-open .burger span:nth-child(3){transform:translateY(-8.4px) rotate(-45deg)}
+
+/* ---- drawer: smooth open/close, staggered links, backdrop ---- */
+.enh-backdrop{position:fixed;inset:0;z-index:98;background:rgba(7,18,36,.46);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .4s}
+.enh-backdrop.on{opacity:1;pointer-events:auto}
+body #drawer,body .drawer{display:block;visibility:hidden;opacity:0;pointer-events:none;
+  transform:translateY(-16px) scale(.975);transform-origin:50% 0;
+  transition:opacity .38s ease,transform .45s var(--enh-ease),visibility 0s .45s}
+body #drawer.open,body .drawer.open{visibility:visible;opacity:1;pointer-events:auto;transform:none;
+  transition:opacity .38s ease,transform .45s var(--enh-ease),visibility 0s}
+body #drawer a,body .drawer a{opacity:0;transform:translateX(-16px);
+  transition:opacity .4s ease,transform .45s var(--enh-ease),background .25s,color .25s}
+body #drawer.open a,body .drawer.open a{opacity:1;transform:none}
+body #drawer.open a:nth-child(1),body .drawer.open a:nth-child(1){transition-delay:.05s}
+body #drawer.open a:nth-child(2),body .drawer.open a:nth-child(2){transition-delay:.10s}
+body #drawer.open a:nth-child(3),body .drawer.open a:nth-child(3){transition-delay:.15s}
+body #drawer.open a:nth-child(4),body .drawer.open a:nth-child(4){transition-delay:.20s}
+body #drawer.open a:nth-child(5),body .drawer.open a:nth-child(5){transition-delay:.25s}
+body #drawer.open a:nth-child(6),body .drawer.open a:nth-child(6){transition-delay:.30s}
+body #drawer.open a:nth-child(7),body .drawer.open a:nth-child(7){transition-delay:.35s}
+body #drawer.open a:nth-child(8),body .drawer.open a:nth-child(8){transition-delay:.42s}
+body #drawer.open a:nth-child(n+9),body .drawer.open a:nth-child(n+9){transition-delay:.48s}
+
+/* ---- subtle navy/cyan gradient washes ---- */
+body .hero{background:
+  radial-gradient(900px 480px at 50% -120px,rgba(31,182,232,.16),transparent 65%),
+  radial-gradient(700px 420px at 92% 30%,rgba(10,33,69,.07),transparent 60%)}
+body .work{background:radial-gradient(1000px 560px at 8% 0%,rgba(31,182,232,.08),transparent 60%)}
+body .services{background:radial-gradient(1000px 560px at 96% 12%,rgba(10,33,69,.06),transparent 60%)}
+body .about{background:radial-gradient(900px 560px at 88% 6%,rgba(31,182,232,.10),transparent 62%)}
+body .team{background:radial-gradient(900px 500px at 6% 0%,rgba(31,182,232,.07),transparent 60%)}
+body .faq{background:radial-gradient(900px 520px at 94% 20%,rgba(10,33,69,.05),transparent 60%)}
+body footer{background-image:
+  radial-gradient(1100px 520px at 50% 118%,rgba(31,182,232,.20),transparent 62%),
+  radial-gradient(700px 380px at 4% 0%,rgba(18,50,95,.55),transparent 60%)}
+
+/* ---- buttons: hover lift, arrow slide, shine sweep ---- */
+body .btn,body header .cta,body .site-header .cta,body .fbtn,body #drawer a.cta2,body .drawer a.cta2{
+  position:relative;overflow:hidden;
+  transition:background .25s,transform .3s var(--enh-ease),box-shadow .35s}
+body .btn:hover,body header .cta:hover,body .site-header .cta:hover,body .fbtn:hover{
+  transform:translateY(-3px);box-shadow:0 16px 34px rgba(14,155,211,.34)}
+body .btn::after,body header .cta::after,body .site-header .cta::after,body .fbtn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);transition:left .65s ease}
+body .btn:hover::after,body header .cta:hover::after,body .site-header .cta:hover::after,body .fbtn:hover::after{left:125%}
+body .btn .arr,body header .cta .arr,body .site-header .cta .arr{transition:transform .35s var(--enh-ease),background .25s,color .25s}
+body .btn:hover .arr,body header .cta:hover .arr,body .site-header .cta:hover .arr{transform:translateX(4px) scale(1.08)}
+body .plain-link span,body .viewall span{transition:transform .35s var(--enh-ease);display:inline-block}
+body .plain-link:hover span,body .viewall:hover span{transform:translateX(5px)}
+body .enh-magnetic{transition:transform .18s ease-out,background .25s,box-shadow .35s}
+body .enh-magnetic:hover{transform:none}/* JS drives the transform while magnetic */
+
+/* ---- reveal system: visible by default, JS hides then reveals ---- */
+body .reveal,body [data-reveal]{opacity:1;transform:none}
+body .reveal.enh-pre,body [data-reveal].enh-pre{
+  transition:opacity .85s ease,transform .9s var(--enh-ease),clip-path .95s var(--enh-ease)}
+body .reveal.enh-pre.enh-v-rise,body [data-reveal].enh-pre.enh-v-rise{opacity:0;transform:translateY(42px)}
+body .reveal.enh-pre.enh-v-left,body [data-reveal].enh-pre.enh-v-left{opacity:0;transform:translateX(-48px)}
+body .reveal.enh-pre.enh-v-right,body [data-reveal].enh-pre.enh-v-right{opacity:0;transform:translateX(48px)}
+body .reveal.enh-pre.enh-v-scale,body [data-reveal].enh-pre.enh-v-scale{opacity:0;transform:scale(.93) translateY(18px)}
+body .reveal.enh-pre.enh-v-clip,body [data-reveal].enh-pre.enh-v-clip{opacity:1;clip-path:inset(0 0 100% 0 round 24px)}
+body .reveal.enh-pre.enh-in,body [data-reveal].enh-pre.enh-in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 24px)}
+
+/* ---- split-text heading reveals (words created by JS only) ---- */
+body .enh-split .enh-word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2.5deg);
+  transition:opacity .7s ease,transform .85s var(--enh-ease)}
+body .enh-split.enh-in .enh-word{opacity:1;transform:none}
+
+/* ---- cards: tilt (JS) + image zoom, whole-card links ---- */
+body .folder,body .member{display:block}
+body .member,body .after-card,body .card,body [data-tilt]{
+  transition:transform .45s var(--enh-ease),box-shadow .45s}
+body .enh-tilting{transition:transform .14s ease-out,box-shadow .3s;will-change:transform}
+body .member:hover,body .after-card:hover,body .card:hover{box-shadow:0 34px 64px rgba(15,25,45,.16)}
+body .member img,body .after-card img,body .card img,body .badge-photo img{
+  transition:transform .8s var(--enh-ease),filter .6s}
+@media(hover:hover) and (pointer:fine){
+  body .member:hover img{transform:scale(1.07);filter:grayscale(0)}
+  body .after-card:hover img,body .card:hover img{transform:scale(1.06)}
+  body .badge:hover .badge-photo img{transform:scale(1.05)}
+  body .strip figure img,body .foot-track figure img{transition:transform .8s var(--enh-ease)}
+  body .strip figure:hover img,body .foot-track figure:hover img{transform:scale(1.07)}
+}
+/* team stagger hover lift */
+body .team-grid .member:nth-child(odd):hover{transform:translateY(-10px) rotate(-.6deg)}
+body .team-grid .member:nth-child(even):hover{transform:translateY(-10px) rotate(.6deg)}
+body .svc-row{transition:background .35s,padding .35s var(--enh-ease)}
+@media(hover:hover) and (pointer:fine){
+  body .svc-row:hover{background:linear-gradient(90deg,rgba(31,182,232,.07),transparent 70%);padding-left:18px}
+}
+
+/* ---- marquee / strip pause on hover ---- */
+body .marquee:hover .marquee-track,body .strip:hover .strip-track,
+body .foot-strip:hover .foot-track{animation-play-state:paused}
+body .marquee span{transition:color .3s}
+body .marquee:hover span{color:#3E4542}
+
+/* ---- process icons pop ---- */
+body .stop .ic{transition:transform .5s var(--enh-ease)}
+body .stop.on .ic{animation:enh-pop .65s var(--enh-ease) both}
+@keyframes enh-pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.28) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+body .stop .rule{transition:width .7s var(--enh-ease) .15s}
+body .stop:not(.on) .rule{width:0}
+/* process path: text above the line, line scrubbed by scroll only
+   (dashoffset set from scroll position; no transition, no timer) */
+body .process .path-wrap svg{z-index:0}
+body .process .stop{z-index:2}
+body .process #path-line{transition:none}
+@media(min-width:1021px) and (max-width:1240px){
+  body .process .stop h3{font-size:23px}
+  body .process .stop p{font-size:16px}
+}
+/* mobile process: vertical line in the left gutter, clear of text,
+   cyan fill scrubbed by --enh-path-p (scroll position, enhance.js) */
+@media(max-width:1020px){
+  body .process #stops{position:relative;padding-left:36px}
+  body .process #stops::before,body .process #stops::after{
+    content:"";position:absolute;left:10px;top:10px;bottom:10px;width:4px;border-radius:4px}
+  body .process #stops::before{background:rgba(31,182,232,.22)}
+  body .process #stops::after{background:linear-gradient(180deg,#1FB6E8,#0E9BD3);
+    transform-origin:50% 0;transform:scaleY(var(--enh-path-p,0));
+    box-shadow:0 0 14px rgba(31,182,232,.55)}
+  body .process .stop{border-left:0;padding-left:0;position:relative;left:auto;top:auto;width:auto}
+  body .process .stop::before{content:"";position:absolute;left:-31px;top:7px;z-index:2;
+    width:14px;height:14px;border-radius:50%;background:#0A2145;
+    border:3.5px solid rgba(31,182,232,.45);transition:background .4s,border-color .4s,transform .45s var(--enh-ease)}
+  body .process .stop.on::before{background:#1FB6E8;border-color:#BFE9F7;transform:scale(1.18)}
+}
+
+/* ---- reviews: clean name pills, quote blur/slide transition ---- */
+body .review-pills button{padding:13px 26px;gap:0;font-weight:500;letter-spacing:.01em}
+body .review-pills button .ava{display:none}
+body .review-pills button:hover{border-color:rgba(31,182,232,.65);transform:translateY(-2px)}
+body .review-pills button.on{box-shadow:0 10px 26px rgba(31,182,232,.28)}
+body #review-quote,body #review-who{transition:opacity .45s ease,transform .55s var(--enh-ease),filter .45s ease}
+body #review-quote.enh-quote-out,body #review-who.enh-quote-out{opacity:0;transform:translateY(16px) scale(.985);filter:blur(7px)}
+body .review-panel .stars{animation:enh-stars 3.2s ease-in-out infinite}
+@keyframes enh-stars{0%,100%{letter-spacing:8px;opacity:.85}50%{letter-spacing:11px;opacity:1}}
+
+/* ---- FAQ smooth height + icon ---- */
+body .faq-a{transition:max-height .6s var(--enh-ease)}
+body .faq-item{transition:background .4s,box-shadow .4s,border-radius .4s}
+body .faq-q .plus{transition:transform .45s var(--enh-ease),background .3s,border-color .3s,color .3s}
+body .faq-q:hover .plus{border-color:var(--enh-cyan-d);color:var(--enh-cyan-d);transform:rotate(90deg)}
+body .faq-item.open .faq-q:hover .plus{color:inherit;transform:rotate(135deg)}
+
+/* ---- footer dotted letters wave (letter spans created by JS) ---- */
+body .dotted .enh-letter{display:inline-block;
+  background-image:radial-gradient(circle,#22B8F0 34%,transparent 38%);
+  background-size:13px 13px;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:enh-dotwave 2.8s ease-in-out infinite alternate}
+@keyframes enh-dotwave{
+  from{background-position:0 0;transform:translateY(0)}
+  to{background-position:52px -26px;transform:translateY(-.035em)}}
+@media(max-width:560px){body .dotted .enh-letter{background-size:8px 8px}}
+body .foot-grid a{transition:color .25s,transform .3s var(--enh-ease)}
+@media(hover:hover) and (pointer:fine){body .foot-grid a:hover{transform:translateX(5px)}}
+
+/* ---- loader upgrade: logo glow + progress line (JS adds bar) ---- */
+body #loader img{filter:drop-shadow(0 0 22px rgba(31,182,232,.65))}
+.enh-loader-bar{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);
+  width:min(230px,56vw);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;transition:opacity .3s}
+.enh-loader-bar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#0E9BD3,#7FE0FF);animation:enh-load 1.7s var(--enh-ease) forwards}
+@keyframes enh-load{0%{width:0}55%{width:68%}100%{width:96%}}
+body #loader.done .enh-loader-bar{opacity:0}
+
+/* ---- parallax helpers (JS sets transform) ---- */
+body [data-parallax]{will-change:transform}
+
+/* ============================================================
+   MOBILE FOUNDER CARDS (max-width 720px)
+   Desktop hanging ID badges stay untouched above 720px.
+   On mobile: two compact upright cards, 2-col grid, no lanyards,
+   no overlap, gentle float only, nothing covered, no overflow.
+   ============================================================ */
+@media(max-width:720px){
+  body .about{padding-top:96px}
+  body .about .about-actions{margin-bottom:38px}
+  body .about .badge-zone{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:14px;min-height:0;align-items:stretch;margin-top:34px}
+  body .about .badge-swing{
+    width:auto;max-width:none;min-width:0;margin:0;transform:none;
+    animation:enh-float 5.2s ease-in-out infinite}
+  body .about .badge-swing.b2{margin-left:0;animation-delay:-2.6s}
+  body .about .badge-swing.swing,body .about .badge-swing.b2.swing{
+    animation:enh-float 5.2s ease-in-out infinite}
+  body .about .badge-swing.b2.swing{animation-delay:-2.6s}
+  body .about .lanyard{display:none}
+  body .about .badge{height:100%;border-radius:20px;
+    box-shadow:0 22px 44px rgba(15,25,45,.18)}
+  body .about .badge-top{padding:16px 16px 48px}
+  body .about .badge-top img{height:24px}
+  body .about .badge-photo{margin:-34px 14px 0;height:152px;border-radius:14px}
+  body .about .badge-body{padding:15px 12px 17px}
+  body .about .badge-body .bname{font-size:16.5px;line-height:1.3;letter-spacing:.015em;
+    min-height:2.6em;display:flex;align-items:center;justify-content:center;overflow-wrap:break-word}
+  body .about .badge-body .brole{font-size:11.5px;letter-spacing:.055em;line-height:1.55;margin-top:2px}
+  body .about .badge-foot{margin-top:15px;flex-direction:column;align-items:center;gap:9px;text-align:center}
+  body .about .barcode{width:98px;height:30px}
+  body .about .badge-foot .bid{text-align:center;font-size:12.5px}
+  body .review-pills{gap:10px}
+  body .review-pills button{padding:12px 22px;font-size:15px}
+  .enh-top{left:16px;bottom:16px;width:50px;height:50px}
+}
+@keyframes enh-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:380px){
+  body .about .badge-photo{height:138px}
+  body .about .badge-body .bname{font-size:15.5px}
+}
+
+html,body{overflow-x:clip}
