@@ -354,9 +354,9 @@ module(function(){
     var target = window.scrollY, current = window.scrollY, raf = null, userHold = false;
     var maxY = function(){ return document.documentElement.scrollHeight - window.innerHeight; };
     var loop = function(){
-      current += (target - current) * 0.085;
-      if (Math.abs(target - current) < 0.4) { current = target; window.scrollTo(0, current); raf = null; return; }
-      window.scrollTo(0, current);
+      current += (target - current) * 0.26;
+      if (Math.abs(target - current) < 0.5) { current = target; window.scrollTo({top:current,behavior:'instant'}); raf = null; return; }
+      window.scrollTo({top:current,behavior:'instant'});
       raf = requestAnimationFrame(loop);
     };
     var kick = function(){ if (!raf) raf = requestAnimationFrame(loop); };
