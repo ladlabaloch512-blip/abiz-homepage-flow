@@ -557,7 +557,9 @@ module(function(){
   var btn = document.createElement('button');
   btn.id = 'abiz-chat-btn';
   btn.setAttribute('aria-label', 'Open chat');
-  btn.innerHTML = '<span class="ch-launch-ic"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.8 1.4 5.3 3.7 6.9L5 22l4.4-2.2c.8.2 1.7.3 2.6.3 5.5 0 10-4 10-9S17.5 2 12 2zm-4.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
+  /* Custom ABIZ chat mark: speech outline carrying the triangle A,
+     drawn for this site, not a generic bubble. */
+  btn.innerHTML = '<span class="ch-launch-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ch-mark-line" d="M9 4.5h14a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1-4.5 4.5h-8.2L9 27.5v-5H9A4.5 4.5 0 0 1 4.5 18V9A4.5 4.5 0 0 1 9 4.5z"/><path class="ch-mark-a" d="M16 8.6 20.6 18h-2.5L16 13.2 13.9 18h-2.5z"/><rect class="ch-mark-bar" x="14.1" y="15.5" width="3.8" height="1.7" rx=".85"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
   /* Label shows once per visit, then hides to the single round icon
      and stays hidden across pages in the same visit. */
   var labelSeen = false;
@@ -576,8 +578,8 @@ module(function(){
   panel.setAttribute('aria-label', 'ABIZ chat');
   panel.innerHTML =
     '<div class="ch-head"><img src="' + P + 'assets/abiz-logo-white.png" alt="ABIZ">' +
-    '<div><div class="t">Chat with ABIZ</div><div class="s">Quick answers, real team behind it</div></div>' +
-    '<button class="ch-close" aria-label="Close chat">✕</button></div>' +
+    '<div><div class="t">Chat with ABIZ</div><div class="s">Quick answers, real team</div></div>' +
+    '<button class="ch-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
     '<div class="ch-body" id="ch-body"></div>' +
     '<div class="ch-quick" id="ch-quick">' +
     '<button class="ch-quick-toggle" id="ch-quick-toggle" type="button" aria-expanded="false" aria-controls="ch-quick-body">' +
@@ -589,7 +591,7 @@ module(function(){
     '<div class="ch-qs" id="ch-qs"></div>' +
     '</div></div>' +
     '<div class="ch-input"><input id="ch-text" type="text" placeholder="Type your question..." aria-label="Type your question" autocomplete="off" enterkeyhint="send">' +
-    '<button id="ch-send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button></div>' +
+    '<button id="ch-send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>' +
     '<div class="ch-foot"><a class="ch-wa" href="' + WA + '" target="_blank" rel="noopener">Talk to a human</a>' +
     '<a class="ch-mail" href="mailto:contact@abizglobalservices.com">Email us</a></div>';
   document.body.appendChild(btn);
