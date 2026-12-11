@@ -695,6 +695,286 @@ module(function(){
   var FLAT = [];
   DATA.forEach(function(cat){ cat[1].forEach(function(pair){ FLAT.push(pair); }); });
 
+  /* ----- Broad intent layer: typed questions in English, Roman
+     Urdu and Urdu script. Checked before dataset matching.
+     Answers use published facts only; anything custom is steered
+     to a written quote from the human team. ----- */
+  var QUOTE_EN = ' For an exact written quote, tap <b>Talk to a human</b> below.';
+  var QUOTE_RO = ' Exact written quote ke liye neeche <b>Talk to a human</b> tap karein.';
+  var QUOTE_UR = ' درست تحریری کوٹیشن کے لیے نیچے <b>Talk to a human</b> دبائیں۔';
+  var INTENTS = [
+    /* pricing variants, specific first */
+    [/\b(app|application|android|ios)\b.*\b(price|cost|kitna|kitne|charges|rate|budget)\b|\b(price|cost|kitna|kitne)\b.*\b(app|application)\b/,
+     'App pricing depends on features, screens and the admin panel behind it, so we confirm it in a written quote before work starts. Our published website packages start at $499 one-time.' + QUOTE_EN,
+     'App ki price features, screens aur admin panel par depend karti hai, is liye hum kaam se pehle written quote mein confirm karte hain. Website packages $499 one-time se shuru hote hain.' + QUOTE_RO,
+     'ایپ کی قیمت فیچرز اور ایڈمن پینل پر منحصر ہے، اس لیے ہم کام سے پہلے تحریری کوٹیشن میں تصدیق کرتے ہیں۔' + QUOTE_UR,
+     /(ایپ).*(قیمت|کتنے|کتنا)|(قیمت).*(ایپ)/],
+    [/\b(store|shop|ecommerce|e-commerce|online store)\b.*\b(price|cost|kitna|kitne|charges|rate)\b|\b(price|cost|kitna|kitne)\b.*\b(store|shop|ecommerce)\b/,
+     'Our published package for up to 10 pages or an e-commerce store is $1,199 one-time. The exact price depends on products and features and is confirmed in writing.' + QUOTE_EN,
+     'E-commerce store ke liye hamara published package $1,199 one-time hai. Exact price products aur features par depend karti hai aur writing mein confirm hoti hai.' + QUOTE_RO,
+     'ای کامرس اسٹور کا شائع شدہ پیکیج $1,199 ہے۔ درست قیمت تحریری طور پر تصدیق کی جاتی ہے۔' + QUOTE_UR,
+     /(اسٹور|دکان).*(قیمت|کتنے)|(قیمت).*(اسٹور)/],
+    [/\b(seo|google rank|ranking)\b.*\b(price|cost|kitna|kitne|charges|monthly)\b|\b(price|cost|kitna)\b.*\bseo\b/,
+     'SEO is priced by scope, competition and your current website, so we give a written quote after a quick review. Basic SEO setup is included in every website package.' + QUOTE_EN,
+     'SEO ki price scope aur competition par depend karti hai, hum quick review ke baad written quote dete hain. Basic SEO setup har website package mein included hai.' + QUOTE_RO,
+     'SEO کی قیمت کام کے دائرے پر منحصر ہے، ہم جائزے کے بعد تحریری کوٹیشن دیتے ہیں۔' + QUOTE_UR,
+     /(SEO|ایس ای او).*(قیمت|کتنے)/],
+    [/\b(ads|advertising|facebook ads|instagram ads|meta ads|social media)\b.*\b(price|cost|kitna|kitne|charges|budget)\b|\b(price|cost|kitna)\b.*\b(ads|social media)\b/,
+     'Ad management is priced by scope and platforms, and your ad budget stays separate and under your control. We confirm everything in a written quote.' + QUOTE_EN,
+     'Ads management ki price scope aur platforms par depend karti hai, ad budget alag aur aap ke control mein rehta hai. Sab kuch written quote mein confirm hota hai.' + QUOTE_RO,
+     'اشتہارات کی قیمت کام کے دائرے پر منحصر ہے اور سب کچھ تحریری کوٹیشن میں تصدیق ہوتا ہے۔' + QUOTE_UR,
+     /(اشتہار|ایڈز).*(قیمت|کتنے)/],
+    [/\b(logo|branding|brand identity)\b.*\b(price|cost|kitna|kitne|charges)\b|\b(price|cost|kitna)\b.*\b(logo|branding)\b/,
+     'Logo and brand identity are priced by scope: logo only, or full identity with colours and fonts. We confirm in a written quote.' + QUOTE_EN,
+     'Logo aur branding ki price scope par depend karti hai: sirf logo, ya full identity colours aur fonts ke saath. Written quote mein confirm karte hain.' + QUOTE_RO,
+     'لوگو اور برانڈنگ کی قیمت کام کے دائرے پر منحصر ہے، تحریری کوٹیشن میں تصدیق ہوتی ہے۔' + QUOTE_UR,
+     /(لوگو).*(قیمت|کتنے)|(قیمت).*(لوگو)/],
+    [/\b(discount|offer|kam kar|kam karo|less price|sasta|cheap|deal)\b/,
+     'Our published packages are already fixed and clear: $499, $1,199 and $2,499, with monthly plans from $89/month. For a custom scope the team can confirm the best written price.' + QUOTE_EN,
+     'Hamare published packages fixed aur clear hain: $499, $1,199 aur $2,499, monthly plans $89/month se. Custom scope par team best written price confirm kar sakti hai.' + QUOTE_RO,
+     'ہمارے شائع شدہ پیکیجز مقرر ہیں: $499، $1,199 اور $2,499۔ کسٹم کام کی بہترین قیمت ٹیم تحریری طور پر بتائے گی۔' + QUOTE_UR,
+     /(رعایت|ڈسکاؤنٹ|سستا)/],
+    [/\b(installment|installments|qist|qistain|monthly plan|mahana)\b/,
+     'Yes. Business Scale and Enterprise packages are available on installments, and monthly plans start at $89/month spread over 6 to 12 months.' + QUOTE_EN,
+     'Ji haan. Business Scale aur Enterprise packages installments par available hain, aur monthly plans $89/month se shuru hote hain, 6 se 12 months par.' + QUOTE_RO,
+     'جی ہاں، کچھ پیکیجز اقساط پر دستیاب ہیں اور ماہانہ پلان $89 سے شروع ہوتے ہیں۔' + QUOTE_UR,
+     /(قسط|اقساط|ماہانہ)/],
+    [/\b(pkr|rupees|rupay|rupaye|pakistani rupees)\b/,
+     'Our published packages are listed in USD: $499, $1,199 and $2,499, monthly from $89. The team will confirm the PKR amount in your written quote.' + QUOTE_EN,
+     'Published packages USD mein hain: $499, $1,199 aur $2,499, monthly $89 se. Team PKR amount aap ke written quote mein confirm kar degi.' + QUOTE_RO,
+     'پیکیجز ڈالر میں شائع ہیں، روپے کی رقم ٹیم تحریری کوٹیشن میں بتائے گی۔' + QUOTE_UR,
+     /(روپے|روپیہ)/],
+    [/\b(usd|dollars|dollar)\b/,
+     'Published packages: $499 one-time for a 5-page business website, $1,199 for up to 10 pages or an e-commerce store, $2,499 Enterprise. Monthly plans from $89/month.',
+     'Published packages: 5-page business website $499 one-time, 10 pages ya e-commerce store $1,199, Enterprise $2,499. Monthly plans $89/month se.',
+     'شائع شدہ پیکیجز: $499، $1,199 اور $2,499۔ ماہانہ پلان $89 سے شروع۔',
+     /(ڈالر)/],
+    [/\b(advance|booking amount|upfront|pehle payment|payment pehle)\b/,
+     'Payment terms, including any advance, are confirmed in your written quote before work starts, so you know the full schedule upfront. No hidden charges.' + QUOTE_EN,
+     'Payment terms, advance samait, kaam se pehle written quote mein confirm hote hain, taake aap ko pura schedule pehle se maloom ho. Koi hidden charges nahi.' + QUOTE_RO,
+     'ادائیگی کی شرائط، ایڈوانس سمیت، کام سے پہلے تحریری کوٹیشن میں تصدیق ہوتی ہیں۔' + QUOTE_UR,
+     /(ایڈوانس|پیشگی)/],
+    [/\b(payment|pay|bank transfer|jazzcash|easypaisa|card payment|pay kaise|payment kaise)\b/,
+     'We confirm payment options with your quote, including bank transfer and online payment methods for international clients. You always know the full amount before paying anything.',
+     'Payment options quote ke saath confirm hote hain, bank transfer aur international clients ke liye online methods samait. Payment se pehle aap ko puri amount maloom hoti hai.',
+     'ادائیگی کے طریقے کوٹیشن کے ساتھ تصدیق ہوتے ہیں، بینک ٹرانسفر سمیت۔',
+     /(ادائیگی|پیمنٹ)/],
+    [/\b(price|cost|charges|rate|kitna|kitne|paisay|budget|package|packages|pricing)\b/,
+     'Published packages: $499 one-time for a 5-page business website, $1,199 for up to 10 pages or an e-commerce store, $2,499 Enterprise. Monthly plans from $89/month. Details: <a href="'+P+'services/">Pricing & Packages</a>.',
+     'Published packages: 5-page business website $499 one-time, 10 pages ya e-commerce store $1,199, Enterprise $2,499. Monthly plans $89/month se. Details: <a href="'+P+'services/">Pricing & Packages</a>.',
+     'شائع شدہ پیکیجز: $499، $1,199 اور $2,499۔ ماہانہ پلان $89 سے شروع۔',
+     /(قیمت|کتنے پیسے|پیکیج)/],
+    /* services detail */
+    [/\b(wordpress)\b.*\b(custom|vs|versus|better|difference|farq)\b|\b(custom)\b.*\b(wordpress)\b/,
+     'WordPress suits most business websites: faster to build and easy for you to update. Custom development fits complex systems, portals and unique features. We recommend based on your requirement, not on selling the bigger option. Our blog compares both in detail: <a href="'+P+'blog/">Blog</a>.',
+     'WordPress zyada tar business websites ke liye best hai: jaldi banta hai aur aap khud update kar sakte hain. Custom development complex systems aur unique features ke liye hai. Hum requirement dekh kar recommend karte hain.',
+     'ورڈپریس زیادہ تر کاروباری ویب سائٹس کے لیے موزوں ہے، کسٹم ڈیولپمنٹ پیچیدہ سسٹمز کے لیے۔ ہم ضرورت دیکھ کر مشورہ دیتے ہیں۔',
+     /(ورڈپریس).*(کسٹم|فرق)/],
+    [/\b(wordpress)\b/,
+     'Yes, we build WordPress websites that you can update yourself, with speed, security and basic SEO setup included. Published packages start at $499 one-time.',
+     'Ji haan, hum WordPress websites banate hain jo aap khud update kar sakte hain, speed, security aur basic SEO setup ke saath. Packages $499 one-time se shuru hain.',
+     'جی ہاں، ہم ورڈپریس ویب سائٹس بناتے ہیں جو آپ خود اپڈیٹ کر سکتے ہیں۔ پیکیجز $499 سے شروع ہیں۔',
+     /(ورڈپریس)/],
+    [/\b(whatsapp ordering|order on whatsapp|whatsapp order|whatsapp par order)\b/,
+     'Yes, we can set up WhatsApp ordering on your store: the customer taps order and the details open in your WhatsApp, ready to confirm. No complicated checkout for your buyers.',
+     'Ji haan, hum aap ke store par WhatsApp ordering laga sakte hain: customer order tap karta hai aur details aap ke WhatsApp mein open ho jati hain, confirm karne ke liye ready.',
+     'جی ہاں، ہم آپ کے اسٹور پر واٹس ایپ آرڈرنگ لگا سکتے ہیں، آرڈر کی تفصیل سیدھی آپ کے واٹس ایپ میں آتی ہے۔',
+     /(واٹس ایپ).*(آرڈر)/],
+    [/\b(ecommerce|e-commerce|online store|store features|shop features)\b/,
+     'Our stores include product pages, categories, search, cart and checkout, payment and delivery setup, and an admin panel to manage products and orders yourself. WhatsApp ordering can be added too. Published store package: $1,199 one-time.',
+     'Hamare stores mein product pages, categories, search, cart aur checkout, payment aur delivery setup, aur admin panel shamil hai jahan aap products aur orders khud manage karte hain. WhatsApp ordering bhi add ho sakti hai. Store package $1,199 one-time hai.',
+     'ہمارے اسٹورز میں پروڈکٹ پیجز، کارٹ، چیک آؤٹ، ادائیگی اور ڈیلیوری سیٹ اپ اور ایڈمن پینل شامل ہے۔',
+     /(آن لائن اسٹور|ای کامرس)/],
+    [/\b(chatbot|whatsapp bot|automation|ai bot)\b/,
+     'Yes, we build AI chatbots and WhatsApp automation, like the chat you are using now, trained on your services and prices. See <a href="'+P+'services/ai-automation/">AI Automation</a>.',
+     'Ji haan, hum AI chatbots aur WhatsApp automation banate hain, bilkul is chat ki tarah, aap ki services aur prices par trained. Dekhein <a href="'+P+'services/ai-automation/">AI Automation</a>.',
+     'جی ہاں، ہم AI چیٹ بوٹس اور واٹس ایپ آٹومیشن بناتے ہیں، آپ کی سروسز اور قیمتوں پر تربیت یافتہ۔',
+     /(چیٹ بوٹ|آٹومیشن)/],
+    [/\b(marketing tool|all in one|all-in-one)\b/,
+     'Our All-in-One Marketing Tool plans are $15, $29 and $69. Details and features: <a href="'+P+'all-in-one-marketing-tool/">All-in-One Marketing Tool</a>.',
+     'Hamare All-in-One Marketing Tool ke plans $15, $29 aur $69 hain. Details: <a href="'+P+'all-in-one-marketing-tool/">All-in-One Marketing Tool</a>.',
+     'ہمارے آل ان ون مارکیٹنگ ٹول کے پلان $15، $29 اور $69 ہیں۔',
+     /(مارکیٹنگ ٹول)/],
+    [/\b(logo|branding|brand identity)\b/,
+     'Yes, logo design and full brand identity: colours, fonts and the complete look for your business. See <a href="'+P+'services/brand-identity-design/">Brand Identity Design</a>.',
+     'Ji haan, logo design aur full brand identity: colours, fonts aur aap ke business ki mukammal look. Dekhein <a href="'+P+'services/brand-identity-design/">Brand Identity Design</a>.',
+     'جی ہاں، لوگو ڈیزائن اور مکمل برانڈ شناخت بناتے ہیں۔',
+     /(لوگو|برانڈنگ)/],
+    [/\b(seo|google par rank|rank on google|google ranking)\b/,
+     'Every website includes basic SEO setup and Google indexing. For growth, our SEO service works on keywords, content and technical fixes: <a href="'+P+'services/seo-growth/">SEO & Growth</a>. Nobody honest can guarantee a number one rank.',
+     'Har website mein basic SEO setup aur Google indexing shamil hai. Growth ke liye hamari SEO service keywords, content aur technical fixes par kaam karti hai. Number one rank ki guarantee koi honest banda nahi de sakta.',
+     'ہر ویب سائٹ میں بنیادی SEO سیٹ اپ شامل ہے۔ نمبر ون رینک کی گارنٹی کوئی ایماندار نہیں دے سکتا۔',
+     /(ایس ای او|گوگل رینک)/],
+    [/\b(ads|advertising|social media|facebook page|instagram marketing)\b/,
+     'Yes, social media marketing and ad campaigns are part of our services: <a href="'+P+'services/social-media-marketing/">Social Media Marketing</a>.',
+     'Ji haan, social media marketing aur ad campaigns hamari services ka hissa hain: <a href="'+P+'services/social-media-marketing/">Social Media Marketing</a>.',
+     'جی ہاں، سوشل میڈیا مارکیٹنگ اور اشتہاری مہمات ہماری سروسز میں شامل ہیں۔',
+     /(سوشل میڈیا|اشتہار)/],
+    [/\b(app|android|ios|mobile app|application)\b/,
+     'Yes, we build Android and iOS apps plus the admin panel and backend behind them. See <a href="'+P+'services/software-app-development/">Software & App Development</a>.',
+     'Ji haan, hum Android aur iOS apps banate hain, admin panel aur backend ke saath. Dekhein <a href="'+P+'services/software-app-development/">Software & App Development</a>.',
+     'جی ہاں، ہم اینڈرائیڈ اور آئی او ایس ایپس بناتے ہیں، ایڈمن پینل کے ساتھ۔',
+     /(ایپ بنانی|موبائل ایپ)/],
+    [/\b(website|web site|site banani|website banani)\b/,
+     'Yes, business websites are our main service. Published packages start at $499 one-time for 5 pages, $1,199 up to 10 pages, $2,499 Enterprise, monthly from $89. See <a href="'+P+'services/">Services & Pricing</a>.',
+     'Ji haan, business websites hamari main service hai. Packages $499 one-time (5 pages) se shuru, $1,199 (10 pages), $2,499 Enterprise, monthly $89 se. Dekhein <a href="'+P+'services/">Services & Pricing</a>.',
+     'جی ہاں، کاروباری ویب سائٹس ہماری بنیادی سروس ہے، پیکیجز $499 سے شروع ہیں۔',
+     /(ویب سائٹ بنانی|ویب سائٹ چاہیے)/],
+    [/\b(services|service|kya karte|kya banate|what do you do|offer)\b/,
+     'We build business websites, e-commerce stores, mobile apps and custom software, plus brand identity, SEO, social media marketing and AI automation. See all: <a href="'+P+'services/">Our Services</a>.',
+     'Hum business websites, e-commerce stores, mobile apps aur custom software banate hain, is ke ilawa brand identity, SEO, social media marketing aur AI automation. Sab dekhein: <a href="'+P+'services/">Our Services</a>.',
+     'ہم ویب سائٹس، آن لائن اسٹورز، موبائل ایپس، برانڈنگ، SEO اور AI آٹومیشن بناتے ہیں۔',
+     /(سروسز|کیا بناتے|خدمات)/],
+    /* process, timeline, revisions */
+    [/\b(how long|timeline|kitna time|kitne din|kab tak|duration|time lagega|jaldi)\b/,
+     'A standard business website is usually ready in about 1 to 2 weeks once content is final. Stores and apps take longer depending on features. Your timeline is confirmed with the quote.',
+     'Standard business website content final hone ke baad aam tor par 1 se 2 weeks mein ready hoti hai. Stores aur apps features ke hisaab se zyada time lete hain. Timeline quote ke saath confirm hoti hai.',
+     'معیاری ویب سائٹ عام طور پر ایک سے دو ہفتوں میں تیار ہوتی ہے۔ مدت کوٹیشن کے ساتھ تصدیق ہوتی ہے۔',
+     /(کتنا وقت|کتنے دن|کب تک)/],
+    [/\b(process|steps|kaise kaam|how do you work|tareeqa|procedure)\b/,
+     'Six steps: 01 Idea, 02 UX, 03 UI, 04 Development, 05 SEO & Security, 06 Launch. You see and approve the design before we build.',
+     'Chhe steps: 01 Idea, 02 UX, 03 UI, 04 Development, 05 SEO & Security, 06 Launch. Build se pehle aap design dekh kar approve karte hain.',
+     'چھ مراحل: آئیڈیا، UX، UI، ڈیولپمنٹ، SEO و سیکیورٹی، لانچ۔ ڈیزائن پہلے آپ منظور کرتے ہیں۔',
+     /(پراسیس|طریقہ کار)/],
+    [/\b(revision|revisions|changes|change kar|tabdeeli|badalna)\b/,
+     'We work in approval stages, design first, so changes are easy early. Reasonable revisions within the agreed scope are part of the process.',
+     'Hum approval stages mein kaam karte hain, design pehle, is liye changes shuru mein asaan hote hain. Agreed scope ke andar reasonable revisions process ka hissa hain.',
+     'ہم منظوری کے مراحل میں کام کرتے ہیں، ڈیزائن پہلے، اس لیے تبدیلیاں آسان ہوتی ہیں۔',
+     /(تبدیلی|ریویژن)/],
+    [/\b(design pehle|design first|see design|design dekh|sample design|mockup)\b/,
+     'Yes. Design samples come first, you pick and approve, then we code exactly that design. Nothing is built before your approval.',
+     'Ji haan. Design samples pehle aate hain, aap pick aur approve karte hain, phir hum bilkul wahi design code karte hain. Approval se pehle kuch build nahi hota.',
+     'جی ہاں، ڈیزائن کے نمونے پہلے آتے ہیں، آپ منظور کرتے ہیں، پھر ہم وہی ڈیزائن بناتے ہیں۔',
+     /(ڈیزائن پہلے|ڈیزائن دیکھ)/],
+    /* portfolio, team */
+    [/\b(portfolio|previous work|examples|samples|projects dikhao|kaam dikhao|work dikhao|past work)\b/,
+     'All completed projects are here: <a href="'+P+'portfolio/">Our Portfolio</a>. Featured work includes DClinics, Pukhtoon Education and the MDCAT Prep Master app.',
+     'Tamam completed projects yahan hain: <a href="'+P+'portfolio/">Our Portfolio</a>. Featured work mein DClinics, Pukhtoon Education aur MDCAT Prep Master app shamil hain.',
+     'تمام مکمل پروجیکٹس یہاں ہیں: <a href="'+P+'portfolio/">Our Portfolio</a>۔',
+     /(پورٹ فولیو|پچھلا کام|مثالیں)/],
+    [/\b(ceo|founder|owner|malik)\b/,
+     'ABIZ is led by Wafa Abbas, CEO & Co-Founder, and Ibrar Ul Hassan, CTO & Co-Founder. Meet the team: <a href="'+P+'team/">Our Team</a>.',
+     'ABIZ ko Wafa Abbas, CEO & Co-Founder, aur Ibrar Ul Hassan, CTO & Co-Founder lead karte hain. Team dekhein: <a href="'+P+'team/">Our Team</a>.',
+     'ABIZ کی قیادت وفا عباس، CEO، اور ابرار الحسن، CTO کرتے ہیں۔',
+     /(سی ای او|مالک|بانی)/],
+    [/\b(cto|ibrar|snow)\b/,
+     'Ibrar Ul Hassan is our CTO & Co-Founder and leads the technical side: websites, stores and apps. Meet the team: <a href="'+P+'team/">Our Team</a>.',
+     'Ibrar Ul Hassan hamare CTO & Co-Founder hain aur technical side lead karte hain: websites, stores aur apps. Team dekhein: <a href="'+P+'team/">Our Team</a>.',
+     'ابرار الحسن ہمارے CTO اور شریک بانی ہیں اور تکنیکی شعبہ سنبھالتے ہیں۔',
+     /(ابرار|سی ٹی او)/],
+    [/\b(team|staff|members|kitne log|how many people)\b/,
+     'We are an in-house team of 8 designers, developers and marketers, led by Wafa Abbas (CEO) and Ibrar Ul Hassan (CTO). Meet everyone: <a href="'+P+'team/">Our Team</a>.',
+     'Hum 8 designers, developers aur marketers ki in-house team hain, Wafa Abbas (CEO) aur Ibrar Ul Hassan (CTO) ki leadership mein. Sab se milein: <a href="'+P+'team/">Our Team</a>.',
+     'ہم 8 افراد کی ان ہاؤس ٹیم ہیں، وفا عباس اور ابرار الحسن کی قیادت میں۔',
+     /(ٹیم|کتنے لوگ)/],
+    [/\b(review|reviews|rating|trustpilot|feedback)\b/,
+     'Real client reviews are on Trustpilot, rated 4.4 out of 5. You can read them in the reviews section on our homepage.',
+     'Asal client reviews Trustpilot par hain, rating 4.4 out of 5. Homepage ke reviews section mein parh sakte hain.',
+     'اصل کلائنٹ ریویوز Trustpilot پر ہیں، درجہ بندی 4.4 از 5۔',
+     /(ریویو|درجہ بندی)/],
+    /* location, contact, hours */
+    [/\b(hours|timing|open|kab open|working hours|office time)\b/,
+     'We work fully online, so you can message us on WhatsApp any time and the team replies during working hours. WhatsApp: +92 318 5802098.',
+     'Hum fully online kaam karte hain, aap kisi bhi waqt WhatsApp par message kar sakte hain aur team working hours mein reply karti hai. WhatsApp: +92 318 5802098.',
+     'ہم مکمل آن لائن کام کرتے ہیں، کسی بھی وقت واٹس ایپ پر پیغام بھیجیں، ٹیم اوقات کار میں جواب دیتی ہے۔',
+     /(اوقات|کھلنے کا وقت)/],
+    [/\b(contact|whatsapp number|phone|number do|email|rabta|baat karni|call kar)\b/,
+     'WhatsApp: +92 318 5802098. Email: contact@abizglobalservices.com. Or tap <b>Talk to a human</b> below and a real person from the team replies.',
+     'WhatsApp: +92 318 5802098. Email: contact@abizglobalservices.com. Ya neeche <b>Talk to a human</b> tap karein, team ka asal banda reply karega.',
+     'واٹس ایپ: +92 318 5802098۔ ای میل: contact@abizglobalservices.com۔',
+     /(رابطہ|نمبر|ای میل)/],
+    [/\b(international|abroad|outside pakistan|foreign|dubai|uk|usa|america|overseas)\b/,
+     'Yes, we work with clients in Pakistan and abroad, fully online over WhatsApp and email, with written quotes and staged approvals.',
+     'Ji haan, hum Pakistan aur abroad ke clients ke saath fully online kaam karte hain, WhatsApp aur email par, written quotes aur staged approvals ke saath.',
+     'جی ہاں، ہم پاکستان اور بیرون ملک کلائنٹس کے ساتھ آن لائن کام کرتے ہیں۔',
+     /(بیرون ملک|انٹرنیشنل)/],
+    [/\b(language|languages|urdu mein|english mein|zabaan)\b/,
+     'We communicate in English and Urdu, and build websites in English, Urdu and other languages your customers need.',
+     'Hum English aur Urdu mein baat karte hain, aur websites English, Urdu aur doosri zabanon mein banate hain jo aap ke customers ko chahiye hon.',
+     'ہم انگریزی اور اردو میں بات کرتے ہیں اور ویب سائٹس آپ کے گاہکوں کی زبان میں بناتے ہیں۔',
+     /(زبان|اردو میں)/],
+    /* hosting, domain, maintenance */
+    [/\b(domain|hosting|server|ssl)\b/,
+     'Yes, we guide you to buy domain and hosting in your own name, then set everything up: website, SSL, email and backups. Your domain and hosting always stay yours.',
+     'Ji haan, hum domain aur hosting aap ke apne naam par lene mein guide karte hain, phir sab setup karte hain: website, SSL, email aur backups. Domain aur hosting hamesha aap ki rehti hai.',
+     'جی ہاں، ڈومین اور ہوسٹنگ آپ کے اپنے نام پر لی جاتی ہے اور ہم مکمل سیٹ اپ کرتے ہیں۔',
+     /(ڈومین|ہوسٹنگ)/],
+    [/\b(maintenance|support after|after launch|care plan|update khud|khud update|admin panel)\b/,
+     'Packages include free support from 1 to 6 months depending on the plan, and care plans continue after that. You also get an admin panel and we show you how to update text, pictures and products yourself.',
+     'Packages mein plan ke hisaab se 1 se 6 months free support shamil hai, us ke baad care plans hain. Aap ko admin panel bhi milta hai aur hum sikhate hain ke text, pictures aur products khud kaise update karein.',
+     'پیکیجز میں 1 سے 6 ماہ مفت سپورٹ شامل ہے اور آپ کو ایڈمن پینل ملتا ہے تاکہ خود اپڈیٹ کر سکیں۔',
+     /(سپورٹ|مینٹیننس|لانچ کے بعد)/],
+    [/\b(redesign|existing website|old website|purani website|fix my site|website fix)\b/,
+     'Yes. We can redesign or fix your current website, keep your content and domain, and rebuild it faster and cleaner. Share your current site link on WhatsApp and we will review it.',
+     'Ji haan. Hum aap ki current website redesign ya fix kar sakte hain, content aur domain wahi rahega, site faster aur cleaner banegi. Current site ka link WhatsApp par bhejein, hum review karenge.',
+     'جی ہاں، ہم آپ کی موجودہ ویب سائٹ کو نیا ڈیزائن دے سکتے ہیں، مواد اور ڈومین وہی رہے گا۔',
+     /(پرانی ویب سائٹ|ری ڈیزائن)/],
+    [/\b(content|likhna|writing|blog likh)\b/,
+     'Content writing is included in our website packages. We write clear pages for your services so visitors understand and contact you.',
+     'Content writing hamare website packages mein included hai. Hum aap ki services ke liye clear pages likhte hain taake visitors samjhein aur contact karein.',
+     'مواد کی تحریر ہمارے ویب سائٹ پیکیجز میں شامل ہے۔',
+     /(مواد|لکھنا)/],
+    [/\b(mobile responsive|phone par|mobile par chalegi|responsive)\b/,
+     'Yes, every website is mobile responsive and tested on phone, tablet and desktop before delivery.',
+     'Ji haan, har website mobile responsive hoti hai aur delivery se pehle phone, tablet aur desktop par test hoti hai.',
+     'جی ہاں، ہر ویب سائٹ موبائل پر درست چلتی ہے اور ڈیلیوری سے پہلے ٹیسٹ ہوتی ہے۔',
+     /(موبائل پر)/],
+    [/\b(fast|speed|slow|secure|security|hack)\b/,
+     'Speed and security setup is included in our packages: optimisation, SSL and security hardening. Higher packages include deeper speed and security work.',
+     'Speed aur security setup packages mein included hai: optimisation, SSL aur security hardening. Baray packages mein zyada deep speed aur security kaam shamil hai.',
+     'رفتار اور سیکیورٹی سیٹ اپ پیکیجز میں شامل ہے۔',
+     /(رفتار|سیکیورٹی)/],
+    /* start, quote, meeting */
+    [/\b(quotation|quote|estimate|proposal|offer bhejo)\b/,
+     'Share your project details on WhatsApp or the <a href="'+P+'contact/">contact form</a> and we reply with a clear written quote: scope, price and timeline, no hidden charges.',
+     'Apne project ki details WhatsApp ya <a href="'+P+'contact/">contact form</a> par bhejein, hum clear written quote bhejte hain: scope, price aur timeline, koi hidden charges nahi.',
+     'پروجیکٹ کی تفصیل واٹس ایپ پر بھیجیں، ہم واضح تحریری کوٹیشن بھیجیں گے۔',
+     /(کوٹیشن|تخمینہ)/],
+    [/\b(start|shuru|order|how to order|project start|kaam shuru|book karna)\b/,
+     'Easy: message us on WhatsApp with what you need, we send a written quote, you approve the design direction, then we build and launch with you. Tap <b>Talk to a human</b> below to start.',
+     'Asaan hai: WhatsApp par batayein kya chahiye, hum written quote bhejte hain, aap design direction approve karte hain, phir hum build aur launch karte hain. Shuru karne ke liye neeche <b>Talk to a human</b> tap karein.',
+     'آسان ہے: واٹس ایپ پر بتائیں کیا چاہیے، ہم تحریری کوٹیشن بھیجیں گے، پھر ڈیزائن منظور ہوگا اور کام شروع ہوگا۔',
+     /(شروع|آرڈر)/],
+    [/\b(meeting|call|zoom|video call|baat ho sakti)\b/,
+     'Yes, we can fix a call time on WhatsApp. We mostly work over chat so everything stays in writing, and you see designs and progress before anything goes live.',
+     'Ji haan, WhatsApp par call ka time fix kar sakte hain. Hum zyada tar chat par kaam karte hain taake sab kuch writing mein rahe, aur live hone se pehle aap design aur progress dekhte hain.',
+     'جی ہاں، واٹس ایپ پر کال کا وقت طے کر سکتے ہیں۔ زیادہ تر کام چیٹ پر ہوتا ہے تاکہ سب تحریری رہے۔',
+     /(میٹنگ|کال)/],
+    [/\b(job|jobs|internship|intern|career|vacancy|cv|naukri)\b/,
+     'Openings change with workload. Send your CV and portfolio on WhatsApp or email (contact@abizglobalservices.com) and we will keep it on file for the next opening.',
+     'Openings workload ke hisaab se hoti hain. Apna CV aur portfolio WhatsApp ya email (contact@abizglobalservices.com) par bhejein, hum next opening ke liye file mein rakh lenge.',
+     'ملازمت کے مواقع کام کے بوجھ کے مطابق ہوتے ہیں۔ اپنا CV واٹس ایپ یا ای میل پر بھیجیں۔',
+     /(نوکری|ملازمت|انٹرن شپ)/],
+    [/\b(partner|partnership|collaborate|collaboration|reseller|white label)\b/,
+     'We are open to the right partnerships. Tell us on WhatsApp what you have in mind and the team will discuss it properly with you.',
+     'Hum sahi partnerships ke liye open hain. WhatsApp par batayein aap ke zehen mein kya hai, team aap se tafseel se baat karegi.',
+     'ہم درست شراکت داری کے لیے تیار ہیں۔ واٹس ایپ پر بتائیں آپ کے ذہن میں کیا ہے۔',
+     /(شراکت|پارٹنر)/],
+    [/\b(refund|money back|cancel|wapas)\b/,
+     'Our refund and cancellation terms are published here: <a href="'+P+'refund-cancellation-policy/">Refund & Cancellation Policy</a>. We also work in approval stages so you approve the design before building.',
+     'Hamari refund aur cancellation terms yahan published hain: <a href="'+P+'refund-cancellation-policy/">Refund & Cancellation Policy</a>. Hum approval stages mein kaam karte hain, design build se pehle approve hota hai.',
+     'ہماری رقم واپسی کی شرائط یہاں شائع ہیں: <a href="'+P+'refund-cancellation-policy/">Refund Policy</a>۔',
+     /(رقم واپسی|منسوخ)/],
+    [/\b(privacy|data safe|mera data)\b/,
+     'Our privacy policy is published here: <a href="'+P+'privacy-policy/">Privacy Policy</a>. We only use your details to reply and deliver your project.',
+     'Hamari privacy policy yahan published hai: <a href="'+P+'privacy-policy/">Privacy Policy</a>. Aap ki details sirf reply aur project delivery ke liye use hoti hain.',
+     'ہماری پرائیویسی پالیسی یہاں شائع ہے: <a href="'+P+'privacy-policy/">Privacy Policy</a>۔',
+     /(پرائیویسی)/]
+  ];
+  function intentMatch(q){
+    var t = ' ' + q.toLowerCase().replace(/[!.?,;:'"]/g,' ').replace(/\s+/g,' ').trim() + ' ';
+    var urdu = /[\u0600-\u06FF]/.test(q);
+    var roman = /\b(kya|hai|hain|kaise|kitna|kitne|chahiye|banani|bana|kahan|aap|mera|meri|mujhe|karna|karein|batao|dikhao|shuru|pehle|baad|khud|wala|wali|sasta|jaldi|kaam|log|do|bhejo)\b/.test(t);
+    for (var i = 0; i < INTENTS.length; i++) {
+      var it = INTENTS[i];
+      if (it[0].test(t) || (it[4] && it[4].test(q))) {
+        if (urdu && it[3]) return it[3];
+        return roman ? it[2] : it[1];
+      }
+    }
+    return null;
+  }
+
   /* ----- Small intents: greetings, thanks, bye, identity, location.
      Checked before dataset matching so "hi" never hits fallback.
      Reply mirrors the visitor's language and script. ----- */
@@ -709,6 +989,20 @@ module(function(){
       return 'وعلیکم السلام! <b>ABIZ Global Services</b> میں خوش آمدید۔' + inviteUrdu;
     if (/\b(assalam|salam|salaam|aoa)\b/.test(t))
       return 'Wa alaikum assalam! Welcome to <b>ABIZ Global Services</b>.' + (roman ? inviteRoman : invite);
+    if (/(کیا حال|آپ کیسے|کیسے ہیں|کیسے ہو)/.test(q))
+      return 'الحمدللہ، میں بالکل ٹھیک ہوں، شکریہ! آپ سنائیں، آج ہم آپ کے کاروبار کے لیے کیا بنا سکتے ہیں؟' + inviteUrdu;
+    if (/\b(how are you|how r u|kya haal|kya hal|kaise hain|kaise ho|kaisay hain|how is it going|hows it going)\b/.test(t))
+      return roman ? 'Alhamdulillah, main bilkul theek hoon, shukriya! Aap sunayein, aaj hum aap ke business ke liye kya bana sakte hain?' + inviteRoman
+                   : 'I am doing great, thank you for asking. How about you? Tell me what we can build for your business today.' + invite;
+    if (/^\s*(good|great|fine|ok|okay|theek|theek hai|acha|achha|alhamdulillah|mast|zabardast)\s*$/.test(t))
+      return roman ? 'Bohat khoob. To phir batayein, website, online store ya app, kis cheez se shuru karein?' + inviteRoman
+                   : 'Glad to hear it. So tell me, shall we start with a website, an online store or an app?' + invite;
+    if (/^\s*(yes|yeah|yep|ji|jee|han|haan|bilkul|sure)\s*$/.test(t))
+      return roman ? 'Perfect. Aap bas batayein kya banana hai, website, store ya app, main aap ko price aur process bata deta hoon.'
+                   : 'Perfect. Just tell me what you want to build, a website, store or app, and I will share pricing and process.';
+    if (/^\s*(no|nahi|nahin|nope|not now|abhi nahi)\s*$/.test(t))
+      return roman ? 'Koi baat nahi. Jab bhi zaroorat ho, hum yahin hain. Koi aur sawal ho to pooch lein.'
+                   : 'No problem at all. We are here whenever you need us. Ask me anything else in the meantime.';
     if (/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/.test(t) && t.trim().split(' ').length <= 5)
       return 'Hello, welcome to <b>ABIZ Global Services</b>.' + invite;
     if (/(شکریہ|جزاک)/.test(q))
@@ -819,6 +1113,11 @@ module(function(){
       setTimeout(function(){ finish(small); setQuick(true); }, 500 + Math.random() * 350);
       return;
     }
+    var intent = intentMatch(q);
+    if (intent) {
+      setTimeout(function(){ finish(intent); }, 550 + Math.random() * 400);
+      return;
+    }
     var hit = datasetMatch(q);
     if (hit) {
       setTimeout(function(){ finish(hit[1]); }, 650 + Math.random() * 450);
@@ -863,6 +1162,17 @@ module(function(){
   }
   btn.addEventListener('click', function(){ toggle(!panel.classList.contains('open')); });
   panel.querySelector('.ch-close').addEventListener('click', function(){ toggle(false); });
+  /* Click or tap anywhere outside the chat closes it. Clicks inside
+     the panel or on the launcher never close it, and the
+     conversation stays as it was when reopened. */
+  document.addEventListener('pointerdown', function(e){
+    if (!panel.classList.contains('open')) return;
+    if (panel.contains(e.target) || btn.contains(e.target)) return;
+    toggle(false);
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false);
+  });
   var textEl = panel.querySelector('#ch-text');
   function sendTyped(){
     var v = textEl.value;
@@ -873,6 +1183,7 @@ module(function(){
   panel.querySelector('#ch-send').addEventListener('click', sendTyped);
   textEl.addEventListener('keydown', function(e){
     if (e.key === 'Enter') { e.preventDefault(); sendTyped(); }
+    if (e.key === 'Escape') { toggle(false); }
     e.stopPropagation();
   });
 })();
