@@ -753,3 +753,31 @@ body.blog-post .page-hero h1{max-width:none}
   body.blog-post .prose h2{font-size:31px}
   body.blog-post .prose h3{font-size:24px}
 }
+
+/* Reviews equal size: fixed quote area, longest fits one view,
+   short reviews centred, no layout jump between reviews */
+body .review-panel{padding:60px 70px 48px}
+body #review-quote{height:288px;min-height:288px;display:grid;place-items:center;
+  font-size:clamp(23px,2.15vw,29px);line-height:1.42;max-width:920px;margin-bottom:26px}
+body .review-panel .pill{margin-bottom:24px}
+body .review-progress{margin-top:30px}
+@media(max-width:1020px){
+  body .review-panel{padding:56px 40px 44px}
+  body #review-quote{height:300px;min-height:300px;font-size:clamp(22px,3vw,26px)}
+}
+@media(max-width:720px){
+  body .review-panel{padding:48px 24px 38px}
+  body #review-quote{height:auto;min-height:216px;font-size:22px;line-height:1.45;margin-bottom:22px}
+}
+@media(max-width:720px){
+  /* reserve the Read full row so panel height never jumps */
+  body #review-more[hidden]{display:inline-flex;visibility:hidden}
+}
+
+/* Footer column links: each link its own clear row, all pages.
+   (M5 tap-target rule made them inline-flex, so they ran together.) */
+body footer .foot-grid a,body footer .foot-grid ul a,body footer .foot-contact a,
+body footer .foot-links a{display:flex;align-items:center;min-height:44px;
+  padding-top:6px;padding-bottom:6px}
+body footer .foot-grid a.fbtn{display:inline-flex;justify-content:center}
+body footer .foot-legal a{display:inline-flex}
