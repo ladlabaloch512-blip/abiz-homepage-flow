@@ -904,3 +904,45 @@ body .ch-q:hover{background:#EEF8FC;color:#0A2145;border-color:#1FB6E8}
   #abiz-chat .ch-input{padding:11px 12px 9px}
   #abiz-chat .ch-foot{padding:0 12px calc(12px + env(safe-area-inset-bottom))}
 }
+
+/* ============================================================
+   CHATBOT ROUND 2 2026-12-12 (Snow: icon still bad, close looks
+   AI, human buttons only on fallback, box grows from icon)
+   ============================================================ */
+
+/* ---- Launcher: plain round button, clean bubble icon ---- */
+#abiz-chat-btn{border-radius:999px;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s,padding .45s cubic-bezier(.22,1,.36,1),gap .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),background .2s}
+#abiz-chat-btn .ch-launch-ic{width:33px;height:33px}
+#abiz-chat-btn svg{width:33px;height:33px}
+#abiz-chat-btn .ch-mark-line{fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#abiz-chat-btn .ch-mark-dot{fill:#1FB6E8}
+/* Icon disappears while the box is open, freeing its corner */
+body.enh-chat-open #abiz-chat-btn{opacity:0;transform:scale(.55);pointer-events:none}
+
+/* ---- Panel grows out of the launcher's corner ---- */
+#abiz-chat{right:22px;bottom:22px;height:min(680px,calc(100dvh - 44px));
+  transform:translateY(14px) scale(.68);transform-origin:100% 100%;
+  transition:opacity .3s ease,transform .42s cubic-bezier(.22,1,.36,1)}
+#abiz-chat.open{opacity:1;transform:none}
+
+/* ---- Close: plain cross, no box, no border, no fill ---- */
+body #abiz-chat .ch-close{width:44px;height:44px;border:0;background:none;
+  border-radius:0;opacity:.85;transition:opacity .2s}
+#abiz-chat .ch-close:hover{background:none;border:0;opacity:1}
+#abiz-chat .ch-close svg{width:17px;height:17px;stroke-width:2}
+
+/* ---- Human buttons hidden until fallback: space stays empty ---- */
+#abiz-chat .ch-foot{max-height:0;padding-top:0;padding-bottom:0;opacity:0;
+  overflow:hidden;transform:translateY(8px);visibility:hidden;
+  transition:max-height .42s cubic-bezier(.22,1,.36,1),padding .42s cubic-bezier(.22,1,.36,1),opacity .32s ease .06s,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s .42s}
+#abiz-chat.show-human .ch-foot{max-height:96px;padding-bottom:14px;opacity:1;
+  transform:none;visibility:visible;
+  transition:max-height .42s cubic-bezier(.22,1,.36,1),padding .42s cubic-bezier(.22,1,.36,1),opacity .32s ease .06s,transform .42s cubic-bezier(.22,1,.36,1)}
+
+/* ---- Mobile sheet still rises from bottom, icon hidden ---- */
+@media(max-width:640px){
+  #abiz-chat{right:0;bottom:0;height:min(88dvh,760px);
+    transform:translateY(36px) scale(.98);transform-origin:92% 100%}
+  #abiz-chat.open{transform:none}
+  #abiz-chat.show-human .ch-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}

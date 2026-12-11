@@ -557,9 +557,9 @@ module(function(){
   var btn = document.createElement('button');
   btn.id = 'abiz-chat-btn';
   btn.setAttribute('aria-label', 'Open chat');
-  /* Custom ABIZ chat mark: speech outline carrying the triangle A,
-     drawn for this site, not a generic bubble. */
-  btn.innerHTML = '<span class="ch-launch-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ch-mark-line" d="M9 4.5h14a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1-4.5 4.5h-8.2L9 27.5v-5H9A4.5 4.5 0 0 1 4.5 18V9A4.5 4.5 0 0 1 9 4.5z"/><path class="ch-mark-a" d="M16 8.6 20.6 18h-2.5L16 13.2 13.9 18h-2.5z"/><rect class="ch-mark-bar" x="14.1" y="15.5" width="3.8" height="1.7" rx=".85"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
+  /* Simple professional chat icon: clean speech bubble outline
+     with three dots, drawn plain, no gimmick inside. */
+  btn.innerHTML = '<span class="ch-launch-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ch-mark-line" d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><circle class="ch-mark-dot" cx="8.2" cy="11.5" r="1.25"/><circle class="ch-mark-dot" cx="12" cy="11.5" r="1.25"/><circle class="ch-mark-dot" cx="15.8" cy="11.5" r="1.25"/></svg></span><span class="ch-launch-label">Hi, ask me anything</span>';
   /* Label shows once per visit, then hides to the single round icon
      and stays hidden across pages in the same visit. */
   var labelSeen = false;
@@ -592,8 +592,8 @@ module(function(){
     '</div></div>' +
     '<div class="ch-input"><input id="ch-text" type="text" placeholder="Type your question..." aria-label="Type your question" autocomplete="off" enterkeyhint="send">' +
     '<button id="ch-send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>' +
-    '<div class="ch-foot"><a class="ch-wa" href="' + WA + '" target="_blank" rel="noopener">Talk to a human</a>' +
-    '<a class="ch-mail" href="mailto:contact@abizglobalservices.com">Email us</a></div>';
+    '<div class="ch-foot" aria-hidden="true"><a class="ch-wa" tabindex="-1" href="' + WA + '" target="_blank" rel="noopener">Talk to a human</a>' +
+    '<a class="ch-mail" tabindex="-1" href="mailto:contact@abizglobalservices.com">Email us</a></div>';
   document.body.appendChild(btn);
   document.body.appendChild(panel);
   var body = panel.querySelector('#ch-body');
@@ -635,8 +635,22 @@ module(function(){
     body.scrollTop = body.scrollHeight;
     return t;
   }
+  /* Talk to a human / Email us stay hidden, leaving the messages
+     area empty and roomy. They reveal only when the bot cannot
+     answer (fallback) or an answer directs the visitor to a human. */
+  var humanRevealed = false;
+  function revealHuman(){
+    if (humanRevealed) return;
+    humanRevealed = true;
+    var foot = panel.querySelector('.ch-foot');
+    foot.removeAttribute('aria-hidden');
+    foot.querySelectorAll('a').forEach(function(a){ a.removeAttribute('tabindex'); });
+    panel.classList.add('show-human');
+    setTimeout(function(){ body.scrollTop = body.scrollHeight; }, 380);
+  }
   function botSay(html){
     addMsg(html, 'bot');
+    if (html.indexOf('Talk to a human') !== -1) revealHuman();
     history.push({role:'model', text: stripHtml(html)});
     if (history.length > 16) history = history.slice(-16);
   }
@@ -1412,7 +1426,7 @@ module(function(){
     }
     if (open && !greeted) {
       greeted = true;
-      addMsg('Assalam o Alaikum, welcome to <b>ABIZ Global Services</b>. Type your question in the box below, tap <b>Quick questions</b> for ready answers, or talk to a human on WhatsApp any time.', 'bot');
+      addMsg('Assalam o Alaikum, welcome to <b>ABIZ Global Services</b>. Type your question in the box below, or tap <b>Quick questions</b> for ready answers.', 'bot');
     }
   }
   btn.addEventListener('click', function(){ toggle(!panel.classList.contains('open')); });
