@@ -337,7 +337,7 @@ body .chat-bubble{display:none!important}
    quick questions collapse behind one toggle row, and the typing
    box + human/email buttons are fixed flex-none rows at the bottom,
    always visible without scrolling the panel. */
-#abiz-chat{position:fixed;right:24px;bottom:100px;z-index:121;width:min(392px,calc(100vw - 48px));max-width:calc(100vw - 32px);height:min(620px,calc(100dvh - 124px));background:#FBFBF8;border-radius:26px;box-shadow:0 34px 90px rgba(10,20,40,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);font-family:'Poppins',sans-serif}
+#abiz-chat{position:fixed;right:24px;bottom:100px;z-index:121;width:min(392px,calc(100vw - 48px));max-width:calc(100vw - 32px);height:min(620px,calc(100dvh - 124px));background:#FFFFFF;border-radius:26px;box-shadow:0 34px 90px rgba(10,20,40,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);font-family:'Poppins',sans-serif}
 #abiz-chat.open{opacity:1;transform:none;pointer-events:auto}
 #abiz-chat .ch-head{background:#101112;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex:none}
 #abiz-chat .ch-head img{height:24px}
@@ -346,7 +346,7 @@ body .chat-bubble{display:none!important}
 #abiz-chat .ch-head .t,#abiz-chat .ch-head .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #abiz-chat .ch-head .s{font-size:12.5px;color:#9FD8F2;line-height:1.35}
 #abiz-chat .ch-close{margin-left:auto;background:#1D1F20;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
-#abiz-chat .ch-body{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(500px 300px at 90% 0%,rgba(31,182,232,.12),transparent 60%),#F2F3EF;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
+#abiz-chat .ch-body{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(500px 300px at 90% 0%,rgba(31,182,232,.12),transparent 60%),#F6F7F8;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
 #abiz-chat .ch-body::-webkit-scrollbar{width:5px}
 #abiz-chat .ch-body::-webkit-scrollbar-track{background:transparent}
 #abiz-chat .ch-body::-webkit-scrollbar-thumb{background:rgba(14,155,211,.55);border-radius:99px;border:0}
@@ -372,13 +372,13 @@ body .chat-bubble{display:none!important}
 #abiz-chat .ch-quick-chev::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-right:2px solid #0E9BD3;border-bottom:2px solid #0E9BD3;transform:translate(-50%,-68%) rotate(45deg)}
 #abiz-chat .ch-quick-toggle:hover .ch-quick-chev{background:rgba(31,182,232,.3)}
 #abiz-chat .ch-quick.open .ch-quick-chev{transform:rotate(180deg)}
-#abiz-chat .ch-quick-body{display:none;flex-direction:column;min-height:0;max-height:min(208px,34dvh);background:#F2F3EF;border-top:1px solid #E4E7E0}
+#abiz-chat .ch-quick-body{display:none;flex-direction:column;min-height:0;max-height:min(208px,34dvh);background:#F6F7F8;border-top:1px solid #E4E7E0}
 #abiz-chat .ch-quick.open .ch-quick-body{display:flex;animation:chIn .3s ease both}
-#abiz-chat .ch-cats{display:flex;flex-wrap:nowrap;max-width:100%;gap:6px;padding:9px 12px 3px;background:#F2F3EF;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#abiz-chat .ch-cats{display:flex;flex-wrap:nowrap;max-width:100%;gap:6px;padding:9px 12px 3px;background:#F6F7F8;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #abiz-chat .ch-cats::-webkit-scrollbar{display:none}
 .ch-cat{flex:none;max-width:100%;border:1.5px solid #D9DBD4;background:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:12.5px;font-weight:500;cursor:pointer;min-height:34px;white-space:nowrap;transition:.25s}
 .ch-cat.on,.ch-cat:hover{background:#101112;color:#fff;border-color:#101112}
-#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:7px 12px 10px;background:#F2F3EF;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
+#abiz-chat .ch-qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:7px 12px 10px;background:#F6F7F8;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(14,155,211,.55) transparent}
 #abiz-chat .ch-qs::-webkit-scrollbar{width:5px}
 #abiz-chat .ch-qs::-webkit-scrollbar-track{background:transparent}
 #abiz-chat .ch-qs::-webkit-scrollbar-thumb{background:rgba(14,155,211,.55);border-radius:99px;border:0}
@@ -387,7 +387,7 @@ body .chat-bubble{display:none!important}
 /* Typing box: fixed row directly above the human/email buttons,
    on white with a clear border so it can never be missed. */
 #abiz-chat .ch-input{display:flex;gap:9px;align-items:center;padding:10px 14px;background:#fff;border-top:1px solid #E4E7E0;flex:none;box-shadow:0 -10px 24px rgba(10,20,40,.06)}
-#abiz-chat .ch-input input{flex:1 1 auto;min-width:0;height:52px;border:2px solid rgba(31,182,232,.55);border-radius:999px;background:#FBFBF8;padding:0 18px;font-family:inherit;font-size:16px;color:#101112;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+#abiz-chat .ch-input input{flex:1 1 auto;min-width:0;height:52px;border:2px solid rgba(31,182,232,.55);border-radius:999px;background:#FFFFFF;padding:0 18px;font-family:inherit;font-size:16px;color:#101112;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
 #abiz-chat .ch-input input:focus{border-color:#1FB6E8;background:#fff;box-shadow:0 0 0 3px rgba(31,182,232,.22)}
 #abiz-chat .ch-input input::placeholder{color:#8A8F88}
 #ch-send{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#1FB6E8;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
@@ -408,3 +408,25 @@ body .chat-bubble{display:none!important}
   #abiz-chat .ch-input{padding:9px 12px}
   #abiz-chat .ch-foot{padding:0 12px 12px}
 }
+
+/* ==== AI slop removal round (video 20 tells, 2026-12-11) ==== */
+/* 1 arrows on every button: gone */
+body .btn::after{content:none!important}
+body .arr,body .go .arr{display:none!important}
+/* 3 eyebrows: labels are plain sentence case now */
+body .label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;color:var(--navy,#0A2145)}
+body .card .meta{text-transform:none;letter-spacing:0;font-weight:600}
+/* 5 italic emphasis word: upright */
+body em{font-style:normal;font-weight:600}
+/* 10 pulsing green dot: gone */
+#abiz-chat-btn .dot{display:none!important}
+/* 11 blurry glows: cursor glow and section glow blobs gone */
+.enh-glow{display:none!important}
+body .hero,body .work,body .services,body .about,body .team,body .faq{background-image:none!important}
+#abiz-chat .ch-body{background:#F6F7F8!important}
+/* 13 colored left border on quotes: gone */
+body .prose blockquote{border-left:0!important;padding-left:0!important}
+/* 7 card soup: one separation device only, no border+shadow stack */
+body .card{border:0!important}
+body .svc-row{grid-template-columns:1fr 1.05fr 56px}
+@media(max-width:760px){body .svc-row{grid-template-columns:1fr}}

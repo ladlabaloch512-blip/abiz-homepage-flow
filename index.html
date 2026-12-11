@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico?v=20261211j" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211j">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211j">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211j">
+<link rel="icon" href="favicon.ico?v=20261211k" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20261211k">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=20261211k">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261211k">
 <title>ABIZ Global Services | Websites, Stores and Apps</title>
 <meta name="description" content="ABIZ Global Services designs and builds websites, online stores and mobile apps, from idea to launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/enhance.css?v=20261211j">
+<link rel="stylesheet" href="assets/enhance.css?v=20261211k">
 <style>
 :root{
-  --bg:#F2F3EF; --ink:#111214; --grey:#5C6066; --line:#D9DBD4;
+  --bg:#F6F7F8; --ink:#111214; --grey:#5C6066; --line:#D9DBD4;
   --cyan:#1FB6E8; --cyan-d:#0E9BD3; --navy:#0A2145; --navy2:#071831;
-  --card:#FBFBF8; --radius:22px;
+  --card:#FFFFFF; --radius:22px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -226,9 +226,9 @@ header .cta:hover{background:var(--cyan-d)}
 <section class="work" id="work">
   <div class="wrap">
     <div class="work-head reveal">
-      <h2>Real products<br>for real clients.</h2>
+      <h2>Products built<br>for clients who ship.</h2>
       <div>
-        <p>We design and build websites, apps, SaaS, and dashboards. From concept to launch, we deliver digital solutions that solve real problems.</p>
+        <p>We design and build websites, apps, SaaS, and dashboards. From concept to launch, we deliver digital solutions that solve business problems.</p>
         <a class="viewall" href="portfolio/">View all projects <span>&#8594;</span></a>
       </div>
     </div>
@@ -239,7 +239,7 @@ header .cta:hover{background:var(--cyan-d)}
 <!-- SERVICES : Flow Screen 3 -->
 <section class="services" id="services">
   <div class="wrap">
-    <p class="label reveal">03 / Services</p>
+    <p class="label reveal">Services</p>
     <h2 class="reveal">One team. One process.</h2>
     <div id="svc-list"></div>
   </div>
@@ -498,7 +498,7 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
       </article>
       <article class="after-card reveal">
         <img src="assets/work-shots/nutricalfoods-com-desktop.jpg" alt="Nutrical Foods website built by ABIZ">
-        <div class="pad"><h3>Marketing that brings customers</h3><p>SEO, Meta ads and content that turn visitors into enquiries, measured in real conversations and orders, not vanity numbers.</p></div>
+        <div class="pad"><h3>Marketing that brings customers</h3><p>SEO, Meta ads and content that turn visitors into enquiries, measured in conversations and orders, not vanity numbers.</p></div>
       </article>
     </div>
   </div>
@@ -509,7 +509,7 @@ footer{background:#0B0C0D;color:#E8E9E6;padding:84px 0 0;overflow:hidden}
   <div class="wrap faq-grid">
     <div class="reveal">
       <h2>Questions<br>founders ask.</h2>
-      <p class="note">Got questions? We have got answers. Anything else on your mind, message us on WhatsApp and a real person from the ABIZ team will reply.</p>
+      <p class="note">Got questions? We have got answers. Anything else on your mind, message us on WhatsApp and someone from the ABIZ team will reply.</p>
     </div>
     <div id="faq-list"></div>
   </div>
@@ -584,7 +584,7 @@ var services=[
  ["UX","User flows, wireframes, and interactive prototyping centered on human behavior.",["User Flow","Prototyping"],"assets/service-previews/ux.png"],
  ["UI and Brand","Visual identity, design systems, and responsive interfaces that stand out.",["Design System","Identity","UI Design"],"assets/service-previews/ui-brand.png"],
  ["Website Development","Clean, fast, high-performance responsive web code tailored for modern standards.",["WordPress","Custom builds","Speed and security"],"assets/service-previews/web-development.png"],
- ["E-commerce Stores","Scalable digital storefronts optimized for conversions and seamless checkouts.",["Shopify","WooCommerce","Payments and COD"],"assets/service-previews/e-commerce.png"],
+ ["E-commerce Stores","Scalable digital storefronts optimized for conversions and smooth checkouts.",["Shopify","WooCommerce","Payments and COD"],"assets/service-previews/e-commerce.png"],
  ["App Development","Native and cross-platform mobile applications designed for fluid performance.",["Android apps","Admin panels","APIs"],"assets/service-previews/app-development.png"],
  ["SEO and Marketing","Technical optimization, search visibility, and data-driven growth strategies.",["SEO","Meta ads","Analytics"],"assets/service-previews/seo.png"],
  ["Launch and Care","Post-launch monitoring, routine maintenance, and ongoing optimization.",["Support","Maintenance"],"assets/service-previews/launch-care.png"]
@@ -639,7 +639,7 @@ $("#work-grid").innerHTML=projects.map(function(p){
 
 var svcSlugs=["services/","services/brand-identity-design/","services/brand-identity-design/","services/custom-web-development/","services/custom-web-development/","services/software-app-development/","services/seo-growth/","services/"];
 $("#svc-list").innerHTML=services.map(function(s,i){
-  return '<a class="svc-row reveal" href="'+svcSlugs[i]+'" data-img="'+s[3]+'"><span class="num">0'+(i+1)+'</span><div><h3>'+s[0]+'</h3><span class="dot"></span></div>'+
+  return '<a class="svc-row reveal" href="'+svcSlugs[i]+'" data-img="'+s[3]+'"><div><h3>'+s[0]+'</h3><span class="dot"></span></div>'+
   '<div class="descwrap"><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(function(t){return "<span>"+t+"</span>"}).join("")+'</div></div><span class="arr">&#8594;</span></a>';
 }).join("");
 
@@ -791,6 +791,6 @@ window.addEventListener("scroll",onScroll,{passive:true});
 window.addEventListener("resize",onScroll);
 onScroll();
 </script>
-<script src="assets/enhance.js?v=20261211j" defer></script>
+<script src="assets/enhance.js?v=20261211k" defer></script>
 </body>
 </html>
