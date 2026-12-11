@@ -124,7 +124,12 @@ body .btn,body header .cta,body .site-header .cta,body .fbtn,body #drawer a.cta2
   position:relative;overflow:hidden;
   transition:background .25s,transform .3s var(--enh-ease),box-shadow .35s}
 body .btn:hover,body header .cta:hover,body .site-header .cta:hover,body .fbtn:hover{
+  background:#0A2145;color:#fff;
   transform:translateY(-3px);box-shadow:0 16px 34px rgba(14,155,211,.34)}
+body .btn.dark:hover{background:#1FB6E8;color:#06222F}
+body .foot-grid a.fbtn:hover,body footer a.fbtn:hover{color:#fff}
+body .btn:hover .arr,body header .cta:hover .arr,body .site-header .cta:hover .arr{border-color:rgba(255,255,255,.65)}
+body .btn.dark:hover .arr{border-color:rgba(6,34,47,.55)}
 body .btn::after,body header .cta::after,body .site-header .cta::after,body .fbtn::after{
   content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
