@@ -605,6 +605,9 @@ module(function(){
      is the main space and the typing box is always in view. */
   function setQuick(open){
     quickEl.classList.toggle('open', open);
+    /* Panel grows taller while quick questions are open so every
+       tab and chip fits without clipping; messages shrink instead. */
+    panel.classList.toggle('quick-open', open);
     quickToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   quickToggle.addEventListener('click', function(){

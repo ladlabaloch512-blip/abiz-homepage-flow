@@ -946,3 +946,42 @@ body #abiz-chat .ch-close{width:44px;height:44px;border:0;background:none;
   #abiz-chat.open{transform:none}
   #abiz-chat.show-human .ch-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 }
+
+/* ============================================================
+   QUICK QUESTIONS LAYOUT FIX 2026-12-12 (Snow: pre-built
+   questions layout breaking, worse on mobile)
+   Root cause: quick body capped at ~216px while 6 category
+   tabs overflowed sideways and 8 chips needed ~300px, so
+   chips were cut mid-row. Fix: tabs become a clean 3x2 grid
+   (nothing off-screen), chips equal-height 2-column grid,
+   panel grows taller while quick questions are open and the
+   messages area shrinks gracefully, input always visible.
+   ============================================================ */
+#abiz-chat{transition:opacity .3s ease,transform .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
+#abiz-chat.quick-open{height:min(772px,calc(100dvh - 24px))}
+#abiz-chat.quick-open .ch-body{min-height:64px}
+#abiz-chat .ch-quick{flex:0 1 auto;min-height:0}
+#abiz-chat .ch-quick-body{max-height:none;flex:0 1 auto;min-height:0}
+/* Category tabs: all six visible, 3 columns x 2 rows, no sideways scroll */
+#abiz-chat .ch-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;padding:12px 14px 4px;overflow:visible;flex:none}
+body #abiz-chat .ch-cat{display:flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 6px;text-align:center;white-space:normal;
+  line-height:1.25;font-size:12.5px}
+/* Question chips: equal rows, text vertically centred, never clipped.
+   Internal scroll only as a safety net on very short screens. */
+#abiz-chat .ch-qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-auto-rows:1fr;gap:8px;padding:10px 14px 14px;
+  flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+body #abiz-chat .ch-q{display:flex;align-items:center;min-height:44px;
+  padding:10px 12px;font-size:13px;line-height:1.4;overflow-wrap:break-word}
+#abiz-chat .ch-input{flex:none}
+@media(max-width:640px){
+  #abiz-chat.quick-open{height:min(94dvh,820px)}
+  #abiz-chat.quick-open .ch-body{min-height:56px}
+  #abiz-chat .ch-cats{padding:12px 12px 4px;gap:6px}
+  body #abiz-chat .ch-cat{font-size:12.5px;padding:8px 4px}
+  #abiz-chat .ch-qs{padding:10px 12px 12px;gap:7px}
+  body #abiz-chat .ch-q{font-size:12.5px;padding:9px 11px}
+  #abiz-chat .ch-quick-hint{display:none}
+}
